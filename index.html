@@ -4,20 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday SaHiBa ✨</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
     :root {
-      --navy-deep: #0b162c;
-      --navy-mid: #162849;
-      --grey-light: #e2e8f0;
-      --grey-mid: #94a3b8;
-      --grey-card: rgba(226, 232, 240, 0.94);
-      --slate-ink: #0f172a;
-      --slate-sub: #475569;
-      --accent-blue: #2563eb;
-      --accent-sky: #60a5fa;
-      --border-soft: rgba(15, 23, 42, 0.14);
+      --grey-bg: #e2e8f0;
+      --grey-surface: #f1f5f9;
+      --grey-border: #cbd5e1;
+      --pink-hot: #ec4899;
+      --pink-deep: #db2777;
+      --pink-soft: #fce7f3;
+      --ink: #1e293b;
+      --muted: #475569;
     }
 
     * {
@@ -29,149 +27,193 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(155deg, var(--navy-deep) 0%, var(--navy-mid) 52%, #334155 100%);
-      color: var(--slate-ink);
+      background: linear-gradient(155deg, #cbd5e1 0%, #f1f5f9 48%, #fbcfe8 100%);
+      color: var(--ink);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 18px;
       overflow-x: hidden;
     }
 
-    /* Top Step Strip (inspired by video_1) */
-    .top-bar {
+    /* Top Progress Bar */
+    .step-bar {
       position: fixed;
-      top: 14px;
+      top: 12px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 40;
       display: none;
       align-items: center;
-      gap: 6px;
-      background: rgba(11, 22, 44, 0.88);
-      border: 1px solid rgba(226, 232, 240, 0.25);
+      gap: 4px;
+      background: rgba(30, 41, 59, 0.9);
       padding: 6px 12px;
       border-radius: 999px;
-      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.2);
     }
 
-    .dot-step {
-      width: 8px;
-      height: 8px;
+    .s-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--grey-mid);
-      opacity: 0.45;
-      transition: all 0.25s;
+      background: #94a3b8;
+      transition: all 0.2s;
     }
 
-    .dot-step.active {
-      width: 20px;
+    .s-dot.active {
+      width: 16px;
       border-radius: 999px;
-      background: var(--accent-sky);
-      opacity: 1;
+      background: var(--pink-hot);
     }
 
-    .step-label {
-      color: var(--grey-light);
-      font-size: 0.74rem;
-      font-weight: 600;
+    .s-txt {
+      color: #f8fafc;
+      font-size: 0.72rem;
+      font-weight: 700;
       margin-left: 6px;
     }
 
-    /* Main Grey Card on Navy Canvas */
-    .panel {
+    /* Main Card */
+    .stage {
       width: 100%;
-      max-width: 560px;
-      background: var(--grey-card);
-      color: var(--slate-ink);
-      border-radius: 26px;
-      padding: 30px 22px;
+      max-width: 540px;
+      background: rgba(241, 245, 249, 0.96);
+      border: 2px solid var(--pink-soft);
+      border-radius: 28px;
+      padding: 26px 20px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 22px 50px rgba(30, 41, 59, 0.18);
       display: none;
-      animation: popUp 0.35s ease;
+      animation: popIn 0.32s ease;
     }
 
-    .panel.active { display: block; }
+    .stage.active { display: block; }
 
-    @keyframes popUp {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .hero-emoji {
-      font-size: 3.1rem;
-      display: inline-block;
-      margin-bottom: 8px;
-      animation: floatGentle 2.4s ease-in-out infinite;
-    }
-
-    @keyframes floatGentle {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
-
     h1, h2 {
-      font-family: 'Playfair Display', serif;
-      color: var(--navy-deep);
+      font-family: 'Fredoka', sans-serif;
+      color: var(--ink);
       line-height: 1.2;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    h1 { font-size: 1.85rem; }
-    h2 { font-size: 1.7rem; }
+    h1 { font-size: 1.65rem; }
+    h2 { font-size: 1.55rem; }
 
     .sub {
-      color: var(--slate-sub);
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-bottom: 14px;
     }
 
-    .pass-input {
-      width: 100%;
-      max-width: 290px;
-      padding: 12px 15px;
+    /* Keypad Lock (inspired by video_2) */
+    .code-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .code-box {
+      width: 44px;
+      height: 48px;
       border-radius: 12px;
-      border: 1.5px solid #64748b;
       background: #ffffff;
-      color: var(--navy-deep);
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-align: center;
-      outline: none;
-      margin-bottom: 12px;
+      border: 2px solid var(--grey-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--pink-deep);
     }
 
-    .pass-input:focus {
-      border-color: var(--accent-blue);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    .code-box.filled {
+      border-color: var(--pink-hot);
+      background: var(--pink-soft);
     }
 
-    .btn-navy {
-      background: linear-gradient(135deg, var(--navy-deep), var(--accent-blue));
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      max-width: 240px;
+      margin: 10px auto 0;
+    }
+
+    .key-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--grey-border);
+      border-radius: 14px;
+      padding: 12px 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .key-btn:hover { background: var(--pink-soft); border-color: var(--pink-hot); }
+    .key-btn:active { transform: scale(0.94); }
+
+    /* Wrong Password Drag-Away Overlay (inspired by video_2) */
+    .wrong-drag-box {
+      display: none;
+      margin-top: 12px;
+      background: #ffffff;
+      border: 2px solid #fda4af;
+      border-radius: 18px;
+      padding: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wrong-drag-box.show { display: block; }
+
+    .drag-runner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #e11d48;
+      font-size: 0.9rem;
+      animation: dragAwayAnim 1.4s ease-in-out forwards;
+    }
+
+    @keyframes dragAwayAnim {
+      0% { transform: translateX(0) rotate(0deg); opacity: 1; }
+      45% { transform: translateX(28px) rotate(-6deg); opacity: 1; }
+      100% { transform: translateX(135px) rotate(12deg); opacity: 0.15; }
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, var(--pink-hot), var(--pink-deep));
       color: #ffffff;
       border: none;
-      padding: 11px 22px;
+      padding: 10px 20px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       transition: transform 0.18s;
     }
 
-    .btn-navy:hover { transform: translateY(-2px); }
+    .btn-pink:hover { transform: translateY(-2px); }
 
     .btn-grey {
       background: #cbd5e1;
-      color: var(--navy-deep);
+      color: var(--ink);
       border: 1px solid #94a3b8;
       padding: 10px 18px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
 
@@ -180,45 +222,42 @@
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 18px;
+      margin-top: 16px;
     }
 
-    #lock-err {
-      color: #b91c1c;
-      font-size: 0.84rem;
-      font-weight: 600;
-      min-height: 20px;
-      margin-top: 8px;
+    .char-float {
+      font-size: 3rem;
+      display: inline-block;
+      margin-bottom: 6px;
+      animation: bobAnim 2.2s ease-in-out infinite;
     }
 
-    .shake { animation: shakeAnim 0.36s ease; }
-    @keyframes shakeAnim {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-7px); }
-      75% { transform: translateX(7px); }
+    @keyframes bobAnim {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
     }
 
-    /* Scratch Card (inspired by video_3) */
-    .scratch-pad {
-      background: #cbd5e1;
-      border: 2px dashed var(--navy-mid);
-      border-radius: 18px;
-      padding: 22px 14px;
+    /* Scratch Card (video_3) */
+    .scratch-area {
       position: relative;
+      background: #ffffff;
+      border: 2px dashed var(--pink-hot);
+      border-radius: 18px;
+      padding: 20px 14px;
       cursor: pointer;
       overflow: hidden;
     }
 
-    .scratch-foil {
-      background: linear-gradient(135deg, var(--navy-deep), #334155);
-      color: #f8fafc;
+    .scratch-cover {
+      background: linear-gradient(135deg, #94a3b8, var(--pink-hot));
+      color: #ffffff;
       font-weight: 700;
       padding: 16px;
       border-radius: 14px;
       transition: opacity 0.35s, transform 0.35s;
     }
 
-    .scratch-foil.done {
+    .scratch-cover.open {
       opacity: 0;
       transform: scale(0.95);
       pointer-events: none;
@@ -226,294 +265,365 @@
       inset: 10px;
     }
 
-    /* Pop Bubbles / Stars (inspired by video_1 & video_3) */
+    /* Pop Bubbles (video_1 & video_3) */
     .pop-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 12px 0;
+      gap: 8px;
+      margin-top: 10px;
     }
 
-    .pop-item {
-      background: var(--navy-mid);
-      color: #f8fafc;
+    .pop-cell {
+      background: var(--pink-hot);
+      color: #ffffff;
       border-radius: 14px;
-      padding: 14px 8px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      padding: 14px 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.2s, background 0.25s;
+      transition: transform 0.18s;
     }
 
-    .pop-item.popped {
+    .pop-cell.done {
       background: #ffffff;
-      color: var(--navy-deep);
-      border: 1.5px solid var(--accent-blue);
+      color: var(--ink);
+      border: 1.5px solid var(--pink-hot);
     }
 
-    /* Wrapped Stats (inspired by video_3) */
-    .stats-list {
+    /* Wrapped List (video_3) */
+    .wrap-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
       text-align: left;
-      margin: 12px 0;
+      margin-top: 10px;
     }
 
-    .stat-row {
+    .wrap-item {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       background: #ffffff;
-      border: 1px solid var(--border-soft);
+      border: 1px solid var(--grey-border);
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
-    .stat-val {
-      font-weight: 700;
-      color: var(--accent-blue);
-    }
+    .wrap-val { font-weight: 700; color: var(--pink-deep); }
 
-    /* Photos Grid + Wish Right Below Clicked Photo */
-    .photo-grid {
+    /* Photo Grid + Wish Directly Under Clicked Picture */
+    .pic-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
       gap: 12px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
-    .photo-card {
+    .pic-card {
       background: #ffffff;
-      border: 1.5px solid var(--border-soft);
+      border: 1.5px solid var(--grey-border);
       border-radius: 16px;
       padding: 8px;
       cursor: pointer;
       transition: transform 0.2s, border-color 0.2s;
     }
 
-    .photo-card:hover { transform: translateY(-2px); }
-    .photo-card.open-wish { border-color: var(--accent-blue); }
+    .pic-card:hover { transform: translateY(-2px); }
+    .pic-card.active { border-color: var(--pink-hot); }
 
-    .photo-frame {
+    .pic-box {
       width: 100%;
-      height: 155px;
+      height: 150px;
       border-radius: 11px;
       overflow: hidden;
-      background: linear-gradient(145deg, var(--navy-deep), #475569);
+      background: linear-gradient(145deg, #cbd5e1, var(--pink-soft));
       display: flex;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
     }
 
-    .photo-frame img {
+    .pic-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .photo-frame.no-img img { display: none; }
+    .pic-box.broken img { display: none; }
 
-    .fallback-badge {
+    .pic-fallback {
       display: none;
-      color: #f8fafc;
       font-size: 0.78rem;
-      font-weight: 600;
-      padding: 8px;
+      font-weight: 700;
+      color: var(--ink);
     }
 
-    .photo-frame.no-img .fallback-badge { display: block; }
+    .pic-box.broken .pic-fallback { display: block; }
 
-    .photo-tap {
+    .pic-hint {
       margin-top: 6px;
       font-size: 0.74rem;
       font-weight: 700;
-      color: var(--navy-mid);
+      color: var(--pink-deep);
     }
 
-    .photo-wish {
+    .pic-wish-under {
       display: none;
       margin-top: 8px;
-      background: #e2e8f0;
-      border-left: 3px solid var(--navy-deep);
+      background: var(--pink-soft);
+      border-left: 3px solid var(--pink-hot);
       border-radius: 10px;
       padding: 8px;
       font-size: 0.78rem;
-      color: var(--slate-ink);
+      color: var(--ink);
       line-height: 1.45;
       text-align: left;
     }
 
-    .photo-card.open-wish .photo-wish { display: block; }
+    .pic-card.active .pic-wish-under { display: block; }
 
-    .letter-box {
+    /* Constellation Canvas (video_4) */
+    canvas#heartCanvas {
+      width: 100%;
+      max-width: 300px;
+      height: 190px;
       background: #ffffff;
-      border: 1px solid var(--border-soft);
+      border: 1.5px solid var(--grey-border);
+      border-radius: 16px;
+      margin: 8px auto 0;
+      display: block;
+      touch-action: none;
+    }
+
+    .letter-card {
+      background: #ffffff;
+      border: 1px solid var(--grey-border);
       border-radius: 18px;
-      padding: 18px 16px;
+      padding: 16px;
       text-align: left;
-      font-size: 0.9rem;
-      line-height: 1.7;
-      color: var(--slate-ink);
-      margin-top: 10px;
+      font-size: 0.88rem;
+      line-height: 1.65;
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
 
-  <div class="top-bar" id="top-bar">
-    <div id="dots-holder" style="display:flex; gap:5px; align-items:center;"></div>
-    <span class="step-label" id="step-txt">Step 1/10</span>
+  <div class="step-bar" id="step-bar">
+    <div id="dots-row" style="display:flex; gap:4px; align-items:center;"></div>
+    <span class="s-txt" id="step-txt">1/14</span>
   </div>
 
-  <!-- STEP 1: PASSWORD LOCK -->
-  <section class="panel active" id="s-1">
-    <div class="hero-emoji">🔐</div>
+  <!-- STEP 1: KEYPAD LOCK (1110 = 11 October + Drag-Away Wrong Password) -->
+  <section class="stage active" id="st-1">
+    <div class="char-float">🔐</div>
     <h1>Hm kb officially partner bny thy.</h1>
-    <p class="sub">Sahi password likho ge tabhi SaHiBa ka surprise khule ga.</p>
-    <input
-      type="text"
-      class="pass-input"
-      id="pass-input"
-      placeholder="Password..."
-      onkeydown="if(event.key==='Enter') checkPass()"
-    />
-    <br>
-    <button class="btn-navy" onclick="checkPass()">Unlock Surprise</button>
-    <p id="lock-err"></p>
-  </section>
+    <p class="sub">11 October (11 10) ka 4-digit code daalo:</p>
 
-  <!-- STEP 2: READY FOR IT? (inspired by video_2 & video_3) -->
-  <section class="panel" id="s-2">
-    <div class="hero-emoji">✨</div>
-    <h2>Hey SaHiBa, Ready For It?</h2>
-    <p class="sub" id="ready-msg">Maine tumhare liye ek naya surprise banaya hai.</p>
-    <div class="btn-row">
-      <button class="btn-navy" onclick="goStep(3)">Yes, Let's Go</button>
-      <button class="btn-grey" onclick="noOptionMsg()">No</button>
+    <div class="code-dots">
+      <div class="code-box" id="d0"></div>
+      <div class="code-box" id="d1"></div>
+      <div class="code-box" id="d2"></div>
+      <div class="code-box" id="d3"></div>
+    </div>
+
+    <div class="numpad">
+      <button class="key-btn" onclick="pressKey('1')">1</button>
+      <button class="key-btn" onclick="pressKey('2')">2</button>
+      <button class="key-btn" onclick="pressKey('3')">3</button>
+      <button class="key-btn" onclick="pressKey('4')">4</button>
+      <button class="key-btn" onclick="pressKey('5')">5</button>
+      <button class="key-btn" onclick="pressKey('6')">6</button>
+      <button class="key-btn" onclick="pressKey('7')">7</button>
+      <button class="key-btn" onclick="pressKey('8')">8</button>
+      <button class="key-btn" onclick="pressKey('9')">9</button>
+      <button class="key-btn" onclick="clearCode()">C</button>
+      <button class="key-btn" onclick="pressKey('0')">0</button>
+      <button class="key-btn" onclick="submitCode()">✔</button>
+    </div>
+
+    <div class="wrong-drag-box" id="wrong-box">
+      <div class="drag-runner" id="drag-runner">
+        <span>🧸💨</span>
+        <span>WRONG! Dragging it away...</span>
+      </div>
+      <div style="margin-top:8px;">
+        <button class="btn-pink" onclick="resetWrong()">Try Again</button>
+      </div>
     </div>
   </section>
 
-  <!-- STEP 3: COUNTDOWN SPARK (inspired by video_3 & video_4) -->
-  <section class="panel" id="s-3">
-    <div class="hero-emoji" id="cd-num" style="font-size:3.6rem; font-weight:700; color:var(--navy-deep);">3</div>
-    <h2>Get Ready, SaHiBa!</h2>
-    <p class="sub">Countdown chalao aur next step par chalo.</p>
+  <!-- STEP 2: DO U WANNA SEE IT? (video_2) -->
+  <section class="stage" id="st-2">
+    <div class="char-float">🧸</div>
+    <h2>I made something special for u</h2>
+    <p class="sub" id="see-sub">Do u wanna see it, SaHiBa?</p>
     <div class="btn-row">
-      <button class="btn-grey" onclick="runCountdown()">Run 3-2-1</button>
-      <button class="btn-navy" onclick="goStep(4)">Next</button>
+      <button class="btn-pink" onclick="goStep(3)">YES</button>
+      <button class="btn-grey" onclick="clickedNo()">NO</button>
     </div>
   </section>
 
-  <!-- STEP 4: SCRATCH TO REVEAL (inspired by video_3) -->
-  <section class="panel" id="s-4">
-    <div class="hero-emoji">🪄</div>
+  <!-- STEP 3: NOT AN OPTION (video_3) -->
+  <section class="stage" id="st-3">
+    <div class="char-float">😤</div>
+    <h2>Not an option!</h2>
+    <p class="sub">Birthday surprise to dekhna hi padega.</p>
+    <div class="btn-row">
+      <button class="btn-pink" onclick="goStep(4)">Okay Fine, Yes</button>
+    </div>
+  </section>
+
+  <!-- STEP 4: COUNTDOWN (video_3 & video_4) -->
+  <section class="stage" id="st-4">
+    <div class="char-float" id="cd-face" style="font-size:3.2rem; font-weight:700; color:var(--pink-deep);">3</div>
+    <h2>Get Ready...</h2>
+    <p class="sub">Countdown chalao aur aage badho.</p>
+    <div class="btn-row">
+      <button class="btn-grey" onclick="startCd()">3 - 2 - 1</button>
+      <button class="btn-pink" onclick="goStep(5)">Next</button>
+    </div>
+  </section>
+
+  <!-- STEP 5: SCRATCH TO REVEAL (video_3) -->
+  <section class="stage" id="st-5">
+    <div class="char-float">🪄</div>
     <h2>Scratch To Reveal</h2>
-    <p class="sub">Neeche wale dark navy cover par tap karke note dekho:</p>
-    <div class="scratch-pad" onclick="scratchNow()">
-      <div class="scratch-foil" id="scratch-foil">Tap Here To Scratch & Reveal</div>
-      <p style="font-weight:700; color:var(--navy-deep); font-size:0.95rem;">
-        "Happy Birthday SaHiBa! Tumhari har khushi aur muskurahat hamesha aise hi qayam rahe."
+    <p class="sub">Pink-grey card par tap karke note dekho:</p>
+    <div class="scratch-area" onclick="revealScratch()">
+      <div class="scratch-cover" id="scratch-cover">Tap Here To Scratch</div>
+      <p style="font-weight:700; color:var(--ink); font-size:0.94rem;">
+        "Happy Birthday SaHiBa! Tumhari har khushi hamesha aise hi chamakti rahe."
       </p>
     </div>
     <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(3)">Back</button>
-      <button class="btn-navy" onclick="goStep(5)">Next</button>
-    </div>
-  </section>
-
-  <!-- STEP 5: POP A WISH (inspired by video_1 & video_3) -->
-  <section class="panel" id="s-5">
-    <div class="hero-emoji">🫧</div>
-    <h2>Pop A Wish</h2>
-    <p class="sub">Teeno blocks par tap karke wishes reveal karo:</p>
-    <div class="pop-grid">
-      <div class="pop-item" onclick="popWish(this, 'Hamesha khush raho!')">Wish 1<br>(Tap)</div>
-      <div class="pop-item" onclick="popWish(this, 'Sukoon & barkat!')">Wish 2<br>(Tap)</div>
-      <div class="pop-item" onclick="popWish(this, 'Har dream poora ho!')">Wish 3<br>(Tap)</div>
-    </div>
-    <div class="btn-row">
       <button class="btn-grey" onclick="goStep(4)">Back</button>
-      <button class="btn-navy" onclick="goStep(6)">Next</button>
+      <button class="btn-pink" onclick="goStep(6)">Next</button>
     </div>
   </section>
 
-  <!-- STEP 6: BESTIE WRAPPED HIGHLIGHTS (inspired by video_3) -->
-  <section class="panel" id="s-6">
-    <div class="hero-emoji">📊</div>
-    <h2>SaHiBa Highlights</h2>
-    <p class="sub">Choti-choti khaas baatein:</p>
-    <div class="stats-list">
-      <div class="stat-row"><span>Special Date</span><span class="stat-val">11 October</span></div>
-      <div class="stat-row"><span>Birthday Star</span><span class="stat-val">SaHiBa</span></div>
-      <div class="stat-row"><span>Sent By</span><span class="stat-val">Mahi</span></div>
-      <div class="stat-row"><span>Birthday Vibe</span><span class="stat-val">100%</span></div>
+  <!-- STEP 6: POP WISHES (video_1 & video_3) -->
+  <section class="stage" id="st-6">
+    <div class="char-float">🫧</div>
+    <h2>Pop A Wish</h2>
+    <p class="sub">Teeno blocks par tap karo:</p>
+    <div class="pop-grid">
+      <div class="pop-cell" onclick="popCell(this, 'Hamesha khush raho!')">Pop 1</div>
+      <div class="pop-cell" onclick="popCell(this, 'Sukoon & barkat!')">Pop 2</div>
+      <div class="pop-cell" onclick="popCell(this, 'Har dream poora ho!')">Pop 3</div>
     </div>
     <div class="btn-row">
       <button class="btn-grey" onclick="goStep(5)">Back</button>
-      <button class="btn-navy" onclick="goStep(7)">Photos</button>
+      <button class="btn-pink" onclick="goStep(7)">Next</button>
     </div>
   </section>
 
-  <!-- STEP 7: OUR MEMORIES (pic1.jpg - pic13.jpg, wish right below clicked picture) -->
-  <section class="panel" id="s-7" style="max-width:760px;">
-    <div class="hero-emoji">📸</div>
-    <h2>Our Memories</h2>
-    <p class="sub">Jis picture par click karogi, uske neeche uski birthday wish khul jayegi:</p>
-    <div class="photo-grid" id="photo-grid"></div>
+  <!-- STEP 7: WRAPPED HIGHLIGHTS (video_3) -->
+  <section class="stage" id="st-7">
+    <div class="char-float">✨</div>
+    <h2>SaHiBa Wrapped</h2>
+    <div class="wrap-list">
+      <div class="wrap-item"><span>Partner Day</span><span class="wrap-val">11 October (1110)</span></div>
+      <div class="wrap-item"><span>Birthday Star</span><span class="wrap-val">SaHiBa</span></div>
+      <div class="wrap-item"><span>Sent By</span><span class="wrap-val">Mahi</span></div>
+      <div class="wrap-item"><span>Memories</span><span class="wrap-val">13 Pics</span></div>
+    </div>
     <div class="btn-row">
       <button class="btn-grey" onclick="goStep(6)">Back</button>
-      <button class="btn-navy" onclick="goStep(8)">Next</button>
+      <button class="btn-pink" onclick="goStep(8)">Photos</button>
     </div>
   </section>
 
-  <!-- STEP 8: MAKE A WISH / CELEBRATION ACTION (inspired by video_4) -->
-  <section class="panel" id="s-8">
-    <div class="hero-emoji" id="spark-icon">🕯️</div>
-    <h2>Make A Birthday Wish</h2>
-    <p class="sub" id="wish-action-txt">Button dabao aur apni wish maango!</p>
+  <!-- STEP 8: MEMORIES (PICS 1 - 4) -->
+  <section class="stage" id="st-8" style="max-width:680px;">
+    <div class="char-float">📸</div>
+    <h2>Memories (1 - 4)</h2>
+    <p class="sub">Jis picture par click karogi, uske neeche uski wish khul jayegi:</p>
+    <div class="pic-grid" id="pgrid-1-4"></div>
     <div class="btn-row">
-      <button class="btn-navy" onclick="makeWishSpark()">Wish Made — Spark</button>
-      <button class="btn-grey" onclick="goStep(9)">Letter</button>
+      <button class="btn-grey" onclick="goStep(7)">Back</button>
+      <button class="btn-pink" onclick="goStep(9)">Next</button>
     </div>
   </section>
 
-  <!-- STEP 9: LETTER FOR SAHIBA (inspired by video_1, video_3 & video_4) -->
-  <section class="panel" id="s-9">
-    <div class="hero-emoji">📝</div>
-    <h2>For You, SaHiBa</h2>
-    <div class="letter-box">
-      Happy Birthday, SaHiBa. Aaj ka din tumhare liye bohot khaas hai. Dua hai ke naya saal tumhare liye sukoon, khushiyan aur kamyabi le kar aaye, aur tum hamesha aise hi khush raho.
-      <div style="margin-top:12px; font-weight:700; color:var(--navy-deep);">— Mahi</div>
-    </div>
+  <!-- STEP 9: MEMORIES (PICS 5 - 8) -->
+  <section class="stage" id="st-9" style="max-width:680px;">
+    <div class="char-float">🎞️</div>
+    <h2>Memories (5 - 8)</h2>
+    <p class="sub">Picture par click karke neeche wish dekho:</p>
+    <div class="pic-grid" id="pgrid-5-8"></div>
     <div class="btn-row">
       <button class="btn-grey" onclick="goStep(8)">Back</button>
-      <button class="btn-navy" onclick="goStep(10)">Finale</button>
+      <button class="btn-pink" onclick="goStep(10)">Next</button>
     </div>
   </section>
 
-  <!-- STEP 10: GRAND FINALE & REPLAY -->
-  <section class="panel" id="s-10">
-    <div class="hero-emoji">🎉</div>
-    <h2>Happy Birthday, SaHiBa!</h2>
-    <p class="sub">Once again, bohot bohot Mubarak ho SaHiBa.</p>
+  <!-- STEP 10: MEMORIES (PICS 9 - 13) -->
+  <section class="stage" id="st-10" style="max-width:740px;">
+    <div class="char-float">🌟</div>
+    <h2>Memories (9 - 13)</h2>
+    <p class="sub">Baaki pictures par click karke wishes padho:</p>
+    <div class="pic-grid" id="pgrid-9-13"></div>
     <div class="btn-row">
-      <button class="btn-navy" onclick="fireConfetti()">Celebrate Again</button>
-      <button class="btn-grey" onclick="goStep(2)">Replay</button>
+      <button class="btn-grey" onclick="goStep(9)">Back</button>
+      <button class="btn-pink" onclick="goStep(11)">Next</button>
+    </div>
+  </section>
+
+  <!-- STEP 11: WISH SPARK (video_4) -->
+  <section class="stage" id="st-11">
+    <div class="char-float" id="wish-spark-emoji">🕯️</div>
+    <h2>Make A Wish</h2>
+    <p class="sub" id="wish-spark-txt">Button dabao aur apni wish maango!</p>
+    <div class="btn-row">
+      <button class="btn-pink" onclick="triggerWishSpark()">Wish Made</button>
+      <button class="btn-grey" onclick="goStep(12)">Next</button>
+    </div>
+  </section>
+
+  <!-- STEP 12: HEART CONSTELLATION (video_4) -->
+  <section class="stage" id="st-12">
+    <div class="char-float">💗</div>
+    <h2>Heart Constellation</h2>
+    <p class="sub">Canvas par touch ya drag karke sparkles chalao:</p>
+    <canvas id="heartCanvas" width="300" height="190"></canvas>
+    <div class="btn-row">
+      <button class="btn-grey" onclick="goStep(11)">Back</button>
+      <button class="btn-pink" onclick="goStep(13)">Next</button>
+    </div>
+  </section>
+
+  <!-- STEP 13: LITTLE LETTER (video_2, video_3 & video_4) -->
+  <section class="stage" id="st-13">
+    <div class="char-float">💌</div>
+    <h2>A Little Note For SaHiBa</h2>
+    <div class="letter-card">
+      Happy Birthday, SaHiBa! Aaj tumhara din hai aur dil se dua hai ke tumhari zindagi hamesha khushiyon, sukoon aur pyaare lamhon se bhari rahe.
+      <div style="margin-top:10px; font-weight:700; color:var(--pink-deep);">— Mahi</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-grey" onclick="goStep(12)">Back</button>
+      <button class="btn-pink" onclick="goStep(14)">Next</button>
+    </div>
+  </section>
+
+  <!-- STEP 14: HUG & FINALE (video_2 & video_4) -->
+  <section class="stage" id="st-14">
+    <div class="char-float" id="hug-emoji">🧸💗</div>
+    <h2>Happy Birthday, SaHiBa!</h2>
+    <p class="sub" id="hug-msg">Virtual hug for SaHiBa!</p>
+    <div class="btn-row">
+      <button class="btn-pink" onclick="sendHugBurst()">Send Hug & Spark</button>
+      <button class="btn-grey" onclick="goStep(2)">Play Again</button>
     </div>
   </section>
 
   <script>
-    const TOTAL = 10;
-    const PASSWORDS = [
-      "11 october", "11october", "11 oct", "11oct",
-      "11:00", "11:00 am", "11:00 pm", "11 am", "11 pm",
-      "11/10", "11-10", "11.10"
-    ];
+    const TOTAL_STEPS = 14;
+    const RIGHT_CODE = "1110"; // 11 October -> 11 10
+    let entered = "";
 
-    const MEMORIES = [
+    const PICS_LIST = [
       { file: "pic1.jpg", wish: "Happy Birthday SaHiBa! Hamesha khush raho." },
       { file: "pic2.jpg", wish: "Aaj tumhara din hai SaHiBa—enjoy karo!" },
       { file: "pic3.jpg", wish: "Allah tumhe sehat aur lambi umar de." },
@@ -529,124 +639,211 @@
       { file: "pic13.jpg", wish: "Happy Birthday once again, SaHiBa!" }
     ];
 
-    (function buildDots() {
-      const holder = document.getElementById("dots-holder");
-      for (let i = 1; i <= TOTAL; i++) {
-        const d = document.createElement("div");
-        d.className = "dot-step";
-        d.id = "dot-" + i;
-        holder.appendChild(d);
+    (function initDots() {
+      const row = document.getElementById("dots-row");
+      for (let i = 1; i <= TOTAL_STEPS; i++) {
+        const dot = document.createElement("div");
+        dot.className = "s-dot";
+        dot.id = "sd-" + i;
+        row.appendChild(dot);
       }
     })();
 
-    function checkPass() {
-      const val = document.getElementById("pass-input").value.trim().toLowerCase().replace(/\s+/g, " ");
-      const err = document.getElementById("lock-err");
-      const panel = document.getElementById("s-1");
-
-      if (!val) {
-        err.innerText = "Pehle password likhein.";
-        shakePanel(panel);
-        return;
-      }
-
-      if (PASSWORDS.includes(val)) {
-        err.innerText = "";
-        renderPhotos();
-        goStep(2);
-        fireConfetti();
-      } else {
-        err.innerText = "Password galat hai, dobara try karein.";
-        shakePanel(panel);
-      }
-    }
-
-    function shakePanel(el) {
-      el.classList.remove("shake");
-      void el.offsetWidth;
-      el.classList.add("shake");
-    }
-
-    function goStep(num) {
-      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-      document.getElementById("s-" + num).classList.add("active");
-
-      const bar = document.getElementById("top-bar");
-      bar.style.display = "flex";
-      document.getElementById("step-txt").innerText = `Step ${num}/${TOTAL}`;
-
-      for (let i = 1; i <= TOTAL; i++) {
-        document.getElementById("dot-" + i).classList.toggle("active", i === num);
-      }
-    }
-
-    function noOptionMsg() {
-      document.getElementById("ready-msg").innerText = "Not an option! Birthday surprise to dekhna padega.";
-    }
-
-    function runCountdown() {
-      const el = document.getElementById("cd-num");
-      const seq = ["3", "2", "1", "✨"];
-      let idx = 0;
-      el.innerText = seq[0];
-      const timer = setInterval(() => {
-        idx++;
-        if (idx < seq.length) {
-          el.innerText = seq[idx];
+    function syncBoxes() {
+      for (let i = 0; i < 4; i++) {
+        const box = document.getElementById("d" + i);
+        if (entered[i]) {
+          box.innerText = entered[i];
+          box.classList.add("filled");
         } else {
-          clearInterval(timer);
-          fireConfetti();
+          box.innerText = "";
+          box.classList.remove("filled");
+        }
+      }
+    }
+
+    function pressKey(ch) {
+      if (entered.length < 4) {
+        entered += ch;
+        syncBoxes();
+        if (entered.length === 4) {
+          setTimeout(submitCode, 140);
+        }
+      }
+    }
+
+    function clearCode() {
+      entered = "";
+      syncBoxes();
+      document.getElementById("wrong-box").classList.remove("show");
+    }
+
+    function submitCode() {
+      if (entered === RIGHT_CODE) {
+        document.getElementById("wrong-box").classList.remove("show");
+        mountAllPics();
+        goStep(2);
+        burstPink();
+      } else {
+        const wbox = document.getElementById("wrong-box");
+        const runner = document.getElementById("drag-runner");
+        wbox.classList.add("show");
+        runner.style.animation = "none";
+        void runner.offsetWidth;
+        runner.style.animation = "dragAwayAnim 1.4s ease-in-out forwards";
+        entered = "";
+        syncBoxes();
+      }
+    }
+
+    function resetWrong() {
+      entered = "";
+      syncBoxes();
+      document.getElementById("wrong-box").classList.remove("show");
+    }
+
+    // Physical keyboard support for 1110 or 11 10
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("st-1").classList.contains("active")) return;
+      const digitsOnly = e.key.replace(/\s+/g, "");
+      if (/^[0-9]$/.test(digitsOnly)) {
+        pressKey(digitsOnly);
+      } else if (e.key === "Backspace") {
+        entered = entered.slice(0, -1);
+        syncBoxes();
+      } else if (e.key === "Enter") {
+        submitCode();
+      }
+    });
+
+    function goStep(n) {
+      document.querySelectorAll(".stage").forEach(s => s.classList.remove("active"));
+      document.getElementById("st-" + n).classList.add("active");
+      document.getElementById("step-bar").style.display = "flex";
+      document.getElementById("step-txt").innerText = `${n}/${TOTAL_STEPS}`;
+      for (let i = 1; i <= TOTAL_STEPS; i++) {
+        document.getElementById("sd-" + i).classList.toggle("active", i === n);
+      }
+      if (n === 12) drawHeartConstellation();
+    }
+
+    function clickedNo() {
+      document.getElementById("see-sub").innerText = "Why did u click No? Try again!";
+    }
+
+    function startCd() {
+      const el = document.getElementById("cd-face");
+      const seq = ["3", "2", "1", "✨"];
+      let i = 0;
+      el.innerText = seq[0];
+      const iv = setInterval(() => {
+        i++;
+        if (i < seq.length) {
+          el.innerText = seq[i];
+        } else {
+          clearInterval(iv);
+          burstPink();
         }
       }, 450);
     }
 
-    function scratchNow() {
-      document.getElementById("scratch-foil").classList.add("done");
-      fireConfetti();
+    function revealScratch() {
+      document.getElementById("scratch-cover").classList.add("open");
+      burstPink();
     }
 
-    function popWish(el, text) {
-      el.classList.add("popped");
-      el.innerText = text;
+    function popCell(el, msg) {
+      el.classList.add("done");
+      el.innerText = msg;
     }
 
-    function renderPhotos() {
-      const grid = document.getElementById("photo-grid");
-      grid.innerHTML = "";
+    function createPicCard(idx) {
+      const item = PICS_LIST[idx];
+      const card = document.createElement("div");
+      card.className = "pic-card";
+      card.onclick = () => {
+        const wasOpen = card.classList.contains("active");
+        document.querySelectorAll(".pic-card").forEach(c => c.classList.remove("active"));
+        if (!wasOpen) card.classList.add("active");
+      };
 
-      MEMORIES.forEach((m, idx) => {
-        const card = document.createElement("div");
-        card.className = "photo-card";
-        card.onclick = () => {
-          const already = card.classList.contains("open-wish");
-          document.querySelectorAll(".photo-card").forEach(c => c.classList.remove("open-wish"));
-          if (!already) card.classList.add("open-wish");
-        };
+      card.innerHTML = `
+        <div class="pic-box">
+          <img src="${item.file}" alt="Pic ${idx + 1}" onload="this.parentElement.classList.remove('broken')" onerror="this.parentElement.classList.add('broken')" />
+          <div class="pic-fallback">Pic ${idx + 1}</div>
+        </div>
+        <div class="pic-hint">Tap for Wish</div>
+        <div class="pic-wish-under">${item.wish}</div>
+      `;
+      return card;
+    }
 
-        card.innerHTML = `
-          <div class="photo-frame">
-            <img src="${m.file}" alt="Pic ${idx + 1}" onload="this.parentElement.classList.remove('no-img')" onerror="this.parentElement.classList.add('no-img')" />
-            <div class="fallback-badge">Pic ${idx + 1}</div>
-          </div>
-          <div class="photo-tap">Tap for Wish</div>
-          <div class="photo-wish">${m.wish}</div>
-        `;
-        grid.appendChild(card);
+    function mountAllPics() {
+      const g14 = document.getElementById("pgrid-1-4");
+      const g58 = document.getElementById("pgrid-5-8");
+      const g913 = document.getElementById("pgrid-9-13");
+      g14.innerHTML = "";
+      g58.innerHTML = "";
+      g913.innerHTML = "";
+      for (let i = 0; i < 4; i++) g14.appendChild(createPicCard(i));
+      for (let i = 4; i < 8; i++) g58.appendChild(createPicCard(i));
+      for (let i = 8; i < 13; i++) g913.appendChild(createPicCard(i));
+    }
+
+    function triggerWishSpark() {
+      document.getElementById("wish-spark-emoji").innerText = "✨";
+      document.getElementById("wish-spark-txt").innerText = "Wish sent for SaHiBa!";
+      burstPink();
+    }
+
+    function drawHeartConstellation() {
+      const canvas = document.getElementById("heartCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const pts = [];
+      for (let t = 0; t < Math.PI * 2; t += 0.14) {
+        const x = 150 + 16 * Math.pow(Math.sin(t), 3) * 5.2;
+        const y = 98 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 4.6;
+        pts.push({ x, y });
+      }
+
+      pts.forEach((p, idx) => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = idx % 2 === 0 ? "#ec4899" : "#64748b";
+        ctx.fill();
       });
+
+      function sparkleAt(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const x = ((clientX - rect.left) / rect.width) * canvas.width;
+        const y = ((clientY - rect.top) / rect.height) * canvas.height;
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#db2777";
+        ctx.fill();
+      }
+
+      canvas.onmousemove = (e) => { if (e.buttons === 1) sparkleAt(e.clientX, e.clientY); };
+      canvas.ontouchmove = (e) => {
+        e.preventDefault();
+        if (e.touches[0]) sparkleAt(e.touches[0].clientX, e.touches[0].clientY);
+      };
     }
 
-    function makeWishSpark() {
-      document.getElementById("spark-icon").innerText = "✨";
-      document.getElementById("wish-action-txt").innerText = "Wish sent for SaHiBa!";
-      fireConfetti();
+    function sendHugBurst() {
+      document.getElementById("hug-emoji").innerText = "🤗💗✨";
+      document.getElementById("hug-msg").innerText = "Big hug sent to SaHiBa!";
+      burstPink();
     }
 
-    function fireConfetti() {
+    function burstPink() {
       confetti({
-        particleCount: 90,
-        spread: 75,
+        particleCount: 95,
+        spread: 76,
         origin: { y: 0.6 },
-        colors: ["#1e3a8a", "#94a3b8", "#f8fafc", "#60a5fa"]
+        colors: ["#ec4899", "#f472b6", "#94a3b8", "#f8fafc"]
       });
     }
   </script>
