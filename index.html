@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For My Bestie SaHiBa 💖</title>
+  <title>Happy Birthday SaHiBa 💖</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,51 +14,50 @@
     }
 
     body {
-      background: linear-gradient(135deg, #ffe6f0 0%, #ffd1e6 50%, #f3d9ff 100%);
+      background: linear-gradient(135deg, #ffeaf2 0%, #ffd6e7 50%, #f5dfff 100%);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
       overflow: hidden;
       color: #4a154b;
+      padding: 15px;
     }
 
-    .container {
-      width: 92%;
-      max-width: 430px;
-      background: rgba(255, 255, 255, 0.92);
-      border-radius: 26px;
-      padding: 24px 20px;
-      box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2);
+    .main-card {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 28px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 40px rgba(214, 51, 132, 0.18);
       text-align: center;
       position: relative;
-      z-index: 10;
       border: 2px solid #ffb3d9;
     }
 
     .step-badge {
       display: inline-block;
-      background: #ff4d94;
+      background: #e94b9b;
       color: #fff;
       font-size: 12px;
       font-weight: 700;
-      padding: 4px 14px;
+      padding: 5px 16px;
       border-radius: 20px;
       margin-bottom: 14px;
       letter-spacing: 0.5px;
     }
 
-    h1, h2 {
-      color: #c2185b;
-      margin-bottom: 10px;
-      font-size: 22px;
+    h1 {
+      color: #3a233c;
+      font-size: 26px;
+      margin-bottom: 6px;
     }
 
-    p {
-      color: #6a1b4d;
+    .subtitle {
+      color: #6c4f6e;
       font-size: 15px;
-      line-height: 1.5;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
 
     .step {
@@ -75,80 +74,141 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .btn {
-      background: linear-gradient(45deg, #ff4081, #f50057);
+    /* Step 1 Split Layout matching your original style */
+    .lock-layout {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .left-oval {
+      width: 240px;
+      height: 190px;
+      border: 3px solid #f082b8;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: #fff9fc;
+      padding: 15px;
+    }
+
+    .left-oval .icons {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .left-oval .label {
+      font-weight: 700;
+      color: #8a5a75;
+      font-size: 16px;
+    }
+
+    .right-keypad-box {
+      background: #fff4f9;
+      border: 2px solid #f7b8d7;
+      border-radius: 22px;
+      padding: 18px;
+      width: 270px;
+    }
+
+    .pass-boxes {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .p-box {
+      width: 44px;
+      height: 44px;
+      border: 2px solid #e0a3c2;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 22px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c2185b;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .key {
+      background: #ffffff;
+      border: 1px solid #f2c2da;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #4a2c40;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .key:hover {
+      background: #ffe0ef;
+    }
+
+    .unlock-btn {
+      width: 100%;
+      margin-top: 12px;
+      background: #e05297;
       color: white;
       border: none;
-      padding: 12px 26px;
+      padding: 11px;
+      border-radius: 25px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+
+    .unlock-btn:hover {
+      background: #c93b80;
+    }
+
+    .btn {
+      background: linear-gradient(45deg, #ff4081, #e05297);
+      color: white;
+      border: none;
+      padding: 12px 28px;
       font-size: 16px;
       font-weight: 600;
       border-radius: 30px;
       cursor: pointer;
-      box-shadow: 0 6px 15px rgba(245, 0, 87, 0.3);
-      transition: transform 0.2s, box-shadow 0.2s;
-      margin-top: 10px;
+      box-shadow: 0 6px 15px rgba(224, 82, 151, 0.3);
+      transition: transform 0.2s;
+      margin-top: 12px;
     }
 
     .btn:hover {
       transform: scale(1.05);
     }
 
-    .btn:active {
-      transform: scale(0.96);
-    }
-
-    /* Passcode Keypad */
-    .pass-display {
-      font-size: 26px;
-      letter-spacing: 8px;
-      background: #fff0f6;
-      border: 2px dashed #ff80ab;
-      border-radius: 14px;
-      padding: 10px;
-      margin: 12px auto;
-      width: 180px;
-      font-weight: bold;
-      color: #d81b60;
-    }
-
-    .keypad {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      max-width: 240px;
-      margin: 12px auto;
-    }
-
-    .key {
-      background: #ffe3ee;
-      border: none;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 18px;
-      font-weight: bold;
-      color: #ad1457;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .key:hover {
-      background: #ffb3d1;
-    }
-
     /* Date & Calendar Step */
     .date-inputs {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       justify-content: center;
-      margin: 15px 0;
+      margin: 16px 0;
     }
 
     select {
-      padding: 10px 14px;
+      padding: 10px 16px;
       border-radius: 12px;
-      border: 2px solid #ff80ab;
-      background: #fff5f8;
-      color: #880e4f;
+      border: 2px solid #f082b8;
+      background: #fff7fb;
+      color: #6a1b4d;
       font-size: 15px;
       font-weight: 600;
       outline: none;
@@ -156,38 +216,39 @@
 
     .calendar-box {
       display: none;
+      max-width: 340px;
       background: #fff0f6;
       border: 2px solid #ff4081;
       border-radius: 16px;
       padding: 14px;
-      margin-top: 14px;
+      margin: 14px auto;
       animation: popIn 0.4s ease;
     }
 
     @keyframes popIn {
-      0% { transform: scale(0.8); opacity: 0; }
+      0% { transform: scale(0.85); opacity: 0; }
       100% { transform: scale(1); opacity: 1; }
     }
 
     .cal-header {
-      background: #ff4081;
+      background: #e05297;
       color: white;
       font-weight: bold;
-      padding: 6px;
+      padding: 7px;
       border-radius: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
-      font-size: 12px;
+      gap: 6px;
+      font-size: 13px;
       font-weight: bold;
     }
 
     .cal-day {
-      padding: 6px 0;
+      padding: 7px 0;
       border-radius: 8px;
       background: white;
       color: #880e4f;
@@ -203,18 +264,19 @@
     /* Yes / No Cartoon Drag Arena */
     .arena {
       position: relative;
-      height: 180px;
+      height: 190px;
+      max-width: 420px;
       background: #fff5f9;
       border-radius: 18px;
-      border: 2px dashed #ff80ab;
-      margin: 14px 0;
+      border: 2px dashed #f082b8;
+      margin: 14px auto;
       overflow: hidden;
     }
 
     .yes-btn {
       position: absolute;
-      left: 24px;
-      top: 70px;
+      left: 28px;
+      top: 75px;
       background: #00c853;
       color: white;
       border: none;
@@ -229,8 +291,8 @@
 
     .no-btn {
       position: absolute;
-      right: 24px;
-      top: 70px;
+      right: 28px;
+      top: 75px;
       background: #ff1744;
       color: white;
       border: none;
@@ -240,14 +302,14 @@
       font-size: 16px;
       cursor: pointer;
       z-index: 2;
-      transition: left 0.4s ease, top 0.4s ease;
+      transition: right 0.4s ease, top 0.4s ease;
     }
 
     .cartoon-helper {
       position: absolute;
-      font-size: 38px;
+      font-size: 40px;
       top: 15px;
-      left: 150px;
+      left: 180px;
       transition: all 0.4s ease;
       pointer-events: none;
       z-index: 3;
@@ -267,26 +329,27 @@
     /* Running Cartoons Track */
     .track {
       position: relative;
-      height: 110px;
+      height: 120px;
+      max-width: 440px;
       background: linear-gradient(to bottom, #e0f7fa 65%, #c8e6c9 65%);
       border-radius: 16px;
       overflow: hidden;
-      margin: 14px 0;
+      margin: 14px auto;
       border: 2px solid #80deea;
     }
 
     .runner {
       position: absolute;
-      bottom: 18px;
-      font-size: 40px;
+      bottom: 20px;
+      font-size: 42px;
       cursor: pointer;
       animation: runBackForth 4s infinite alternate ease-in-out;
     }
 
     .runner2 {
       position: absolute;
-      bottom: 18px;
-      font-size: 38px;
+      bottom: 20px;
+      font-size: 40px;
       cursor: pointer;
       animation: runBackForth2 3.2s infinite alternate ease-in-out;
     }
@@ -295,47 +358,43 @@
       0% { left: 10px; transform: scaleX(1); }
       49% { transform: scaleX(1); }
       50% { transform: scaleX(-1); }
-      100% { left: 280px; transform: scaleX(-1); }
+      100% { left: 360px; transform: scaleX(-1); }
     }
 
     @keyframes runBackForth2 {
       0% { right: 10px; transform: scaleX(-1); }
       49% { transform: scaleX(-1); }
       50% { transform: scaleX(1); }
-      100% { right: 270px; transform: scaleX(1); }
+      100% { right: 350px; transform: scaleX(1); }
     }
 
     /* Mini Game Arena */
     .game-box {
       position: relative;
       height: 210px;
+      max-width: 440px;
       background: #fff0f6;
       border-radius: 18px;
-      border: 2px solid #ff80ab;
+      border: 2px solid #f082b8;
       overflow: hidden;
-      margin: 12px 0;
+      margin: 12px auto;
     }
 
     .target-item {
       position: absolute;
-      font-size: 32px;
+      font-size: 34px;
       cursor: pointer;
       transition: transform 0.15s;
     }
 
-    .target-item:active {
-      transform: scale(1.4);
-    }
-
-    /* Progress Bar */
     .meter-wrap {
-      width: 100%;
+      max-width: 440px;
       height: 22px;
       background: #ffe0ec;
       border-radius: 12px;
       overflow: hidden;
-      margin: 14px 0;
-      border: 1px solid #ff80ab;
+      margin: 14px auto;
+      border: 1px solid #f082b8;
     }
 
     .meter-fill {
@@ -349,7 +408,7 @@
     .floating-heart {
       position: fixed;
       pointer-events: none;
-      font-size: 22px;
+      font-size: 24px;
       animation: floatUp 1.4s ease-out forwards;
       z-index: 999;
     }
@@ -362,43 +421,60 @@
 </head>
 <body>
 
-<div class="container">
+<div class="main-card">
   <div class="step-badge" id="stepBadge">Step 1 / 12</div>
 
-  <!-- STEP 1: Passcode Lock (English Only) -->
+  <!-- STEP 1: Passcode Lock (English Only, Matching Visual Style) -->
   <div class="step active" id="step1">
-    <h1>Secret Bestie Vault 🔐</h1>
-    <p>When did we officially become besties?<br><small>(Hint: 0501 for 5th January)</small></p>
-    <div class="pass-display" id="passDisplay">____</div>
-    <div class="keypad">
-      <button class="key" onclick="pressKey('1')">1</button>
-      <button class="key" onclick="pressKey('2')">2</button>
-      <button class="key" onclick="pressKey('3')">3</button>
-      <button class="key" onclick="pressKey('4')">4</button>
-      <button class="key" onclick="pressKey('5')">5</button>
-      <button class="key" onclick="pressKey('6')">6</button>
-      <button class="key" onclick="pressKey('7')">7</button>
-      <button class="key" onclick="pressKey('8')">8</button>
-      <button class="key" onclick="pressKey('9')">9</button>
-      <button class="key" onclick="clearPass()">C</button>
-      <button class="key" onclick="pressKey('0')">0</button>
-      <button class="key" onclick="checkPass()">✔</button>
+    <h1>When did we officially become besties?</h1>
+    <p class="subtitle">Enter passcode to unlock: <small>(Hint: 0501)</small></p>
+
+    <div class="lock-layout">
+      <div class="left-oval">
+        <div class="icons">💗 ✨ 💗</div>
+        <div class="label">For SaHiBa ✨</div>
+      </div>
+
+      <div class="right-keypad-box">
+        <div style="font-weight:700; color:#5a3b52; font-size:15px;">Enter passcode</div>
+        <div class="pass-boxes">
+          <div class="p-box" id="b0"></div>
+          <div class="p-box" id="b1"></div>
+          <div class="p-box" id="b2"></div>
+          <div class="p-box" id="b3"></div>
+        </div>
+        <div class="keypad">
+          <button class="key" onclick="pressKey('1')">1</button>
+          <button class="key" onclick="pressKey('2')">2</button>
+          <button class="key" onclick="pressKey('3')">3</button>
+          <button class="key" onclick="pressKey('4')">4</button>
+          <button class="key" onclick="pressKey('5')">5</button>
+          <button class="key" onclick="pressKey('6')">6</button>
+          <button class="key" onclick="pressKey('7')">7</button>
+          <button class="key" onclick="pressKey('8')">8</button>
+          <button class="key" onclick="pressKey('9')">9</button>
+          <button class="key" onclick="clearPass()">C</button>
+          <button class="key" onclick="pressKey('0')">0</button>
+          <button class="key" onclick="backspacePass()">⌫</button>
+        </div>
+        <button class="unlock-btn" onclick="checkPass()">UNLOCK</button>
+        <p id="passError" style="color:#d50000; font-size:12px; margin-top:6px;"></p>
+      </div>
     </div>
-    <p id="passError" style="color:#d50000; font-size:13px; margin:0;"></p>
   </div>
 
   <!-- STEP 2: Welcome -->
   <div class="step" id="step2">
     <h1>Hey SaHiBa! ✨</h1>
-    <p>I made something super special just for my favorite bestie in the world. Ready for a little adventure?</p>
-    <div style="font-size: 55px; margin: 15px 0;">🐰💖🐼</div>
-    <button class="btn" onclick="goStep(3)">Let's Go! 🚀</button>
+    <p class="subtitle">I made a special interactive surprise just for my favorite bestie. Ready to play?</p>
+    <div style="font-size: 58px; margin: 15px 0;">🐰💖🐼</div>
+    <button class="btn" onclick="goStep(3)">Let's Start! 🚀</button>
   </div>
 
   <!-- STEP 3: Exact Date Check (5 January) + Locked Calendar & Next -->
   <div class="step" id="step3">
     <h1>Our Special Day 📅</h1>
-    <p><strong>What is that special day when we became besties?</strong></p>
+    <p class="subtitle"><strong>What is that special day when we became besties?</strong></p>
     <div class="date-inputs">
       <select id="daySelect" onchange="validateSpecialDate()">
         <option value="">Select Day</option>
@@ -421,9 +497,9 @@
         <option value="December">December</option>
       </select>
     </div>
-    <p id="dateHint" style="font-size:13px; color:#d81b60;">Pick the exact date to unlock the calendar & Next button!</p>
+    <p id="dateHint" style="font-size:13px; color:#d81b60;">Select the exact date to reveal the calendar & Next button!</p>
 
-    <!-- Calendar stays hidden until 5 January is selected -->
+    <!-- Calendar hidden until 5 January is selected -->
     <div class="calendar-box" id="calendarBox">
       <div class="cal-header">🎉 JANUARY — Besties Forever Day! 🎉</div>
       <div class="cal-grid">
@@ -438,14 +514,14 @@
       <p style="margin-top:8px; font-size:13px; font-weight:bold; color:#c2185b;">5 January — The best day ever!</p>
     </div>
 
-    <!-- Next button stays hidden until exact date is entered -->
+    <!-- Next button hidden until exact date is selected -->
     <button class="btn" id="dateNextBtn" style="display:none;" onclick="goStep(4)">Next ➡</button>
   </div>
 
   <!-- STEP 4: Cartoon Drags "No" to "Yes" -->
   <div class="step" id="step4">
     <h1>Quick Question! 🙈</h1>
-    <p>Do you promise to stay my bestie forever and ever?</p>
+    <p class="subtitle">Do you promise to stay my bestie forever and ever?</p>
     <div class="arena" id="arena">
       <div class="cartoon-helper" id="cartoonHelper">🧸</div>
       <button class="yes-btn" id="yesBtn" onclick="acceptForever()">YES! 💖</button>
@@ -457,46 +533,45 @@
   <!-- STEP 5: Constellation Heart Drawing with Heart Burst -->
   <div class="step" id="step5">
     <h1>Bestie Constellation ✨</h1>
-    <p>Tap & trace inside the heart — watch mini hearts pop out!</p>
+    <p class="subtitle">Tap & trace inside the heart — watch mini hearts pop out!</p>
     <canvas id="heartCanvas" width="280" height="240"></canvas>
-    <p id="heartProgress" style="font-size:13px; font-weight:bold;">Hearts popped: 0 / 10</p>
+    <p id="heartProgress" style="font-size:14px; font-weight:bold;">Hearts popped: 0 / 10</p>
     <button class="btn" id="heartNextBtn" style="display:none;" onclick="goStep(6)">Next ➡</button>
   </div>
 
   <!-- STEP 6: Bestie Gift Box -->
   <div class="step" id="step6">
     <h1>Tap Your Surprise Box 🎁</h1>
-    <p>Tap the gift box 5 times to open what's inside!</p>
+    <p class="subtitle">Tap the gift box 5 times to open what's inside!</p>
     <div id="giftBox" style="font-size:80px; cursor:pointer; margin:15px 0; transition:transform 0.15s;" onclick="tapGift()">🎁</div>
     <p id="giftText">Taps: 0 / 5</p>
     <button class="btn" id="giftNextBtn" style="display:none;" onclick="goStep(7)">Next ➡</button>
   </div>
 
-  <!-- STEP 7: Friendship Dice / Spinner -->
+  <!-- STEP 7: Treat Wheel -->
   <div class="step" id="step7">
     <h1>Bestie Treat Wheel 🎡</h1>
-    <p>Spin to see what treat you owe me next time!</p>
-    <div id="wheelResult" style="font-size:28px; font-weight:bold; background:#fff0f6; padding:18px; border-radius:16px; margin:14px 0; border:2px dashed #ff4081;">❓❓❓</div>
+    <p class="subtitle">Spin to see what treat you owe me next time!</p>
+    <div id="wheelResult" style="font-size:26px; font-weight:bold; background:#fff0f6; padding:18px; border-radius:16px; margin:14px auto; max-width:340px; border:2px dashed #ff4081;">❓❓❓</div>
     <button class="btn" id="spinBtn" onclick="spinTreat()">Spin Now 🎲</button>
     <button class="btn" id="spinNextBtn" style="display:none;" onclick="goStep(8)">Next ➡</button>
   </div>
 
-  <!-- STEP 8: Cartoon Characters Running Back & Forth (Interactive) -->
+  <!-- STEP 8: Cartoon Characters Running Back & Forth -->
   <div class="step" id="step8">
     <h1>Bestie Chase! 🏃‍♀️💨</h1>
-    <p>Tap the running cartoons to make them drop hearts!</p>
+    <p class="subtitle">Tap the running cartoons to make them burst with hearts!</p>
     <div class="track">
-      <div class="runner" onclick="spawnHearts(event, 5)">🐰</div>
-      <div class="runner2" onclick="spawnHearts(event, 5)">🐱</div>
+      <div class="runner" onclick="spawnHearts(event, 6)">🐰</div>
+      <div class="runner2" onclick="spawnHearts(event, 6)">🐱</div>
     </div>
-    <p style="font-size:13px;">Look at them running after each other just like us!</p>
     <button class="btn" onclick="goStep(9)">Play Mini-Game 🎮</button>
   </div>
 
-  <!-- STEP 9: Catch the Running Cartoon & Hearts Game -->
+  <!-- STEP 9: Catch the Hearts Game -->
   <div class="step" id="step9">
     <h1>Catch the Hearts! 💘</h1>
-    <p>Tap 8 bouncing hearts to unlock the next level!</p>
+    <p class="subtitle">Tap 8 bouncing hearts to unlock the next level!</p>
     <div class="game-box" id="catchArena">
       <div class="target-item" id="bouncingHeart" onclick="catchHeart(event)">💖</div>
     </div>
@@ -504,13 +579,13 @@
     <button class="btn" id="catchNextBtn" style="display:none;" onclick="goStep(10)">Awesome! Next ➡</button>
   </div>
 
-  <!-- STEP 10: Cartoon Tug-of-Love Power Bar -->
+  <!-- STEP 10: Cartoon Race & Power Meter -->
   <div class="step" id="step10">
     <h1>Charge Our Bestie Power ⚡</h1>
-    <p>Keep tapping the button so our cartoon buddy reaches the trophy!</p>
-    <div style="position:relative; height:60px; background:#fff0f6; border-radius:14px; margin:10px 0; border:2px solid #ff80ab;">
-      <div id="powerRunner" style="position:absolute; left:5px; top:8px; font-size:36px; transition:left 0.2s;">🐼</div>
-      <div style="position:absolute; right:10px; top:8px; font-size:36px;">🏆</div>
+    <p class="subtitle">Keep tapping fast so our panda reaches the trophy!</p>
+    <div style="position:relative; height:60px; max-width:440px; background:#fff0f6; border-radius:14px; margin:10px auto; border:2px solid #f082b8;">
+      <div id="powerRunner" style="position:absolute; left:8px; top:8px; font-size:36px; transition:left 0.2s;">🐼</div>
+      <div style="position:absolute; right:12px; top:8px; font-size:36px;">🏆</div>
     </div>
     <div class="meter-wrap">
       <div class="meter-fill" id="powerFill"></div>
@@ -522,14 +597,14 @@
   <!-- STEP 11: Pop All Magic Bubbles -->
   <div class="step" id="step11">
     <h1>Pop the Magic Bubbles! 🫧</h1>
-    <p>Tap all 6 floating bubbles to release good vibes!</p>
+    <p class="subtitle">Tap all 6 floating surprises to release good vibes!</p>
     <div class="game-box" id="bubbleArena" style="display:flex; flex-wrap:wrap; justify-content:space-around; align-items:center; padding:15px;">
-      <span style="font-size:44px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
-      <span style="font-size:44px; cursor:pointer;" onclick="popBubble(this, event)">🎈</span>
-      <span style="font-size:44px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
-      <span style="font-size:44px; cursor:pointer;" onclick="popBubble(this, event)">🎀</span>
-      <span style="font-size:44px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
-      <span style="font-size:44px; cursor:pointer;" onclick="popBubble(this, event)">🧁</span>
+      <span style="font-size:48px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
+      <span style="font-size:48px; cursor:pointer;" onclick="popBubble(this, event)">🎈</span>
+      <span style="font-size:48px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
+      <span style="font-size:48px; cursor:pointer;" onclick="popBubble(this, event)">🎀</span>
+      <span style="font-size:48px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
+      <span style="font-size:48px; cursor:pointer;" onclick="popBubble(this, event)">🧁</span>
     </div>
     <p id="bubbleCount">Popped: 0 / 6</p>
     <button class="btn" id="bubbleNextBtn" style="display:none;" onclick="goStep(12)">Final Surprise 🎉</button>
@@ -537,16 +612,15 @@
 
   <!-- STEP 12: Interactive Celebration & Candle Blow -->
   <div class="step" id="step12">
-    <h1>Happy Bestie Celebration, SaHiBa! 🎂</h1>
-    <p>Tap the candle to blow it out & launch fireworks!</p>
-    <div id="cakeArea" style="font-size:75px; cursor:pointer; margin:12px 0;" onclick="blowCandle(event)">🎂🕯️</div>
+    <h1>Happy Birthday & Bestie Day, SaHiBa! 🎂</h1>
+    <p class="subtitle">Tap the candle to blow it out & launch fireworks!</p>
+    <div id="cakeArea" style="font-size:78px; cursor:pointer; margin:12px 0;" onclick="blowCandle(event)">🎂🕯️</div>
     <p id="finalMsg" style="font-weight:bold; color:#c2185b;">Besties since 5 January — forever to go! 💖</p>
     <button class="btn" onclick="location.reload()">Replay Adventure 🔄</button>
   </div>
 </div>
 
 <script>
-  // Navigation
   function goStep(stepNum) {
     document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
     document.getElementById('step' + stepNum).classList.add('active');
@@ -555,7 +629,6 @@
     if (stepNum === 9) moveBouncingHeart();
   }
 
-  // Floating Hearts Helper
   function spawnHearts(e, count = 4) {
     const emojis = ['💖', '💗', '💓', '💕', '💘', '✨'];
     const x = e.clientX || (e.touches && e.touches[0].clientX) || window.innerWidth / 2;
@@ -571,26 +644,35 @@
     }
   }
 
-  // Step 1: Passcode (0501)
+  // Step 1: 4-box Passcode (0501)
   let pass = '';
+  function updatePassBoxes() {
+    for (let i = 0; i < 4; i++) {
+      document.getElementById('b' + i).innerText = pass[i] ? '•' : '';
+    }
+  }
   function pressKey(num) {
     if (pass.length < 4) {
       pass += num;
-      document.getElementById('passDisplay').innerText = pass.padEnd(4, '_');
+      updatePassBoxes();
     }
+  }
+  function backspacePass() {
+    pass = pass.slice(0, -1);
+    updatePassBoxes();
   }
   function clearPass() {
     pass = '';
-    document.getElementById('passDisplay').innerText = '____';
+    updatePassBoxes();
     document.getElementById('passError').innerText = '';
   }
   function checkPass() {
     if (pass === '0501') {
       goStep(2);
     } else {
-      document.getElementById('passError').innerText = 'Oops! Hint: 0501 (5 January)';
+      document.getElementById('passError').innerText = 'Wrong passcode! Try 0501 (5 January)';
       pass = '';
-      document.getElementById('passDisplay').innerText = '____';
+      updatePassBoxes();
     }
   }
 
@@ -605,12 +687,12 @@
     if (day === '5' && month === 'January') {
       calBox.style.display = 'block';
       nextBtn.style.display = 'inline-block';
-      hint.innerText = 'Yay! Exact date matched: 5 January! 🎉';
+      hint.innerText = 'Exact match: 5 January! Calendar & Next unlocked! 🎉';
       hint.style.color = '#00c853';
     } else {
       calBox.style.display = 'none';
       nextBtn.style.display = 'none';
-      hint.innerText = 'Not quite! Select the exact special day (5 January) to unlock.';
+      hint.innerText = 'Select the exact special day (5 January) to unlock!';
       hint.style.color = '#d50000';
     }
   }
@@ -625,19 +707,19 @@
 
     if (dragStage === 1) {
       helper.innerText = '🧸💨';
-      helper.style.left = '220px';
-      helper.style.top = '65px';
-      noBtn.style.right = '95px';
-      status.innerText = 'Hey! Cartoon buddy caught the "No" button!';
+      helper.style.left = '290px';
+      helper.style.top = '70px';
+      noBtn.style.right = '115px';
+      status.innerText = 'Cartoon buddy grabbed the "No" button!';
     } else if (dragStage === 2) {
-      helper.style.left = '130px';
-      noBtn.style.right = '175px';
-      status.innerText = 'Dragging "No" closer to "YES"... 😂';
+      helper.style.left = '170px';
+      noBtn.style.right = '220px';
+      status.innerText = 'Dragging "No" all the way to "YES"... 😂';
     } else {
       helper.innerText = '🧸💖';
-      helper.style.left = '35px';
+      helper.style.left = '45px';
       noBtn.style.display = 'none';
-      status.innerText = 'Cartoon tossed "No" away! Only YES remains! 🎉';
+      status.innerText = 'Cartoon kicked "No" out! Only YES remains! 🎉';
     }
   }
 
@@ -653,7 +735,6 @@
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Draw glowing dotted heart outline
     const points = [];
     for (let t = 0; t < Math.PI * 2; t += 0.25) {
       const x = 140 + 8 * (16 * Math.pow(Math.sin(t), 3));
@@ -685,13 +766,11 @@
       const cx = clientX - rect.left;
       const cy = clientY - rect.top;
 
-      // Draw glowing pink trail inside heart
       ctx.fillStyle = '#ff4081';
       ctx.beginPath();
       ctx.arc(cx, cy, 6, 0, Math.PI * 2);
       ctx.fill();
 
-      // Pop mini hearts out!
       spawnHearts({ clientX, clientY }, 3);
       poppedHearts++;
       document.getElementById('heartProgress').innerText = `Hearts popped: ${Math.min(poppedHearts, 10)} / 10`;
@@ -756,7 +835,7 @@
     power += 20;
     spawnHearts(e, 3);
     document.getElementById('powerFill').style.width = power + '%';
-    document.getElementById('powerRunner').style.left = (power * 2.6) + 'px';
+    document.getElementById('powerRunner').style.left = (power * 3.6) + 'px';
     if (power >= 100) {
       document.getElementById('powerRunner').innerText = '🐼🏆';
       document.getElementById('chargeBtn').style.display = 'none';
