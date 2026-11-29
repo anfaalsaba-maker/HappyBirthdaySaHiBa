@@ -269,8 +269,15 @@
   </main>
 
   <script>
-    // APNA SAHI PASSWORD YAHAN LIKHEIN:
-    const CORRECT_PASSWORD = "10 JANUARY";
+    // SAHI PASSWORD: 11 OCTOBER
+    const ACCEPTED_PASSWORDS = [
+      "11 october",
+      "11 oct",
+      "11oct",
+      "11/10",
+      "11-10",
+      "11.10"
+    ];
 
     // 13 PICTURES (pic1.jpg ... pic13.jpg) AUR HAR EK KE NEECHE SHOW HONE WALI WISH:
     const birthdayPics = [
@@ -347,7 +354,6 @@
       const card = document.getElementById("lock-card");
 
       const typed = input.value.trim().toLowerCase().replace(/\s+/g, " ");
-      const right = CORRECT_PASSWORD.trim().toLowerCase().replace(/\s+/g, " ");
 
       if (!typed) {
         err.innerText = "Pehle password likhein!";
@@ -355,7 +361,7 @@
         return;
       }
 
-      if (typed === right) {
+      if (ACCEPTED_PASSWORDS.includes(typed)) {
         err.innerText = "";
         document.getElementById("lock-screen").style.display = "none";
         document.getElementById("gallery-page").style.display = "block";
