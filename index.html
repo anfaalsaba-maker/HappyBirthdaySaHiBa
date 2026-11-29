@@ -96,12 +96,12 @@
     h1, h2 {
       font-family: 'Fredoka', sans-serif;
       color: var(--ink);
-      line-height: 1.2;
+      line-height: 1.25;
       margin-bottom: 6px;
     }
 
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.45rem; }
+    h1 { font-size: 1.48rem; }
+    h2 { font-size: 1.42rem; }
 
     .sub {
       color: var(--sub);
@@ -278,14 +278,43 @@
       transition: width 0.35s ease;
     }
 
+    .date-type-box {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .date-input {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #94a3b8;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+      width: 215px;
+    }
+
+    .date-input:focus {
+      border-color: var(--shock-pink);
+      box-shadow: 0 0 0 3px rgba(255, 20, 147, 0.15);
+    }
+
     .cal-box {
+      display: none;
       max-width: 340px;
-      margin: 8px auto 0;
+      margin: 10px auto 0;
       background: #ffffff;
       border: 1.5px solid var(--grey-line);
       border-radius: 20px;
       padding: 14px;
+      animation: fadeSlide 0.35s ease;
     }
+
+    .cal-box.visible { display: block; }
 
     .cal-head {
       font-weight: 700;
@@ -297,7 +326,7 @@
     .cal-days, .cal-dates {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 5px;
       font-size: 0.78rem;
     }
 
@@ -309,15 +338,27 @@
 
     .cal-day {
       padding: 6px 2px;
-      border-radius: 8px;
+      border-radius: 10px;
       color: var(--ink);
+      min-height: 34px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
 
-    .cal-day.marked {
-      background: var(--shock-pink);
-      color: #ffffff;
+    .cal-day.heart-day {
+      background: var(--shock-soft);
+      border: 1.5px solid var(--shock-pink);
+      color: var(--shock-dark);
       font-weight: 700;
-      box-shadow: 0 4px 10px rgba(255, 20, 147, 0.35);
+    }
+
+    .mini-heart {
+      font-size: 0.85rem;
+      line-height: 1;
+      margin-top: 1px;
+      animation: iconFloat 1.6s ease-in-out infinite;
     }
 
     .wish-stack {
@@ -375,9 +416,10 @@
       font-weight: 500;
     }
 
+    /* All 13 Pictures in One Step + Wish Directly Below Clicked Picture */
     .pics-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 12px;
       margin-top: 10px;
     }
@@ -396,7 +438,7 @@
 
     .pic-thumb {
       width: 100%;
-      height: 150px;
+      height: 145px;
       border-radius: 11px;
       overflow: hidden;
       background: linear-gradient(145deg, #cbd5e1, var(--shock-soft));
@@ -470,7 +512,7 @@
 
   <div class="top-bar" id="top-bar">
     <div id="dots-list" style="display:flex; gap:4px; align-items:center;"></div>
-    <span class="step-label" id="step-count">1/14</span>
+    <span class="step-label" id="step-count">1/13</span>
   </div>
 
   <!-- STEP 1: KEYPAD LOCK -->
@@ -540,18 +582,31 @@
     </div>
   </section>
 
-  <!-- STEP 3: MARK IT FOREVER CALENDAR -->
+  <!-- STEP 3: BESTIE DATE PROMPT + CALENDAR WITH HEART ON 10 JANUARY -->
   <section class="card" id="step-3">
     <div class="float-icon">📅</div>
-    <h2>Mark It Forever</h2>
-    <p class="sub">Your Special Day ✨</p>
-    <div class="cal-box">
-      <div class="cal-head">SPECIAL DAY</div>
+    <h2>हम बेस्टी कब बने थे</h2>
+    <p class="sub" id="friend-date-hint">Type the day here:</p>
+
+    <div class="date-type-box">
+      <input
+        type="text"
+        class="date-input"
+        id="friend-date-input"
+        placeholder="Type here..."
+        onkeydown="if(event.key==='Enter') revealJanCalendar()"
+      />
+      <button class="btn-pink" onclick="revealJanCalendar()">Show Calendar</button>
+    </div>
+
+    <div class="cal-box" id="jan-cal-box">
+      <div class="cal-head">JANUARY • 10 💗</div>
       <div class="cal-days">
         <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
       </div>
       <div class="cal-dates" id="cal-grid"></div>
     </div>
+
     <div class="btn-row">
       <button class="btn-grey" onclick="goStep(2)">Back</button>
       <button class="btn-pink" onclick="goStep(4)">Next</button>
@@ -599,79 +654,55 @@
     </div>
   </section>
 
-  <!-- STEP 7: OUR MEMORIES (PICS 1 - 4) -->
-  <section class="card" id="step-7" style="max-width:680px;">
+  <!-- STEP 7: ALL 13 MEMORIES IN ONE SINGLE STEP -->
+  <section class="card" id="step-7" style="max-width:780px;">
     <div class="float-icon">📸</div>
-    <h2>Our Memories (1 - 4)</h2>
-    <p class="sub">Click a picture to see its wish right below it:</p>
-    <div class="pics-grid" id="grid-p1-4"></div>
+    <h2>Our Memories (1 – 13)</h2>
+    <p class="sub">Click any picture to see its birthday wish right below it:</p>
+    <div class="pics-grid" id="grid-all-13"></div>
     <div class="btn-row">
       <button class="btn-grey" onclick="goStep(6)">Back</button>
       <button class="btn-pink" onclick="goStep(8)">Next</button>
     </div>
   </section>
 
-  <!-- STEP 8: OUR MEMORIES (PICS 5 - 8) -->
-  <section class="card" id="step-8" style="max-width:680px;">
-    <div class="float-icon">🎞️</div>
-    <h2>Our Memories (5 - 8)</h2>
-    <p class="sub">Click a picture to see its wish right below it:</p>
-    <div class="pics-grid" id="grid-p5-8"></div>
+  <!-- STEP 8: CONSTELLATION -->
+  <section class="card" id="step-8">
+    <div class="float-icon">💗</div>
+    <h2>Constellation</h2>
+    <p class="sub">Touch or drag to move your heart constellation ✨</p>
+    <canvas id="heartStarCanvas" width="300" height="185"></canvas>
     <div class="btn-row">
       <button class="btn-grey" onclick="goStep(7)">Back</button>
       <button class="btn-pink" onclick="goStep(9)">Next</button>
     </div>
   </section>
 
-  <!-- STEP 9: OUR MEMORIES (PICS 9 - 13) -->
-  <section class="card" id="step-9" style="max-width:740px;">
-    <div class="float-icon">🌟</div>
-    <h2>Our Memories (9 - 13)</h2>
-    <p class="sub">Click a picture to see its wish right below it:</p>
-    <div class="pics-grid" id="grid-p9-13"></div>
+  <!-- STEP 9: SPECIAL NOTE -->
+  <section class="card" id="step-9">
+    <div class="float-icon">🌸</div>
+    <h2>Always Remember</h2>
+    <p class="sub">Your smile and your presence make every day brighter, SaHiBa.</p>
     <div class="btn-row">
       <button class="btn-grey" onclick="goStep(8)">Back</button>
       <button class="btn-pink" onclick="goStep(10)">Next</button>
     </div>
   </section>
 
-  <!-- STEP 10: CONSTELLATION -->
+  <!-- STEP 10: VIRTUAL HUG AT THE END -->
   <section class="card" id="step-10">
-    <div class="float-icon">💗</div>
-    <h2>Constellation</h2>
-    <p class="sub">Touch or drag to move your heart constellation ✨</p>
-    <canvas id="heartStarCanvas" width="300" height="185"></canvas>
-    <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(9)">Back</button>
-      <button class="btn-pink" onclick="goStep(11)">Next</button>
-    </div>
-  </section>
-
-  <!-- STEP 11: SPECIAL NOTE -->
-  <section class="card" id="step-11">
-    <div class="float-icon">🌸</div>
-    <h2>Always Remember</h2>
-    <p class="sub">Your smile and your presence make every day brighter, SaHiBa.</p>
-    <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(10)">Back</button>
-      <button class="btn-pink" onclick="goStep(12)">Next</button>
-    </div>
-  </section>
-
-  <!-- STEP 12: VIRTUAL HUG AT THE END -->
-  <section class="card" id="step-12">
     <div class="float-icon" id="hug-face">🧸💗</div>
     <h2>Virtual Hug For Ya!</h2>
     <p class="sub" id="hug-note">Happy Birthday, SaHiBa!</p>
     <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(11)">Back</button>
+      <button class="btn-grey" onclick="goStep(9)">Back</button>
       <button class="btn-pink" onclick="doHugSpark()">Send Hug</button>
-      <button class="btn-pink" onclick="goStep(13)">Next</button>
+      <button class="btn-pink" onclick="goStep(11)">Next</button>
     </div>
   </section>
 
-  <!-- STEP 13: WILL YOU BE MINE? -->
-  <section class="card" id="step-13">
+  <!-- STEP 11: WILL YOU BE MINE? -->
+  <section class="card" id="step-11">
     <div class="float-icon">💗✨</div>
     <h2>Will you be mine?</h2>
     <div class="mine-banner">
@@ -679,13 +710,25 @@
       <button class="btn-pink" onclick="sayYesMine()">Forever Yes 💗</button>
     </div>
     <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(12)">Back</button>
-      <button class="btn-pink" onclick="goStep(14)">Final</button>
+      <button class="btn-grey" onclick="goStep(10)">Back</button>
+      <button class="btn-pink" onclick="goStep(12)">Next</button>
     </div>
   </section>
 
-  <!-- STEP 14: HAPPY BIRTHDAY FINALE -->
-  <section class="card" id="step-14">
+  <!-- STEP 12: SPARK CELEBRATION -->
+  <section class="card" id="step-12">
+    <div class="float-icon">✨</div>
+    <h2>Birthday Sparkle</h2>
+    <p class="sub">Ek aur sparkle SaHiBa ke naam!</p>
+    <div class="btn-row">
+      <button class="btn-grey" onclick="goStep(11)">Back</button>
+      <button class="btn-pink" onclick="sparkBurst()">Sparkle</button>
+      <button class="btn-pink" onclick="goStep(13)">Final</button>
+    </div>
+  </section>
+
+  <!-- STEP 13: HAPPY BIRTHDAY FINALE -->
+  <section class="card" id="step-13">
     <div class="float-icon">🎉</div>
     <h2>Happy Birthday, SaHiBa!</h2>
     <p class="sub">Made with love for you.</p>
@@ -696,9 +739,15 @@
   </section>
 
   <script>
-    const TOTAL = 14;
+    const TOTAL = 13;
     const PASSCODE = "1110";
     let codeVal = "";
+
+    const ACCEPTED_JAN_10 = [
+      "10 january", "10 jan", "january 10", "jan 10",
+      "10/01", "10-01", "10.01", "10/1", "10-1",
+      "10 जनवरी", "१० जनवरी"
+    ];
 
     const PICS = [
       { file: "pic1.jpg", wish: "Happy Birthday SaHiBa! May your days always stay bright." },
@@ -726,18 +775,34 @@
       }
     })();
 
-    (function buildCalendar() {
+    (function buildJanCalendar() {
       const grid = document.getElementById("cal-grid");
-      for (let e = 0; e < 3; e++) {
-        grid.appendChild(document.createElement("div"));
-      }
       for (let d = 1; d <= 31; d++) {
         const cell = document.createElement("div");
-        cell.className = "cal-day" + (d === 11 ? " marked" : "");
-        cell.innerText = d;
+        if (d === 10) {
+          cell.className = "cal-day heart-day";
+          cell.innerHTML = `<span>10</span><span class="mini-heart">💗</span>`;
+        } else {
+          cell.className = "cal-day";
+          cell.innerText = d;
+        }
         grid.appendChild(cell);
       }
     })();
+
+    function revealJanCalendar() {
+      const raw = document.getElementById("friend-date-input").value.trim().toLowerCase().replace(/\s+/g, " ");
+      const hint = document.getElementById("friend-date-hint");
+      const calBox = document.getElementById("jan-cal-box");
+
+      if (ACCEPTED_JAN_10.includes(raw)) {
+        hint.innerText = "10 January 💗";
+        calBox.classList.add("visible");
+        sparkBurst();
+      } else {
+        hint.innerText = "Try again!";
+      }
+    }
 
     (function buildSixPops() {
       const sixGrid = document.getElementById("six-pop-grid");
@@ -798,7 +863,7 @@
     function checkPin() {
       if (codeVal === PASSCODE) {
         document.getElementById("wrong-zone").classList.remove("show");
-        mountPics();
+        mountAll13Pics();
         goStep(2);
         document.getElementById("load-fill").style.width = "100%";
         sparkBurst();
@@ -836,7 +901,7 @@
       for (let i = 1; i <= TOTAL; i++) {
         document.getElementById("sdot-" + i).classList.toggle("active", i === n);
       }
-      if (n === 10) initConstellation();
+      if (n === 8) initConstellation();
     }
 
     function showNoTrap() {
@@ -863,37 +928,29 @@
       wIndex++;
     }
 
-    function makePicCard(idx) {
-      const item = PICS[idx];
-      const card = document.createElement("div");
-      card.className = "pic-item";
-      card.onclick = () => {
-        const wasOpen = card.classList.contains("open");
-        document.querySelectorAll(".pic-item").forEach(c => c.classList.remove("open"));
-        if (!wasOpen) card.classList.add("open");
-      };
+    function mountAll13Pics() {
+      const grid = document.getElementById("grid-all-13");
+      grid.innerHTML = "";
 
-      card.innerHTML = `
-        <div class="pic-thumb">
-          <img src="${item.file}" alt="Pic ${idx + 1}" onload="this.parentElement.classList.remove('missing')" onerror="this.parentElement.classList.add('missing')" />
-          <div class="pic-alt-label">Pic ${idx + 1}</div>
-        </div>
-        <div class="pic-action-txt">Tap for Wish</div>
-        <div class="wish-under-pic">${item.wish}</div>
-      `;
-      return card;
-    }
+      PICS.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "pic-item";
+        card.onclick = () => {
+          const wasOpen = card.classList.contains("open");
+          document.querySelectorAll(".pic-item").forEach(c => c.classList.remove("open"));
+          if (!wasOpen) card.classList.add("open");
+        };
 
-    function mountPics() {
-      const g1 = document.getElementById("grid-p1-4");
-      const g2 = document.getElementById("grid-p5-8");
-      const g3 = document.getElementById("grid-p9-13");
-      g1.innerHTML = "";
-      g2.innerHTML = "";
-      g3.innerHTML = "";
-      for (let i = 0; i < 4; i++) g1.appendChild(makePicCard(i));
-      for (let i = 4; i < 8; i++) g2.appendChild(makePicCard(i));
-      for (let i = 8; i < 13; i++) g3.appendChild(makePicCard(i));
+        card.innerHTML = `
+          <div class="pic-thumb">
+            <img src="${item.file}" alt="Pic ${idx + 1}" onload="this.parentElement.classList.remove('missing')" onerror="this.parentElement.classList.add('missing')" />
+            <div class="pic-alt-label">Pic ${idx + 1}</div>
+          </div>
+          <div class="pic-action-txt">Tap for Wish</div>
+          <div class="wish-under-pic">${item.wish}</div>
+        `;
+        grid.appendChild(card);
+      });
     }
 
     function initConstellation() {
