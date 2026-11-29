@@ -11,7 +11,6 @@
       --bg-grad: radial-gradient(circle at top, #2e1a47 0%, #150b28 55%, #0a0514 100%);
       --gold: #f6d365;
       --gold-soft: #fff0bd;
-      --lilac: #e0c3fc;
       --glass: rgba(31, 18, 54, 0.88);
       --border: rgba(246, 211, 101, 0.38);
       --text: #f8f4ff;
@@ -33,7 +32,6 @@
       overflow-x: hidden;
     }
 
-    /* LOCK SCREEN */
     #lock-screen {
       min-height: 92vh;
       display: flex;
@@ -106,7 +104,6 @@
       75% { transform: translateX(8px); }
     }
 
-    /* MAIN GALLERY PAGE */
     #gallery-page {
       display: none;
       max-width: 980px;
@@ -145,7 +142,6 @@
       line-height: 1.65;
     }
 
-    /* 13 PICTURES GRID */
     .pics-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -191,7 +187,6 @@
       font-weight: 600;
     }
 
-    /* WISH BOX DIRECTLY UNDER THE CLICKED PICTURE */
     .pic-wish-box {
       display: none;
       margin-top: 10px;
@@ -236,7 +231,6 @@
 </head>
 <body>
 
-  <!-- LOCK SCREEN -->
   <section id="lock-screen">
     <div class="lock-card" id="lock-card">
       <div style="font-size:2.6rem; margin-bottom:6px;">🔐</div>
@@ -254,7 +248,6 @@
     </div>
   </section>
 
-  <!-- 13 PICTURES GALLERY WITH WISHES UNDER EACH CLICKED PICTURE -->
   <main id="gallery-page">
     <div class="top-banner">
       <h2 class="main-head">Happy Birthday, SaHiBa! ✨</h2>
@@ -269,7 +262,7 @@
   </main>
 
   <script>
-    // ACCEPTED PASSWORDS (11 OCTOBER + 11:00 TIME)
+    // 11 OCTOBER aur 11:00 ke sab common variants allowed hain
     const ACCEPTED_PASSWORDS = [
       "11 october",
       "11october",
@@ -285,73 +278,20 @@
       "11.10"
     ];
 
-    // 13 PICTURES (pic1.jpg ... pic13.jpg) AUR HAR EK KE NEECHE SHOW HONE WALI WISH:
     const birthdayPics = [
-      {
-        file: "pic1.jpg",
-        title: "Wish #1 ✨",
-        wish: "Happy Birthday SaHiBa! Dua hai ke tumhari zindagi hamesha care, sukoon aur pyaar se bhari rahe."
-      },
-      {
-        file: "pic2.jpg",
-        title: "Wish #2 👑",
-        wish: "Aaj tumhara din hai SaHiBa—hamesha aise hi chamakti raho aur apni har khushi poori dil se jiyo!"
-      },
-      {
-        file: "pic3.jpg",
-        title: "Wish #3 🌙",
-        wish: "Allah tumhe sehat, lambi umar aur bepanah khushiyan de. Har naya din tumhare liye behtareen ho!"
-      },
-      {
-        file: "pic4.jpg",
-        title: "Wish #4 💜",
-        wish: "Tumhari muskurahat sabse pyaari hai SaHiBa—kabhi yeh smile tumhare chehre se door na ho."
-      },
-      {
-        file: "pic5.jpg",
-        title: "Wish #5 🌟",
-        wish: "Jo sapne tumne dekhe hain, woh sab ek-ek karke poore hon. Happy Birthday my favorite!"
-      },
-      {
-        file: "pic6.jpg",
-        title: "Wish #6 ✨",
-        wish: "Har mushkil aasan aur har khushi dugni ho jaye tumhare liye—yahi dil se dua hai SaHiBa."
-      },
-      {
-        file: "pic7.jpg",
-        title: "Wish #7 💫",
-        wish: "Tumhara saath aur tumhari baatein bohot khaas hain. Naya saal tumhare liye dher saari kamyabi laaye!"
-      },
-      {
-        file: "pic8.jpg",
-        title: "Wish #8 👑",
-        wish: "Aaj bas khush raho, ache pal sameto aur yaad rakho ke tum bohot special ho SaHiBa."
-      },
-      {
-        file: "pic9.jpg",
-        title: "Wish #9 🌙",
-        wish: "Dua hai ke tumhare raaste mein sirf roshni, izzat aur achhe log aayein. Happy Birthday!"
-      },
-      {
-        file: "pic10.jpg",
-        title: "Wish #10 💜",
-        wish: "Tumhari har choti-badi khwahish poori ho aur tumhara dil hamesha pur-sukoon rahe SaHiBa."
-      },
-      {
-        file: "pic11.jpg",
-        title: "Wish #11 🌟",
-        wish: "Ek aur naya saal, aur naye khwab—Allah tumhe har qadam par kaamyabi aur khushi de!"
-      },
-      {
-        file: "pic12.jpg",
-        title: "Wish #12 ✨",
-        wish: "Hamesha aise hi pyari, strong aur khush raho SaHiBa. Tumhari khushi sabse pehle hai!"
-      },
-      {
-        file: "pic13.jpg",
-        title: "Wish #13 🎉",
-        wish: "Happy Birthday once again, SaHiBa! Yeh saal tumhare liye sabse yaadgaar aur khoobsurat saal ban jaye!"
-      }
+      { file: "pic1.jpg", title: "Wish #1 ✨", wish: "Happy Birthday SaHiBa! Dua hai ke tumhari zindagi hamesha care, sukoon aur pyaar se bhari rahe." },
+      { file: "pic2.jpg", title: "Wish #2 👑", wish: "Aaj tumhara din hai SaHiBa—hamesha aise hi chamakti raho aur apni har khushi poori dil se jiyo!" },
+      { file: "pic3.jpg", title: "Wish #3 🌙", wish: "Allah tumhe sehat, lambi umar aur bepanah khushiyan de. Har naya din tumhare liye behtareen ho!" },
+      { file: "pic4.jpg", title: "Wish #4 💜", wish: "Tumhari muskurahat sabse pyaari hai SaHiBa—kabhi yeh smile tumhare chehre se door na ho." },
+      { file: "pic5.jpg", title: "Wish #5 🌟", wish: "Jo sapne tumne dekhe hain, woh sab ek-ek karke poore hon. Happy Birthday my favorite!" },
+      { file: "pic6.jpg", title: "Wish #6 ✨", wish: "Har mushkil aasan aur har khushi dugni ho jaye tumhare liye—yahi dil se dua hai SaHiBa." },
+      { file: "pic7.jpg", title: "Wish #7 💫", wish: "Tumhara saath aur tumhari baatein bohot khaas hain. Naya saal tumhare liye dher saari kamyabi laaye!" },
+      { file: "pic8.jpg", title: "Wish #8 👑", wish: "Aaj bas khush raho, ache pal sameto aur yaad rakho ke tum bohot special ho SaHiBa." },
+      { file: "pic9.jpg", title: "Wish #9 🌙", wish: "Dua hai ke tumhare raaste mein sirf roshni, izzat aur achhe log aayein. Happy Birthday!" },
+      { file: "pic10.jpg", title: "Wish #10 💜", wish: "Tumhari har choti-badi khwahish poori ho aur tumhara dil hamesha pur-sukoon rahe SaHiBa." },
+      { file: "pic11.jpg", title: "Wish #11 🌟", wish: "Ek aur naya saal, aur naye khwab—Allah tumhe har qadam par kaamyabi aur khushi de!" },
+      { file: "pic12.jpg", title: "Wish #12 ✨", wish: "Hamesha aise hi pyari, strong aur khush raho SaHiBa. Tumhari khushi sabse pehle hai!" },
+      { file: "pic13.jpg", title: "Wish #13 🎉", wish: "Happy Birthday once again, SaHiBa! Yeh saal tumhare liye sabse yaadgaar aur khoobsurat saal ban jaye!" }
     ];
 
     function unlockGallery() {
