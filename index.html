@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For SaHiBa ✨ | Birthday Edition</title>
+  <title>Happy Birthday SaHiBa ✨</title>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
     :root {
-      --bg-deep: #0b0716;
-      --bg-card: rgba(24, 15, 44, 0.85);
+      --bg-grad: radial-gradient(circle at top, #2e1a47 0%, #150b28 55%, #0a0514 100%);
       --gold: #f6d365;
-      --gold-soft: #ffe8a3;
-      --lilac: #d8b4fe;
-      --border: rgba(246, 211, 101, 0.35);
-      --text-main: #f8f5ff;
-      --text-muted: #c4b5fd;
+      --gold-soft: #fff0bd;
+      --lilac: #e0c3fc;
+      --glass: rgba(31, 18, 54, 0.88);
+      --border: rgba(246, 211, 101, 0.38);
+      --text: #f8f4ff;
+      --muted: #d4c4ef;
     }
 
     * {
@@ -26,737 +26,384 @@
     }
 
     body {
-      background: radial-gradient(circle at 20% 15%, #28144d 0%, #120926 55%, var(--bg-deep) 100%);
-      color: var(--text-main);
+      background: var(--bg-grad);
+      color: var(--text);
       min-height: 100vh;
+      padding: 20px;
       overflow-x: hidden;
     }
 
-    /* Ambient Stars */
-    .stars-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .star-dot {
-      position: absolute;
-      bottom: -20px;
-      animation: driftUp linear infinite;
-      opacity: 0.65;
-    }
-
-    @keyframes driftUp {
-      0% { transform: translateY(0) scale(0.8); opacity: 0; }
-      20% { opacity: 0.75; }
-      100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
-    }
-
-    /* Music Button */
-    .tune-btn {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      z-index: 60;
-      background: rgba(24, 15, 44, 0.9);
-      border: 1.5px solid var(--border);
-      color: var(--gold);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(10px);
-      transition: transform 0.2s;
-    }
-
-    .tune-btn:hover { transform: scale(1.04); }
-
     /* LOCK SCREEN */
     #lock-screen {
-      min-height: 100vh;
+      min-height: 92vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 24px;
-      position: relative;
-      z-index: 5;
     }
 
-    .lock-box {
+    .lock-card {
       width: 100%;
       max-width: 440px;
-      background: var(--bg-card);
+      background: var(--glass);
       border: 1.5px solid var(--border);
       border-radius: 28px;
-      padding: 36px 26px;
+      padding: 34px 24px;
       text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(16px);
     }
 
-    .lock-icon {
-      font-size: 3.2rem;
-      margin-bottom: 10px;
-      display: inline-block;
-      animation: gentleFloat 2.4s ease-in-out infinite;
-    }
-
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
-
-    .lock-question {
+    .question-text {
       font-family: 'Dancing Script', cursive;
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       color: var(--gold-soft);
-      line-height: 1.25;
-      margin: 10px 0 8px;
-    }
-
-    .lock-sub {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
+      line-height: 1.2;
+      margin: 10px 0 16px;
     }
 
     .pass-input {
       width: 100%;
-      padding: 13px 18px;
+      max-width: 300px;
+      padding: 12px 16px;
       border-radius: 14px;
-      border: 1.5px solid rgba(246, 211, 101, 0.45);
-      background: rgba(10, 6, 22, 0.85);
+      border: 1.5px solid var(--border);
+      background: #0a0514;
       color: #fff;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       text-align: center;
       outline: none;
       margin-bottom: 14px;
-      transition: border-color 0.25s, box-shadow 0.25s;
     }
 
-    .pass-input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(246, 211, 101, 0.2);
-    }
+    .pass-input:focus { border-color: var(--gold); }
 
     .btn-gold {
       background: linear-gradient(135deg, #f6d365, #d4a373);
-      color: #160a26;
+      color: #180b29;
       border: none;
-      padding: 12px 26px;
+      padding: 11px 24px;
       border-radius: 999px;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 10px 24px rgba(246, 211, 101, 0.28);
+      transition: transform 0.2s;
     }
 
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(246, 211, 101, 0.42);
-    }
+    .btn-gold:hover { transform: translateY(-2px); }
 
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--gold-soft);
-      border: 1px solid var(--border);
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .btn-outline:hover { background: rgba(246, 211, 101, 0.14); }
-
-    #error-msg {
+    #err-msg {
       color: #fda4af;
       font-size: 0.84rem;
-      min-height: 22px;
+      min-height: 20px;
       margin-top: 10px;
-      font-weight: 500;
     }
 
-    .shake {
-      animation: shakeAnim 0.42s ease;
-    }
+    .shake { animation: shakeAnim 0.4s ease; }
 
     @keyframes shakeAnim {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-9px); }
-      50% { transform: translateX(9px); }
-      75% { transform: translateX(-6px); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
     }
 
-    /* UNLOCKED BIRTHDAY JOURNAL LAYOUT */
-    #birthday-page {
+    /* MAIN GALLERY PAGE */
+    #gallery-page {
       display: none;
-      position: relative;
-      z-index: 4;
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 64px 20px 80px;
-      animation: fadeReveal 0.8s ease;
+      padding-bottom: 70px;
+      animation: fadeIn 0.6s ease;
     }
 
-    @keyframes fadeReveal {
-      from { opacity: 0; transform: translateY(18px); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .hero-banner {
-      background: var(--bg-card);
+    .top-banner {
+      background: var(--glass);
       border: 1.5px solid var(--border);
-      border-radius: 28px;
-      padding: 36px 24px;
+      border-radius: 26px;
+      padding: 28px 22px;
       text-align: center;
-      margin-bottom: 34px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      margin-bottom: 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
-    .tag-pill {
-      display: inline-block;
-      background: rgba(246, 211, 101, 0.14);
-      border: 1px solid var(--border);
-      color: var(--gold);
-      padding: 5px 15px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.6px;
-      margin-bottom: 12px;
-    }
-
-    .hero-heading {
+    .main-head {
       font-family: 'Dancing Script', cursive;
-      font-size: 3.4rem;
+      font-size: 3.1rem;
       color: var(--gold-soft);
       line-height: 1.15;
-      margin-bottom: 10px;
     }
 
-    .hero-copy {
-      max-width: 620px;
-      margin: 0 auto 24px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.7;
+    .sub-copy {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 600px;
+      margin: 8px auto 0;
+      line-height: 1.65;
     }
 
-    /* Wish Meter Widget */
-    .meter-box {
-      max-width: 420px;
-      margin: 0 auto;
-      background: rgba(12, 7, 26, 0.75);
-      border: 1px solid rgba(246, 211, 101, 0.25);
-      border-radius: 20px;
-      padding: 18px;
-    }
-
-    .meter-track {
-      width: 100%;
-      height: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 12px 0;
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--lilac), var(--gold));
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    /* Section Titles */
-    .sec-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin: 36px 0 18px;
-    }
-
-    .sec-title {
-      font-family: 'Dancing Script', cursive;
-      font-size: 2.3rem;
-      color: var(--gold-soft);
-    }
-
-    .sec-controls {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* 15-Photo Grid */
-    .gallery-grid {
+    /* 13 PICTURES GRID */
+    .pics-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
     }
 
-    .photo-tile {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(246, 211, 101, 0.25);
-      border-radius: 16px;
-      padding: 8px;
+    .pic-tile {
+      background: var(--glass);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 10px;
       cursor: pointer;
-      transition: transform 0.25s, border-color 0.25s;
-      overflow: hidden;
-    }
-
-    .photo-tile:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-    }
-
-    .photo-tile img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      border-radius: 11px;
-      display: block;
-      background: #1f1238;
-    }
-
-    .photo-cap {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-      text-align: center;
-      font-weight: 500;
-    }
-
-    /* Lightbox / Slideshow Modal */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(7, 4, 15, 0.92);
-      z-index: 120;
-      display: none;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
     }
 
-    .lightbox.open { display: flex; }
-
-    .lightbox img {
-      max-width: 92vw;
-      max-height: 70vh;
-      border-radius: 18px;
-      border: 2px solid var(--gold);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
-      object-fit: contain;
-    }
-
-    .lb-caption {
-      margin-top: 12px;
-      color: var(--gold-soft);
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-
-    .lb-actions {
-      display: flex;
-      gap: 12px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    /* Open-When Cards */
-    .notes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-    }
-
-    .note-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      cursor: pointer;
-      transition: transform 0.25s, border-color 0.25s;
-    }
-
-    .note-card:hover {
+    .pic-tile:hover {
       transform: translateY(-4px);
       border-color: var(--gold);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
     }
 
-    .note-badge {
-      font-size: 0.75rem;
+    .pic-tile.active-pic {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(246, 211, 101, 0.35), 0 16px 35px rgba(0, 0, 0, 0.55);
+    }
+
+    .pic-tile img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      background: #140a26;
+    }
+
+    .pic-footer-hint {
+      margin-top: 8px;
+      font-size: 0.78rem;
       color: var(--gold);
+      text-align: center;
       font-weight: 600;
-      margin-bottom: 6px;
     }
 
-    .note-title {
-      font-size: 1rem;
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 8px;
-    }
-
-    .note-body {
+    /* WISH BOX DIRECTLY UNDER THE CLICKED PICTURE */
+    .pic-wish-box {
       display: none;
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(246, 211, 101, 0.25);
+      margin-top: 10px;
+      background: rgba(11, 5, 24, 0.85);
+      border: 1px dashed var(--gold);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      animation: wishPop 0.35s ease;
     }
 
-    .note-card.expanded .note-body { display: block; }
-
-    /* Final Keepsake Box */
-    .keepsake-box {
-      margin-top: 40px;
-      background: linear-gradient(145deg, rgba(44, 24, 79, 0.9), rgba(19, 10, 38, 0.95));
-      border: 1.5px solid var(--gold);
-      border-radius: 28px;
-      padding: 32px 24px;
-      line-height: 1.8;
+    .pic-tile.active-pic .pic-wish-box {
+      display: block;
     }
 
-    .keepsake-box h3 {
+    @keyframes wishPop {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pic-wish-title {
       font-family: 'Dancing Script', cursive;
-      font-size: 2.4rem;
+      font-size: 1.45rem;
       color: var(--gold-soft);
-      margin-bottom: 12px;
+      margin-bottom: 4px;
     }
 
-    .sign-off {
-      margin-top: 18px;
-      text-align: right;
+    .pic-wish-text {
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .sign-footer {
+      margin-top: 34px;
+      text-align: center;
       font-family: 'Dancing Script', cursive;
-      font-size: 1.8rem;
-      color: var(--gold);
+      font-size: 1.9rem;
+      color: var(--gold-soft);
     }
   </style>
 </head>
 <body>
 
-  <div class="stars-layer" id="stars-layer"></div>
-
-  <button class="tune-btn" onclick="toggleTune()" id="tune-btn">
-    🎶 <span id="tune-text">Play Tune</span>
-  </button>
-
-  <!-- 1. LOCK SCREEN -->
+  <!-- LOCK SCREEN -->
   <section id="lock-screen">
-    <div class="lock-box" id="lock-box">
-      <div class="lock-icon">🔐</div>
-      <span class="tag-pill">PRIVATE BIRTHDAY VAULT</span>
-      <h1 class="lock-question">Hm kb officially partner bny thy.</h1>
-      <p class="lock-sub">Sahi password likho ge tabhi yeh surprise khule ga ✨</p>
-
+    <div class="lock-card" id="lock-card">
+      <div style="font-size:2.6rem; margin-bottom:6px;">🔐</div>
+      <h1 class="question-text">Hm kb officially partner bny thy.</h1>
       <input
         type="text"
         class="pass-input"
         id="pass-input"
-        placeholder="Apna password yahan likhein..."
-        onkeydown="if(event.key==='Enter') checkPassword()"
+        placeholder="Password yahan likhein..."
+        onkeydown="if(event.key==='Enter') unlockGallery()"
       />
       <br>
-      <button class="btn-gold" onclick="checkPassword()">Unlock Surprise 🔓</button>
-      <p id="error-msg"></p>
+      <button class="btn-gold" onclick="unlockGallery()">Unlock 🔓</button>
+      <p id="err-msg"></p>
     </div>
   </section>
 
-  <!-- 2. UNLOCKED BIRTHDAY PAGE -->
-  <main id="birthday-page">
-    <div class="hero-banner">
-      <span class="tag-pill">✨ HAPPY BIRTHDAY SAHIBA ✨</span>
-      <h2 class="hero-heading">Happy Birthday, SaHiBa!</h2>
-      <p class="hero-copy">
-        Aaj ka din sirf tumhare liye hai, SaHiBa. Tumhari muskurahat, tumhari baatein aur tumhara saath meri zindagi ka sabse khoobsurat hissa hai. Dua hai ke yeh naya saal tumhare liye dher saari khushiyan aur sukoon le kar aaye.
+  <!-- 13 PICTURES GALLERY WITH WISHES UNDER EACH CLICKED PICTURE -->
+  <main id="gallery-page">
+    <div class="top-banner">
+      <h2 class="main-head">Happy Birthday, SaHiBa! ✨</h2>
+      <p class="sub-copy">
+        SaHiBa, kisi bhi picture par click karo—us picture ke neeche uski khaas birthday wish khul kar aa jayegi!
       </p>
-
-      <div class="meter-box">
-        <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--gold-soft); font-weight:600;">
-          <span>Birthday Wish Charge</span>
-          <span id="meter-percent">0%</span>
-        </div>
-        <div class="meter-track">
-          <div class="meter-fill" id="meter-fill"></div>
-        </div>
-        <button class="btn-outline" onclick="boostWish()">✨ Tap to Send a Wish</button>
-      </div>
     </div>
 
-    <!-- 15 PHOTOS GALLERY -->
-    <div class="sec-head">
-      <h3 class="sec-title">15 Special Moments 📸</h3>
-      <div class="sec-controls">
-        <button class="btn-outline" onclick="openLightbox(0)">🖼️ View Gallery</button>
-        <button class="btn-gold" onclick="startSlideshow()">▶️ Auto Slideshow</button>
-      </div>
-    </div>
+    <div class="pics-grid" id="pics-grid"></div>
 
-    <div class="gallery-grid" id="gallery-grid"></div>
-
-    <!-- OPEN-WHEN CARDS -->
-    <div class="sec-head">
-      <h3 class="sec-title">Little Notes For You 💌</h3>
-    </div>
-
-    <div class="notes-grid">
-      <div class="note-card" onclick="this.classList.toggle('expanded')">
-        <div class="note-badge">NOTE 01 • TAP TO OPEN</div>
-        <div class="note-title">Jab Tum Muskurana Chahti Ho</div>
-        <div class="note-body">
-          Yaad rakhna SaHiBa, tumhari ek choti si smile bohot kuch roshan kar deti hai. Aaj bas khush rehna aur apni har khushi enjoy karna.
-        </div>
-      </div>
-
-      <div class="note-card" onclick="this.classList.toggle('expanded')">
-        <div class="note-badge">NOTE 02 • TAP TO OPEN</div>
-        <div class="note-title">Jab Din Thora Bhaari Lage</div>
-        <div class="note-body">
-          Chahe waqt kaisa bhi ho, main hamesha tumhare saath hoon. Tum akeli kabhi nahi ho, SaHiBa.
-        </div>
-      </div>
-
-      <div class="note-card" onclick="this.classList.toggle('expanded')">
-        <div class="note-badge">NOTE 03 • TAP TO OPEN</div>
-        <div class="note-title">Aaj Ke Khaas Din Par</div>
-        <div class="note-body">
-          Allah tumhari har achhi dua qubool kare, tumhe sehat, kaamyabi aur har woh cheez de jo tumhara dil chahta hai.
-        </div>
-      </div>
-
-      <div class="note-card" onclick="this.classList.toggle('expanded')">
-        <div class="note-badge">NOTE 04 • TAP TO OPEN</div>
-        <div class="note-title">Hamesha Ke Liye</div>
-        <div class="note-body">
-          Hamari yaadein aur hamara bond hamesha aise hi khaas aur mazboot rahe. Happy Birthday once again!
-        </div>
-      </div>
-    </div>
-
-    <!-- FINAL KEEPSAKE NOTE -->
-    <div class="keepsake-box">
-      <h3>Dear SaHiBa,</h3>
-      <p>
-        Shukriya meri zindagi mein itni khoobsurat yaadein banane ke liye. Har picture, har baat aur har pal jo humne saath bitaya hai, woh mere liye bohot qeemti hai.
-      </p>
-      <p style="margin-top:10px;">
-        Aaj tumhari birthday par bas yahi dua hai ke tumhari zindagi mein kabhi kisi cheez ki kami na aaye aur tum hamesha aise hi chamakti raho.
-      </p>
-      <div class="sign-off">With love,<br>Mahi ✨</div>
-    </div>
+    <div class="sign-footer">— With love, Mahi ✨</div>
   </main>
 
-  <!-- LIGHTBOX FOR 15 PHOTOS -->
-  <div class="lightbox" id="lightbox">
-    <img id="lb-img" src="pic1.jpg" alt="Memory Photo" />
-    <div class="lb-caption" id="lb-cap">Photo 1 of 15</div>
-    <div class="lb-actions">
-      <button class="btn-outline" onclick="prevPhoto()">⬅️ Prev</button>
-      <button class="btn-outline" onclick="nextPhoto()">Next ➡️</button>
-      <button class="btn-gold" id="slide-toggle-btn" onclick="toggleSlideshow()">▶️ Slideshow</button>
-      <button class="btn-outline" onclick="closeLightbox()">✕ Close</button>
-    </div>
-  </div>
-
   <script>
-    // =========================================================
-    // YAHAN APNA SAHI PASSWORD LIKHEIN (Case-insensitive check)
-    // =========================================================
+    // APNA SAHI PASSWORD YAHAN LIKHEIN:
     const CORRECT_PASSWORD = "10 JANUARY";
 
-    // Ambient floating stars
-    const starsLayer = document.getElementById('stars-layer');
-    const symbols = ['✨', '🌙', '⭐', '💜', '✦'];
-    for (let i = 0; i < 22; i++) {
-      const s = document.createElement('span');
-      s.className = 'star-dot';
-      s.innerText = symbols[i % symbols.length];
-      s.style.left = Math.random() * 100 + 'vw';
-      s.style.fontSize = (13 + Math.random() * 12) + 'px';
-      s.style.animationDuration = (7 + Math.random() * 8) + 's';
-      s.style.animationDelay = (Math.random() * 5) + 's';
-      starsLayer.appendChild(s);
-    }
+    // 13 PICTURES (pic1.jpg ... pic13.jpg) AUR HAR EK KE NEECHE SHOW HONE WALI WISH:
+    const birthdayPics = [
+      {
+        file: "pic1.jpg",
+        title: "Wish #1 ✨",
+        wish: "Happy Birthday SaHiBa! Dua hai ke tumhari zindagi hamesha care, sukoon aur pyaar se bhari rahe."
+      },
+      {
+        file: "pic2.jpg",
+        title: "Wish #2 👑",
+        wish: "Aaj tumhara din hai SaHiBa—hamesha aise hi chamakti raho aur apni har khushi poori dil se jiyo!"
+      },
+      {
+        file: "pic3.jpg",
+        title: "Wish #3 🌙",
+        wish: "Allah tumhe sehat, lambi umar aur bepanah khushiyan de. Har naya din tumhare liye behtareen ho!"
+      },
+      {
+        file: "pic4.jpg",
+        title: "Wish #4 💜",
+        wish: "Tumhari muskurahat sabse pyaari hai SaHiBa—kabhi yeh smile tumhare chehre se door na ho."
+      },
+      {
+        file: "pic5.jpg",
+        title: "Wish #5 🌟",
+        wish: "Jo sapne tumne dekhe hain, woh sab ek-ek karke poore hon. Happy Birthday my favorite!"
+      },
+      {
+        file: "pic6.jpg",
+        title: "Wish #6 ✨",
+        wish: "Har mushkil aasan aur har khushi dugni ho jaye tumhare liye—yahi dil se dua hai SaHiBa."
+      },
+      {
+        file: "pic7.jpg",
+        title: "Wish #7 💫",
+        wish: "Tumhara saath aur tumhari baatein bohot khaas hain. Naya saal tumhare liye dher saari kamyabi laaye!"
+      },
+      {
+        file: "pic8.jpg",
+        title: "Wish #8 👑",
+        wish: "Aaj bas khush raho, ache pal sameto aur yaad rakho ke tum bohot special ho SaHiBa."
+      },
+      {
+        file: "pic9.jpg",
+        title: "Wish #9 🌙",
+        wish: "Dua hai ke tumhare raaste mein sirf roshni, izzat aur achhe log aayein. Happy Birthday!"
+      },
+      {
+        file: "pic10.jpg",
+        title: "Wish #10 💜",
+        wish: "Tumhari har choti-badi khwahish poori ho aur tumhara dil hamesha pur-sukoon rahe SaHiBa."
+      },
+      {
+        file: "pic11.jpg",
+        title: "Wish #11 🌟",
+        wish: "Ek aur naya saal, aur naye khwab—Allah tumhe har qadam par kaamyabi aur khushi de!"
+      },
+      {
+        file: "pic12.jpg",
+        title: "Wish #12 ✨",
+        wish: "Hamesha aise hi pyari, strong aur khush raho SaHiBa. Tumhari khushi sabse pehle hai!"
+      },
+      {
+        file: "pic13.jpg",
+        title: "Wish #13 🎉",
+        wish: "Happy Birthday once again, SaHiBa! Yeh saal tumhare liye sabse yaadgaar aur khoobsurat saal ban jaye!"
+      }
+    ];
 
-    // Password verification (Only unlocks when exact password matches)
-    function checkPassword() {
-      const inputEl = document.getElementById('pass-input');
-      const errEl = document.getElementById('error-msg');
-      const boxEl = document.getElementById('lock-box');
+    function unlockGallery() {
+      const input = document.getElementById("pass-input");
+      const err = document.getElementById("err-msg");
+      const card = document.getElementById("lock-card");
 
-      const entered = inputEl.value.trim().toUpperCase().replace(/\s+/g, ' ');
-      const expected = CORRECT_PASSWORD.trim().toUpperCase().replace(/\s+/g, ' ');
+      const typed = input.value.trim().toLowerCase().replace(/\s+/g, " ");
+      const right = CORRECT_PASSWORD.trim().toLowerCase().replace(/\s+/g, " ");
 
-      if (!entered) {
-        errEl.innerText = "Pehle password likhein!";
-        triggerShake(boxEl);
+      if (!typed) {
+        err.innerText = "Pehle password likhein!";
+        shakeCard(card);
         return;
       }
 
-      if (entered === expected) {
-        errEl.innerText = "";
-        document.getElementById('lock-screen').style.display = 'none';
-        document.getElementById('birthday-page').style.display = 'block';
-        renderGallery();
+      if (typed === right) {
+        err.innerText = "";
+        document.getElementById("lock-screen").style.display = "none";
+        document.getElementById("gallery-page").style.display = "block";
+        renderPics();
         confetti({
-          particleCount: 140,
-          spread: 85,
-          origin: { y: 0.55 },
-          colors: ['#f6d365', '#d8b4fe', '#ffffff']
+          particleCount: 110,
+          spread: 80,
+          origin: { y: 0.6 },
+          colors: ["#f6d365", "#e0c3fc", "#ffffff"]
         });
       } else {
-        errEl.innerText = "Galat password! Dobara try karein.";
-        triggerShake(boxEl);
+        err.innerText = "Password galat hai! Dobara try karein.";
+        shakeCard(card);
       }
     }
 
-    function triggerShake(el) {
-      el.classList.remove('shake');
+    function shakeCard(el) {
+      el.classList.remove("shake");
       void el.offsetWidth;
-      el.classList.add('shake');
+      el.classList.add("shake");
     }
 
-    // Wish Meter logic
-    let wishLevel = 0;
-    function boostWish() {
-      wishLevel = Math.min(100, wishLevel + 25);
-      document.getElementById('meter-fill').style.width = wishLevel + '%';
-      document.getElementById('meter-percent').innerText = wishLevel + '%';
-      confetti({
-        particleCount: 45,
-        spread: 60,
-        origin: { y: 0.65 },
-        colors: ['#f6d365', '#d8b4fe']
-      });
-    }
+    function renderPics() {
+      const grid = document.getElementById("pics-grid");
+      grid.innerHTML = "";
 
-    // 15 Permanent Photos (pic1.jpg ... pic15.jpg)
-    const TOTAL_PHOTOS = 15;
-    let currentIdx = 0;
-    let slideTimer = null;
+      birthdayPics.forEach((item, index) => {
+        const tile = document.createElement("div");
+        tile.className = "pic-tile";
+        tile.onclick = () => {
+          const alreadyActive = tile.classList.contains("active-pic");
+          document.querySelectorAll(".pic-tile").forEach(t => t.classList.remove("active-pic"));
+          if (!alreadyActive) {
+            tile.classList.add("active-pic");
+          }
+        };
 
-    function renderGallery() {
-      const grid = document.getElementById('gallery-grid');
-      grid.innerHTML = '';
-      for (let i = 1; i <= TOTAL_PHOTOS; i++) {
-        const card = document.createElement('div');
-        card.className = 'photo-tile';
-        card.onclick = () => openLightbox(i - 1);
-        card.innerHTML = `
-          <img src="pic${i}.jpg" alt="Memory ${i}" />
-          <div class="photo-cap">Moment #${i}</div>
+        tile.innerHTML = `
+          <img src="${item.file}" alt="Picture ${index + 1}" />
+          <div class="pic-footer-hint">✨ Tap Picture ${index + 1} for Wish</div>
+          <div class="pic-wish-box">
+            <div class="pic-wish-title">${item.title}</div>
+            <div class="pic-wish-text">${item.wish}</div>
+          </div>
         `;
-        grid.appendChild(card);
-      }
-    }
 
-    function updateLightbox() {
-      const idx = currentIdx + 1;
-      document.getElementById('lb-img').src = `pic${idx}.jpg`;
-      document.getElementById('lb-cap').innerText = `Moment #${idx} of ${TOTAL_PHOTOS}`;
-    }
-
-    function openLightbox(index) {
-      currentIdx = index;
-      updateLightbox();
-      document.getElementById('lightbox').classList.add('open');
-    }
-
-    function closeLightbox() {
-      stopSlideshow();
-      document.getElementById('lightbox').classList.remove('open');
-    }
-
-    function nextPhoto() {
-      currentIdx = (currentIdx + 1) % TOTAL_PHOTOS;
-      updateLightbox();
-    }
-
-    function prevPhoto() {
-      currentIdx = (currentIdx - 1 + TOTAL_PHOTOS) % TOTAL_PHOTOS;
-      updateLightbox();
-    }
-
-    function startSlideshow() {
-      openLightbox(currentIdx);
-      if (!slideTimer) toggleSlideshow();
-    }
-
-    function toggleSlideshow() {
-      const btn = document.getElementById('slide-toggle-btn');
-      if (slideTimer) {
-        stopSlideshow();
-      } else {
-        btn.innerText = "⏸️ Pause";
-        slideTimer = setInterval(nextPhoto, 2200);
-      }
-    }
-
-    function stopSlideshow() {
-      clearInterval(slideTimer);
-      slideTimer = null;
-      const btn = document.getElementById('slide-toggle-btn');
-      if (btn) btn.innerText = "▶️ Slideshow";
-    }
-
-    // Soft Birthday Tune
-    let playingTune = false;
-    let audioCtx = null;
-
-    function toggleTune() {
-      const label = document.getElementById('tune-text');
-      if (!playingTune) {
-        playingTune = true;
-        label.innerText = "Playing...";
-        playNotes();
-      } else {
-        playingTune = false;
-        if (audioCtx) audioCtx.close();
-        label.innerText = "Play Tune";
-      }
-    }
-
-    function playNotes() {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const notes = [
-        { f: 261.63, d: 0.32 }, { f: 261.63, d: 0.32 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 1.0 },
-        { f: 261.63, d: 0.32 }, { f: 261.63, d: 0.32 }, { f: 293.66, d: 0.6 }, { f: 261.63, d: 0.6 }, { f: 392.00, d: 0.6 }, { f: 349.23, d: 1.0 },
-        { f: 261.63, d: 0.32 }, { f: 261.63, d: 0.32 }, { f: 523.25, d: 0.6 }, { f: 440.00, d: 0.6 }, { f: 349.23, d: 0.6 }, { f: 329.63, d: 0.6 }, { f: 293.66, d: 1.0 }
-      ];
-      let t = audioCtx.currentTime;
-      notes.forEach(n => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(n.f, t);
-        gain.gain.setValueAtTime(0.16, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + n.d);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(t);
-        osc.stop(t + n.d);
-        t += n.d + 0.06;
+        grid.appendChild(tile);
       });
-      setTimeout(() => {
-        if (playingTune) {
-          playingTune = false;
-          document.getElementById('tune-text').innerText = "Play Tune";
-        }
-      }, 9500);
     }
   </script>
 </body>
