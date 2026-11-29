@@ -4,18 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Happy Birthday SaHiBa ✨</title>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
     :root {
-      --bg-grad: radial-gradient(circle at top, #2e1a47 0%, #150b28 55%, #0a0514 100%);
+      --bg-grad: radial-gradient(circle at top, #2d164b 0%, #140926 58%, #090412 100%);
       --gold: #f6d365;
-      --gold-soft: #fff0bd;
-      --lilac: #e0c3fc;
-      --glass: rgba(31, 18, 54, 0.88);
+      --gold-soft: #fff1c2;
+      --lavender: #dec4ff;
+      --glass: rgba(25, 13, 46, 0.88);
       --border: rgba(246, 211, 101, 0.38);
-      --text: #f8f4ff;
-      --muted: #d4c4ef;
+      --text: #faf6ff;
+      --muted: #d2c1eb;
     }
 
     * {
@@ -29,45 +29,136 @@
       background: var(--bg-grad);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px;
-      overflow-x: hidden;
-    }
-
-    /* LOCK SCREEN */
-    #lock-screen {
-      min-height: 92vh;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
     }
 
-    .lock-card {
+    /* Floating Background Stars Action */
+    .sky-sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .spark-dot {
+      position: absolute;
+      color: var(--gold);
+      opacity: 0.55;
+      animation: floatSpark 5s ease-in-out infinite;
+    }
+
+    @keyframes floatSpark {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.4; }
+      50% { transform: translateY(-18px) rotate(18deg) scale(1.2); opacity: 0.9; }
+    }
+
+    .step-badge {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      z-index: 50;
+      background: rgba(22, 11, 40, 0.92);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .tune-btn {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 50;
+      background: rgba(22, 11, 40, 0.92);
+      border: 1px solid var(--border);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stage-card {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      max-width: 440px;
+      max-width: 580px;
       background: var(--glass);
       border: 1.5px solid var(--border);
-      border-radius: 28px;
-      padding: 34px 24px;
+      border-radius: 30px;
+      padding: 32px 22px;
       text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(16px);
+      display: none;
+      animation: cardPop 0.4s ease;
     }
 
-    .question-text {
+    .stage-card.active { display: block; }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: scale(0.96) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Animated Teddy & Action Characters */
+    .teddy-stage {
+      font-size: 4.2rem;
+      display: inline-block;
+      margin: 6px 0 10px;
+      cursor: pointer;
+      user-select: none;
+      animation: teddyBounce 2.2s ease-in-out infinite;
+    }
+
+    @keyframes teddyBounce {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-12px) rotate(5deg); }
+    }
+
+    .teddy-dance {
+      animation: teddySpinJump 0.75s ease !important;
+    }
+
+    @keyframes teddySpinJump {
+      0% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.28) translateY(-18px) rotate(-14deg); }
+      70% { transform: scale(1.18) translateY(-6px) rotate(14deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .script-title {
       font-family: 'Dancing Script', cursive;
-      font-size: 2.3rem;
+      font-size: 2.5rem;
       color: var(--gold-soft);
-      line-height: 1.2;
-      margin: 10px 0 16px;
+      line-height: 1.15;
+      margin-bottom: 8px;
     }
 
-    .pass-input {
+    .short-line {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .pass-field {
       width: 100%;
       max-width: 300px;
       padding: 12px 16px;
       border-radius: 14px;
       border: 1.5px solid var(--border);
-      background: #0a0514;
+      background: #090412;
       color: #fff;
       font-size: 0.96rem;
       text-align: center;
@@ -75,11 +166,11 @@
       margin-bottom: 14px;
     }
 
-    .pass-input:focus { border-color: var(--gold); }
+    .pass-field:focus { border-color: var(--gold); }
 
     .btn-gold {
       background: linear-gradient(135deg, #f6d365, #d4a373);
-      color: #180b29;
+      color: #170a28;
       border: none;
       padding: 11px 22px;
       border-radius: 999px;
@@ -91,101 +182,43 @@
 
     .btn-gold:hover { transform: translateY(-2px); }
 
-    .btn-soft {
-      background: rgba(255, 255, 255, 0.08);
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07);
       color: var(--gold-soft);
       border: 1px solid var(--border);
-      padding: 9px 18px;
+      padding: 10px 18px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
 
-    #err-msg {
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    #pass-err {
       color: #fda4af;
       font-size: 0.84rem;
       min-height: 20px;
       margin-top: 10px;
     }
 
-    .shake { animation: shakeAnim 0.4s ease; }
+    .shake { animation: shakeCard 0.38s ease; }
 
-    @keyframes shakeAnim {
+    @keyframes shakeCard {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-8px); }
       75% { transform: translateX(8px); }
     }
 
-    /* MAIN PAGE */
-    #gallery-page {
-      display: none;
-      max-width: 980px;
-      margin: 0 auto;
-      padding-bottom: 70px;
-      animation: fadeIn 0.6s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .top-banner, .widget-card {
-      background: var(--glass);
-      border: 1.5px solid var(--border);
-      border-radius: 26px;
-      padding: 26px 22px;
-      text-align: center;
-      margin-bottom: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    }
-
-    .main-head {
-      font-family: 'Dancing Script', cursive;
-      font-size: 3rem;
-      color: var(--gold-soft);
-      line-height: 1.15;
-    }
-
-    .sec-head {
-      font-family: 'Dancing Script', cursive;
-      font-size: 2.2rem;
-      color: var(--gold-soft);
-      margin-bottom: 8px;
-    }
-
-    .sub-copy {
-      color: var(--muted);
-      font-size: 0.9rem;
-      max-width: 620px;
-      margin: 6px auto 14px;
-      line-height: 1.65;
-    }
-
-    /* WISH METER */
-    .meter-track {
-      max-width: 380px;
-      height: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 10px auto 14px;
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--lilac), var(--gold));
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
-
-    /* SCRATCH CARD */
-    .scratch-box {
-      max-width: 440px;
-      margin: 12px auto 0;
-      background: linear-gradient(135deg, #3a2161, #1e1038);
+    /* Scratch Action */
+    .scratch-wrap {
+      background: linear-gradient(145deg, #361d5c, #190c30);
       border: 2px dashed var(--gold);
       border-radius: 20px;
       padding: 22px 16px;
@@ -194,16 +227,16 @@
       overflow: hidden;
     }
 
-    .scratch-cover {
+    .scratch-lid {
       background: linear-gradient(135deg, #f6d365, #c9975b);
-      color: #180b29;
+      color: #170a28;
       font-weight: 700;
-      padding: 14px;
+      padding: 15px;
       border-radius: 14px;
       transition: opacity 0.4s, transform 0.4s;
     }
 
-    .scratch-cover.revealed {
+    .scratch-lid.open {
       opacity: 0;
       transform: scale(0.95);
       pointer-events: none;
@@ -211,122 +244,106 @@
       inset: 12px;
     }
 
-    /* MOOD SELECTOR */
-    .mood-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      max-width: 560px;
-      margin: 12px auto 0;
-    }
-
-    .mood-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: #fff;
-      padding: 11px;
-      border-radius: 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .mood-btn.selected {
-      border-color: var(--gold);
-      background: rgba(246, 211, 101, 0.16);
-      color: var(--gold-soft);
-    }
-
-    .result-box {
-      max-width: 560px;
-      margin: 12px auto 0;
-      background: rgba(11, 5, 23, 0.75);
+    /* Action Arena */
+    .action-arena {
+      background: rgba(9, 4, 18, 0.65);
       border: 1px solid rgba(246, 211, 101, 0.25);
-      border-radius: 16px;
-      padding: 12px;
-      font-size: 0.88rem;
-      color: var(--gold-soft);
-    }
-
-    /* 13 PICTURES GRID */
-    .pics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 18px;
-      margin-top: 14px;
-    }
-
-    .pic-tile {
-      background: var(--glass);
-      border: 1.5px solid var(--border);
       border-radius: 20px;
-      padding: 10px;
-      cursor: pointer;
-      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-      display: flex;
-      flex-direction: column;
+      padding: 18px 14px;
+      margin-top: 10px;
     }
 
-    .pic-tile:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-    }
-
-    .pic-tile.active-pic {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px rgba(246, 211, 101, 0.35);
-    }
-
-    .pic-tile img {
-      width: 100%;
-      height: 215px;
-      object-fit: cover;
-      border-radius: 14px;
-      display: block;
-      background: #140a26;
-    }
-
-    .pic-footer-hint {
-      margin-top: 8px;
-      font-size: 0.78rem;
-      color: var(--gold);
-      text-align: center;
+    .action-tag {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(246, 211, 101, 0.15);
+      color: var(--gold-soft);
+      font-size: 0.84rem;
       font-weight: 600;
     }
 
-    .pic-wish-box {
-      display: none;
+    /* Photos + Wish Under Clicked Photo */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 14px;
       margin-top: 10px;
-      background: rgba(11, 5, 24, 0.85);
-      border: 1px dashed var(--gold);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
-      animation: wishPop 0.35s ease;
     }
 
-    .pic-tile.active-pic .pic-wish-box { display: block; }
+    .photo-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 9px;
+      cursor: pointer;
+      transition: transform 0.22s, border-color 0.22s;
+    }
 
-    @keyframes wishPop {
-      from { opacity: 0; transform: translateY(-6px); }
+    .photo-box:hover { transform: translateY(-3px); }
+    .photo-box.show-wish { border-color: var(--gold); }
+
+    .img-holder {
+      width: 100%;
+      height: 185px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #271445, #120824);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .img-holder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-holder.missing img { display: none; }
+
+    .placeholder-tag {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--gold-soft);
+      font-size: 0.8rem;
+      padding: 10px;
+    }
+
+    .img-holder.missing .placeholder-tag { display: flex; }
+
+    .tap-label {
+      margin-top: 7px;
+      font-size: 0.76rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .inline-wish {
+      display: none;
+      margin-top: 9px;
+      background: rgba(9, 4, 18, 0.88);
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.82rem;
+      color: var(--text);
+      line-height: 1.5;
+      animation: wishFade 0.3s ease;
+    }
+
+    .photo-box.show-wish .inline-wish { display: block; }
+
+    @keyframes wishFade {
+      from { opacity: 0; transform: translateY(-5px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .pic-wish-title {
-      font-family: 'Dancing Script', cursive;
-      font-size: 1.45rem;
-      color: var(--gold-soft);
-      margin-bottom: 4px;
-    }
-
-    .pic-wish-text {
-      font-size: 0.85rem;
-      color: var(--text);
-      line-height: 1.55;
-    }
-
-    /* DUA JAR */
-    .dua-tags {
+    .dua-wrap {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -334,220 +351,395 @@
       margin-top: 12px;
     }
 
-    .dua-pill {
+    .dua-chip {
       background: rgba(246, 211, 101, 0.14);
       border: 1px solid var(--border);
       color: var(--gold-soft);
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      animation: cardPop 0.3s ease;
     }
 
-    .sign-footer {
-      margin-top: 34px;
-      text-align: center;
-      font-family: 'Dancing Script', cursive;
-      font-size: 1.9rem;
-      color: var(--gold-soft);
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
     }
+
+    .badge-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 8px;
+      font-size: 0.78rem;
+      color: var(--gold-soft);
+      animation: teddyBounce 2.6s ease-in-out infinite;
+    }
+
+    .badge-box div { font-size: 1.7rem; margin-bottom: 4px; }
   </style>
 </head>
 <body>
 
-  <!-- LOCK SCREEN -->
-  <section id="lock-screen">
-    <div class="lock-card" id="lock-card">
-      <div style="font-size:2.6rem; margin-bottom:6px;">🔐</div>
-      <h1 class="question-text">Hm kb officially partner bny thy.</h1>
-      <input
-        type="text"
-        class="pass-input"
-        id="pass-input"
-        placeholder="Password yahan likhein..."
-        onkeydown="if(event.key==='Enter') unlockGallery()"
-      />
-      <br>
-      <button class="btn-gold" onclick="unlockGallery()">Unlock 🔓</button>
-      <p id="err-msg"></p>
+  <!-- Floating Sparkles Action -->
+  <div class="sky-sparkles" id="sky-sparkles"></div>
+
+  <div class="top-pill" id="step-pill">Step 1 / 13</div>
+  <button class="tune-btn" onclick="playChime()">🎶 Tune</button>
+
+  <!-- STEP 1: LOCK -->
+  <section class="stage-card active" id="step-1">
+    <div class="teddy-stage" onclick="triggerDance(this)">🧸🔐</div>
+    <h1 class="script-title">Hm kb officially partner bny thy.</h1>
+    <p class="short-line">Sahi password daalo aur surprise kholo ✨</p>
+    <input
+      type="text"
+      class="pass-field"
+      id="pass-input"
+      placeholder="Password..."
+      onkeydown="if(event.key==='Enter') checkLock()"
+    />
+    <br>
+    <button class="btn-gold" onclick="checkLock()">Unlock 🔓</button>
+    <p id="pass-err"></p>
+  </section>
+
+  <!-- STEP 2: TEDDY ENTRY -->
+  <section class="stage-card" id="step-2">
+    <div class="teddy-stage" onclick="triggerDance(this)">🧸🎉</div>
+    <h2 class="script-title">Happy Birthday, SaHiBa!</h2>
+    <p class="short-line">Teddy ko tap karo ya Next dabao!</p>
+    <div class="btn-row">
+      <button class="btn-gold" onclick="goStep(3)">Next ➡️</button>
     </div>
   </section>
 
-  <!-- MAIN PAGE -->
-  <main id="gallery-page">
-    <div class="top-banner">
-      <h2 class="main-head">Happy Birthday, SaHiBa! ✨</h2>
-      <p class="sub-copy">
-        SaHiBa, aaj tumhare liye bohot kuch hai—Wish Meter charge karo, Scratch Card kholo, apna Mood chuno, Dua Jar mein dua add karo, aur kisi bhi picture par click karke uski wish padho!
-      </p>
+  <!-- STEP 3: SCRATCH ACTION -->
+  <section class="stage-card" id="step-3">
+    <h2 class="script-title">Scratch & Pop ✨</h2>
+    <div class="scratch-wrap" onclick="openScratch()">
+      <div class="scratch-lid" id="scratch-lid">🧸 Tap to Scratch ✨</div>
+      <div class="teddy-stage" style="font-size:3rem;">🧸💜</div>
+      <div class="action-tag">Happy Birthday SaHiBa!</div>
     </div>
-
-    <!-- 1. WISH METER -->
-    <div class="widget-card">
-      <h3 class="sec-head">Birthday Wish Meter ✨</h3>
-      <p class="sub-copy">Charge: <strong id="meter-txt" style="color:var(--gold);">0%</strong></p>
-      <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
-      <button class="btn-soft" onclick="chargeMeter()">⚡ Send Birthday Love</button>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="goStep(2)">⬅️ Back</button>
+      <button class="btn-gold" onclick="goStep(4)">Next ➡️</button>
     </div>
+  </section>
 
-    <!-- 2. SCRATCH REVEAL -->
-    <div class="widget-card">
-      <h3 class="sec-head">Scratch Card 🎁</h3>
-      <div class="scratch-box" onclick="revealCard()">
-        <div class="scratch-cover" id="scratch-cover">✨ Tap to Scratch & Reveal ✨</div>
-        <p style="color:var(--gold-soft); font-weight:600; font-size:0.94rem;">
-          "SaHiBa, tumhari muskurahat aur tumhara saath hamesha aise hi khaas rahe. Happy Birthday!" 💜
-        </p>
-      </div>
+  <!-- STEP 4: TEDDY DANCE ACTION -->
+  <section class="stage-card" id="step-4">
+    <h2 class="script-title">Teddy Dance Time 💃🧸</h2>
+    <div class="action-arena">
+      <div class="teddy-stage" id="dance-teddy" onclick="danceAction()">🧸</div>
+      <br>
+      <button class="btn-gold" onclick="danceAction()">🧸 Make Teddy Jump!</button>
+      <div class="action-tag" id="dance-status">Tap button for action!</div>
     </div>
-
-    <!-- 3. MOOD PICKER -->
-    <div class="widget-card">
-      <h3 class="sec-head">Aaj Ka Mood 🌙</h3>
-      <div class="mood-grid">
-        <button class="mood-btn" onclick="setMood(this, '👑 Queen Mode: Aaj sirf tumhari khushi aur dher saari masti!')">👑 Queen Mode</button>
-        <button class="mood-btn" onclick="setMood(this, '☕ Cozy Vibes: Sukoon, pyaari baatein aur acha waqt!')">☕ Cozy Vibes</button>
-        <button class="mood-btn" onclick="setMood(this, '🎉 Full Fun: Hasi, mazaak aur birthday celebration!')">🎉 Full Fun</button>
-        <button class="mood-btn" onclick="setMood(this, '💜 Soft Heart: Dil se bohot saari duaayein aur pyaar!')">💜 Soft Heart</button>
-      </div>
-      <div class="result-box" id="mood-box">Apna mood chuno...</div>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="goStep(3)">⬅️ Back</button>
+      <button class="btn-gold" onclick="goStep(5)">Next ➡️</button>
     </div>
+  </section>
 
-    <!-- 4. 13 PICTURES WITH WISH UNDER EACH CLICKED PICTURE -->
-    <div style="text-align:center; margin-top:28px;">
-      <h3 class="sec-head">13 Special Pictures 📸</h3>
-      <p class="sub-copy">Jis picture par click karogi, uske neeche uski birthday wish aa jayegi.</p>
+  <!-- STEP 5: PIC 1 -->
+  <section class="stage-card" id="step-5">
+    <h2 class="script-title">Memory #1 📸</h2>
+    <p class="short-line">Picture par click karo—neeche wish aayegi!</p>
+    <div class="photo-grid" id="stage-pic-1" style="grid-template-columns: minmax(190px, 250px); justify-content:center;"></div>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="goStep(4)">⬅️ Back</button>
+      <button class="btn-gold" onclick="goStep(6)">Next ➡️</button>
     </div>
-    <div class="pics-grid" id="pics-grid"></div>
+  </section>
 
-    <!-- 5. DUA JAR -->
-    <div class="widget-card" style="margin-top:28px;">
-      <h3 class="sec-head">Dua Jar 🫙</h3>
-      <button class="btn-gold" onclick="addNewDua()">+ Add a Dua</button>
-      <div class="dua-tags" id="dua-tags">
-        <span class="dua-pill">✨ Hamesha khush raho</span>
-      </div>
+  <!-- STEP 6: LUCKY STAR SPIN ACTION -->
+  <section class="stage-card" id="step-6">
+    <h2 class="script-title">Star Burst ⭐</h2>
+    <div class="action-arena">
+      <div class="teddy-stage" id="star-teddy" onclick="starBurstAction()">🌟🧸</div>
+      <br>
+      <button class="btn-gold" onclick="starBurstAction()">✨ Spin & Spark</button>
+      <div class="action-tag" id="star-tag">Hamesha chamakti raho SaHiBa!</div>
     </div>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="goStep(5)">⬅️ Back</button>
+      <button class="btn-gold" onclick="goStep(7)">Next ➡️</button>
+    </div>
+  </section>
 
-    <div class="sign-footer">— With love, Mahi ✨</div>
-  </main>
+  <!-- STEP 7: PIC 2 & 3 -->
+  <section class="stage-card" id="step-7">
+    <h2 class="script-title">Memories #2 & #3 🎞️</h2>
+    <div class="photo-grid" id="stage-pic-2-3"></div>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="goStep(6)">⬅️ Back</button>
+      <button class="btn-gold" onclick="goStep(8)">Next ➡️</button>
+    </div>
+  </section>
+
+  <!-- STEP 8: TEDDY HUG ACTION -->
+  <section class="stage-card" id="step-8">
+    <h2 class="script-title">Big Teddy Hug 🤗🧸</h2>
+    <div class="action-arena">
+      <div class="teddy-stage" id="hug-teddy" onclick="hugAction()">🧸💛</div>
+      <br>
+      <button class="btn-gold" onclick="hugAction()">🤗 Send Hug</button>
+      <div class="action-tag" id="hug-tag">Tap for a birthday hug!</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="goStep(7)">⬅️ Back</button>
+      <button class="btn-gold" onclick="goStep(9)">Next ➡️</button>
+    </div>
+  </section>
+
+  <!-- STEP 9: PIC 4 & 5 -->
+  <section class="stage-card" id="step-9">
+    <h2 class="script-title">Memories #4 & #5 📷</h2>
+    <div class="photo-grid" id="stage-pic-4-5"></div>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="goStep(8)">⬅️ Back</button>
+      <button class="btn-gold" onclick="goStep(10)">Next ➡️</button>
+    </div>
+  </section>
+
+  <!-- STEP 10: DUA POP ACTION -->
+  <section class="stage-card" id="step-10">
+    <h2 class="script-title">Dua Pop 🫙✨</h2>
+    <div class="teddy-stage" onclick="triggerDance(this)">🧸🌙</div>
+    <br>
+    <button class="btn-gold" onclick="addJarDua()">+ Pop a Dua</button>
+    <div class="dua-wrap" id="jar-duas">
+      <span class="dua-chip">✨ Always happy</span>
+    </div>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="goStep(9)">⬅️ Back</button>
+      <button class="btn-gold" onclick="goStep(11)">Next ➡️</button>
+    </div>
+  </section>
+
+  <!-- STEP 11: PICS 6 TO 13 -->
+  <section class="stage-card" id="step-11">
+    <h2 class="script-title">More Memories (6–13) 🌟</h2>
+    <div class="photo-grid" id="stage-pic-6-13"></div>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="goStep(10)">⬅️ Back</button>
+      <button class="btn-gold" onclick="goStep(12)">Next ➡️</button>
+    </div>
+  </section>
+
+  <!-- STEP 12: BADGES & FIREWORKS -->
+  <section class="stage-card" id="step-12">
+    <h2 class="script-title">Party Badges 🏆🧸</h2>
+    <div class="badge-grid">
+      <div class="badge-box"><div>🧸</div>Cute Star</div>
+      <div class="badge-box"><div>👑</div>Birthday Queen</div>
+      <div class="badge-box"><div>✨</div>Golden Vibe</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="goStep(11)">⬅️ Back</button>
+      <button class="btn-gold" onclick="celebrate()">🎇 Fireworks</button>
+      <button class="btn-gold" onclick="goStep(13)">Final ➡️</button>
+    </div>
+  </section>
+
+  <!-- STEP 13: FINALE -->
+  <section class="stage-card" id="step-13">
+    <div class="teddy-stage" onclick="triggerDance(this)">🧸🎉✨</div>
+    <h2 class="script-title">Happy Birthday, SaHiBa!</h2>
+    <p style="font-family:'Dancing Script', cursive; font-size:1.85rem; color:var(--gold);">— Mahi ✨</p>
+    <div class="btn-row">
+      <button class="btn-ghost" onclick="goStep(12)">⬅️ Back</button>
+      <button class="btn-gold" onclick="goStep(2)">🔄 Replay</button>
+    </div>
+  </section>
 
   <script>
-    const ACCEPTED_PASSWORDS = [
+    const PASSWORDS = [
       "11 october", "11october", "11 oct", "11oct",
       "11:00", "11:00 am", "11:00 pm", "11 am", "11 pm",
       "11/10", "11-10", "11.10"
     ];
 
-    const birthdayPics = [
-      { file: "pic1.jpg", title: "Wish #1 ✨", wish: "Happy Birthday SaHiBa! Dua hai ke tumhari zindagi hamesha care, sukoon aur pyaar se bhari rahe." },
-      { file: "pic2.jpg", title: "Wish #2 👑", wish: "Aaj tumhara din hai SaHiBa—hamesha aise hi chamakti raho aur apni har khushi poori dil se jiyo!" },
-      { file: "pic3.jpg", title: "Wish #3 🌙", wish: "Allah tumhe sehat, lambi umar aur bepanah khushiyan de. Har naya din tumhare liye behtareen ho!" },
-      { file: "pic4.jpg", title: "Wish #4 💜", wish: "Tumhari muskurahat sabse pyaari hai SaHiBa—kabhi yeh smile tumhare chehre se door na ho." },
-      { file: "pic5.jpg", title: "Wish #5 🌟", wish: "Jo sapne tumne dekhe hain, woh sab ek-ek karke poore hon. Happy Birthday my favorite!" },
-      { file: "pic6.jpg", title: "Wish #6 ✨", wish: "Har mushkil aasan aur har khushi dugni ho jaye tumhare liye—yahi dil se dua hai SaHiBa." },
-      { file: "pic7.jpg", title: "Wish #7 💫", wish: "Tumhara saath aur tumhari baatein bohot khaas hain. Naya saal tumhare liye dher saari kamyabi laaye!" },
-      { file: "pic8.jpg", title: "Wish #8 👑", wish: "Aaj bas khush raho, ache pal sameto aur yaad rakho ke tum bohot special ho SaHiBa." },
-      { file: "pic9.jpg", title: "Wish #9 🌙", wish: "Dua hai ke tumhare raaste mein sirf roshni, izzat aur achhe log aayein. Happy Birthday!" },
-      { file: "pic10.jpg", title: "Wish #10 💜", wish: "Tumhari har choti-badi khwahish poori ho aur tumhara dil hamesha pur-sukoon rahe SaHiBa." },
-      { file: "pic11.jpg", title: "Wish #11 🌟", wish: "Ek aur naya saal, aur naye khwab—Allah tumhe har qadam par kaamyabi aur khushi de!" },
-      { file: "pic12.jpg", title: "Wish #12 ✨", wish: "Hamesha aise hi pyari, strong aur khush raho SaHiBa. Tumhari khushi sabse pehle hai!" },
-      { file: "pic13.jpg", title: "Wish #13 🎉", wish: "Happy Birthday once again, SaHiBa! Yeh saal tumhare liye sabse yaadgaar aur khoobsurat saal ban jaye!" }
+    const PICS_DATA = [
+      { file: "pic1.jpg", wish: "Happy Birthday SaHiBa! Hamesha khush raho ✨" },
+      { file: "pic2.jpg", wish: "Aaj tumhara din hai SaHiBa! 👑" },
+      { file: "pic3.jpg", wish: "Allah tumhe har khushi de 🌙" },
+      { file: "pic4.jpg", wish: "Hamesha aise hi muskurao 💜" },
+      { file: "pic5.jpg", wish: "Naya saal bohot pyaara ho 🌟" },
+      { file: "pic6.jpg", wish: "Har khwahish poori ho ✨" },
+      { file: "pic7.jpg", wish: "Dher saari kamyabi aur sukoon 💫" },
+      { file: "pic8.jpg", wish: "Tum bohot special ho SaHiBa 👑" },
+      { file: "pic9.jpg", wish: "Har din roshni bhara ho 🌙" },
+      { file: "pic10.jpg", wish: "Dil hamesha pur-sukoon rahe 💜" },
+      { file: "pic11.jpg", wish: "Har qadam par khushi 🌟" },
+      { file: "pic12.jpg", wish: "Always shine SaHiBa ✨" },
+      { file: "pic13.jpg", wish: "Happy Birthday once again! 🎉" }
     ];
 
-    function unlockGallery() {
-      const input = document.getElementById("pass-input");
-      const err = document.getElementById("err-msg");
-      const card = document.getElementById("lock-card");
-      const typed = input.value.trim().toLowerCase().replace(/\s+/g, " ");
+    // Spawn floating sparkles in background
+    (function makeSparkles() {
+      const wrap = document.getElementById("sky-sparkles");
+      const icons = ["✨", "⭐", "✦", "💛"];
+      for (let i = 0; i < 16; i++) {
+        const s = document.createElement("div");
+        s.className = "spark-dot";
+        s.innerText = icons[i % icons.length];
+        s.style.left = Math.random() * 96 + "%";
+        s.style.top = Math.random() * 94 + "%";
+        s.style.fontSize = (0.9 + Math.random() * 1.1) + "rem";
+        s.style.animationDelay = (Math.random() * 3.5) + "s";
+        wrap.appendChild(s);
+      }
+    })();
 
-      if (!typed) {
+    function triggerDance(el) {
+      el.classList.remove("teddy-dance");
+      void el.offsetWidth;
+      el.classList.add("teddy-dance");
+    }
+
+    function danceAction() {
+      const t = document.getElementById("dance-teddy");
+      triggerDance(t);
+      const msgs = ["🧸💃 Dance mode ON!", "🧸🎉 Party jump!", "🧸✨ Wooohooo!"];
+      const tag = document.getElementById("dance-status");
+      tag.innerText = msgs[Math.floor(Math.random() * msgs.length)];
+      celebrate();
+    }
+
+    function starBurstAction() {
+      triggerDance(document.getElementById("star-teddy"));
+      document.getElementById("star-tag").innerText = "✨ Star power activated!";
+      celebrate();
+    }
+
+    function hugAction() {
+      triggerDance(document.getElementById("hug-teddy"));
+      document.getElementById("hug-tag").innerText = "🤗 Big birthday hug sent!";
+      celebrate();
+    }
+
+    function checkLock() {
+      const val = document.getElementById("pass-input").value.trim().toLowerCase().replace(/\s+/g, " ");
+      const err = document.getElementById("pass-err");
+      const card = document.getElementById("step-1");
+
+      if (!val) {
         err.innerText = "Pehle password likhein!";
-        shakeCard(card);
+        shake(card);
         return;
       }
 
-      if (ACCEPTED_PASSWORDS.includes(typed)) {
+      if (PASSWORDS.includes(val)) {
         err.innerText = "";
-        document.getElementById("lock-screen").style.display = "none";
-        document.getElementById("gallery-page").style.display = "block";
-        renderPics();
-        burst();
+        mountPhotos();
+        goStep(2);
+        celebrate();
       } else {
-        err.innerText = "Password galat hai! Dobara try karein.";
-        shakeCard(card);
+        err.innerText = "Password galat hai!";
+        shake(card);
       }
     }
 
-    function shakeCard(el) {
+    function shake(el) {
       el.classList.remove("shake");
       void el.offsetWidth;
       el.classList.add("shake");
     }
 
-    let charge = 0;
-    function chargeMeter() {
-      charge = Math.min(100, charge + 25);
-      document.getElementById("meter-fill").style.width = charge + "%";
-      document.getElementById("meter-txt").innerText = charge + "%";
-      burst();
+    function goStep(n) {
+      document.querySelectorAll(".stage-card").forEach(c => c.classList.remove("active"));
+      document.getElementById("step-" + n).classList.add("active");
+      const pill = document.getElementById("step-pill");
+      pill.style.display = "block";
+      pill.innerText = `Step ${n} / 13`;
     }
 
-    function revealCard() {
-      document.getElementById("scratch-cover").classList.add("revealed");
-      burst();
+    function openScratch() {
+      document.getElementById("scratch-lid").classList.add("open");
+      celebrate();
     }
 
-    function setMood(btn, text) {
-      document.querySelectorAll(".mood-btn").forEach(b => b.classList.remove("selected"));
-      btn.classList.add("selected");
-      document.getElementById("mood-box").innerText = text;
+    function makePhotoBox(index) {
+      const item = PICS_DATA[index];
+      const box = document.createElement("div");
+      box.className = "photo-box";
+      box.onclick = () => {
+        const wasOpen = box.classList.contains("show-wish");
+        document.querySelectorAll(".photo-box").forEach(b => b.classList.remove("show-wish"));
+        if (!wasOpen) box.classList.add("show-wish");
+      };
+
+      box.innerHTML = `
+        <div class="img-holder">
+          <img src="${item.file}" alt="Memory ${index + 1}" onload="this.parentElement.classList.remove('missing')" onerror="this.parentElement.classList.add('missing')" />
+          <div class="placeholder-tag"><span>🧸</span><span>Memory ${index + 1}</span></div>
+        </div>
+        <div class="tap-label">Tap for Wish ✨</div>
+        <div class="inline-wish">${item.wish}</div>
+      `;
+      return box;
     }
 
-    function renderPics() {
-      const grid = document.getElementById("pics-grid");
-      grid.innerHTML = "";
-      birthdayPics.forEach((item, index) => {
-        const tile = document.createElement("div");
-        tile.className = "pic-tile";
-        tile.onclick = () => {
-          const isOpen = tile.classList.contains("active-pic");
-          document.querySelectorAll(".pic-tile").forEach(t => t.classList.remove("active-pic"));
-          if (!isOpen) tile.classList.add("active-pic");
-        };
-        tile.innerHTML = `
-          <img src="${item.file}" alt="Picture ${index + 1}" />
-          <div class="pic-footer-hint">✨ Tap Picture ${index + 1} for Wish</div>
-          <div class="pic-wish-box">
-            <div class="pic-wish-title">${item.title}</div>
-            <div class="pic-wish-text">${item.wish}</div>
-          </div>
-        `;
-        grid.appendChild(tile);
+    function mountPhotos() {
+      const s1 = document.getElementById("stage-pic-1");
+      const s23 = document.getElementById("stage-pic-2-3");
+      const s45 = document.getElementById("stage-pic-4-5");
+      const s613 = document.getElementById("stage-pic-6-13");
+
+      s1.innerHTML = "";
+      s23.innerHTML = "";
+      s45.innerHTML = "";
+      s613.innerHTML = "";
+
+      s1.appendChild(makePhotoBox(0));
+      [1, 2].forEach(i => s23.appendChild(makePhotoBox(i)));
+      [3, 4].forEach(i => s45.appendChild(makePhotoBox(i)));
+      for (let i = 5; i < 13; i++) s613.appendChild(makePhotoBox(i));
+    }
+
+    const jarList = ["🌙 Sehat & sukoon", "💜 Always smiling", "🌟 Big dreams", "👑 Birthday queen"];
+    let jIdx = 0;
+    function addJarDua() {
+      const chip = document.createElement("span");
+      chip.className = "dua-chip";
+      chip.innerText = jarList[jIdx % jarList.length];
+      document.getElementById("jar-duas").appendChild(chip);
+      jIdx++;
+    }
+
+    function celebrate() {
+      confetti({
+        particleCount: 95,
+        spread: 78,
+        origin: { y: 0.6 },
+        colors: ["#f6d365", "#dec4ff", "#ffffff"]
       });
     }
 
-    const extraDuas = [
-      "🌙 Sehat aur lambi umar",
-      "💜 Dil ka sukoon",
-      "🌟 Har kaam mein barkat",
-      "👑 Har khushi poori ho"
-    ];
-    let duaCount = 0;
-    function addNewDua() {
-      const box = document.getElementById("dua-tags");
-      const pill = document.createElement("span");
-      pill.className = "dua-pill";
-      pill.innerText = extraDuas[duaCount % extraDuas.length];
-      box.appendChild(pill);
-      duaCount++;
-    }
-
-    function burst() {
-      confetti({
-        particleCount: 80,
-        spread: 75,
-        origin: { y: 0.6 },
-        colors: ["#f6d365", "#e0c3fc", "#ffffff"]
+    function playChime() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [
+        { f: 261.63, d: 0.28 }, { f: 261.63, d: 0.28 }, { f: 293.66, d: 0.5 },
+        { f: 261.63, d: 0.5 }, { f: 349.23, d: 0.5 }, { f: 329.63, d: 0.85 }
+      ];
+      let t = ctx.currentTime;
+      notes.forEach(n => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(n.f, t);
+        gain.gain.setValueAtTime(0.15, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + n.d);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + n.d);
+        t += n.d + 0.05;
       });
     }
   </script>
