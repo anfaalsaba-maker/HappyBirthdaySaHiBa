@@ -3,1006 +3,787 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday SaHiBa ✨</title>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <title>For My Bestie SaHiBa 💖</title>
   <style>
-    :root {
-      --grey-base: #e2e8f0;
-      --grey-panel: #f8fafc;
-      --grey-line: #cbd5e1;
-      --shock-pink: #ff1493;
-      --shock-dark: #c2185b;
-      --shock-soft: #ffe4f2;
-      --ink: #1e293b;
-      --sub: #475569;
-    }
-
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      user-select: none;
     }
 
     body {
+      background: linear-gradient(135deg, #ffe6f0 0%, #ffd1e6 50%, #f3d9ff 100%);
       min-height: 100vh;
-      background: linear-gradient(155deg, #cbd5e1 0%, #f1f5f9 50%, #fbcfe8 100%);
-      color: var(--ink);
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 18px;
-      overflow-x: hidden;
+      overflow: hidden;
+      color: #4a154b;
     }
 
-    .top-bar {
-      position: fixed;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 40;
-      display: none;
-      align-items: center;
-      gap: 4px;
-      background: rgba(30, 41, 59, 0.92);
-      padding: 6px 12px;
-      border-radius: 999px;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
-    }
-
-    .step-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #94a3b8;
-      transition: all 0.2s;
-    }
-
-    .step-dot.active {
-      width: 16px;
-      border-radius: 999px;
-      background: var(--shock-pink);
-    }
-
-    .step-label {
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      margin-left: 6px;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 620px;
-      background: rgba(248, 250, 252, 0.96);
-      border: 2px solid var(--shock-soft);
-      border-radius: 28px;
+    .container {
+      width: 92%;
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 26px;
       padding: 24px 20px;
+      box-shadow: 0 15px 35px rgba(214, 51, 132, 0.2);
       text-align: center;
-      box-shadow: 0 22px 50px rgba(30, 41, 59, 0.16);
-      display: none;
-      animation: fadeSlide 0.32s ease;
+      position: relative;
+      z-index: 10;
+      border: 2px solid #ffb3d9;
     }
 
-    .card.active { display: block; }
+    .step-badge {
+      display: inline-block;
+      background: #ff4d94;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
 
-    @keyframes fadeSlide {
+    h1, h2 {
+      color: #c2185b;
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    p {
+      color: #6a1b4d;
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    h1, h2 {
-      font-family: 'Fredoka', sans-serif;
-      color: var(--ink);
-      line-height: 1.25;
-      margin-bottom: 6px;
-    }
-
-    h1 { font-size: 1.48rem; }
-    h2 { font-size: 1.42rem; }
-
-    .sub {
-      color: var(--sub);
-      font-size: 0.88rem;
-      line-height: 1.55;
-      margin-bottom: 12px;
-    }
-
-    .lock-split {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 16px;
-      align-items: center;
+    .btn {
+      background: linear-gradient(45deg, #ff4081, #f50057);
+      color: white;
+      border: none;
+      padding: 12px 26px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(245, 0, 87, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
       margin-top: 10px;
     }
 
-    @media (max-width: 560px) {
-      .lock-split { grid-template-columns: 1fr; }
+    .btn:hover {
+      transform: scale(1.05);
     }
 
-    .oval-badge {
-      background: #ffffff;
-      border: 4px solid var(--shock-pink);
-      border-radius: 999px;
-      padding: 18px 12px;
-      min-height: 190px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 10px 24px rgba(255, 20, 147, 0.16);
+    .btn:active {
+      transform: scale(0.96);
     }
 
-    .keypad-box {
-      background: var(--shock-soft);
-      border: 1.5px solid #f472b6;
-      border-radius: 22px;
-      padding: 14px 12px;
+    /* Passcode Keypad */
+    .pass-display {
+      font-size: 26px;
+      letter-spacing: 8px;
+      background: #fff0f6;
+      border: 2px dashed #ff80ab;
+      border-radius: 14px;
+      padding: 10px;
+      margin: 12px auto;
+      width: 180px;
+      font-weight: bold;
+      color: #d81b60;
     }
 
-    .pin-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin: 8px 0 10px;
-    }
-
-    .pin-box {
-      width: 38px;
-      height: 42px;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 2px solid var(--grey-line);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--shock-dark);
-    }
-
-    .pin-box.filled {
-      border-color: var(--shock-pink);
-      background: #fff0f7;
-    }
-
-    .keys-grid {
+    .keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-      max-width: 210px;
-      margin: 0 auto;
-    }
-
-    .num-key {
-      background: #ffffff;
-      border: 1.5px solid var(--grey-line);
-      border-radius: 12px;
-      padding: 9px 0;
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .num-key:hover { background: var(--shock-soft); border-color: var(--shock-pink); }
-
-    .btn-pink {
-      background: linear-gradient(135deg, var(--shock-pink), var(--shock-dark));
-      color: #ffffff;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: transform 0.18s;
-    }
-
-    .btn-pink:hover { transform: translateY(-2px); }
-
-    .btn-grey {
-      background: #cbd5e1;
-      color: var(--ink);
-      border: 1px solid #94a3b8;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .btn-row {
-      display: flex;
-      justify-content: center;
       gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 16px;
+      max-width: 240px;
+      margin: 12px auto;
     }
 
-    .wrong-zone {
-      display: none;
-      margin-top: 12px;
-      background: #ffffff;
-      border: 2px solid #fda4af;
-      border-radius: 16px;
-      padding: 12px;
-      overflow: hidden;
+    .key {
+      background: #ffe3ee;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #ad1457;
+      cursor: pointer;
+      transition: 0.15s;
     }
 
-    .wrong-zone.show { display: block; }
-
-    .dragged-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #be123c;
-      font-weight: 700;
-      font-size: 0.88rem;
-      animation: dragOff 1.4s ease-in-out forwards;
+    .key:hover {
+      background: #ffb3d1;
     }
 
-    @keyframes dragOff {
-      0% { transform: translateX(0); opacity: 1; }
-      50% { transform: translateX(35px) rotate(-5deg); opacity: 1; }
-      100% { transform: translateX(130px) rotate(10deg); opacity: 0.15; }
-    }
-
-    .float-icon {
-      font-size: 2.9rem;
-      display: inline-block;
-      margin-bottom: 6px;
-      animation: iconFloat 2.2s ease-in-out infinite;
-    }
-
-    @keyframes iconFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
-    }
-
-    .load-track {
-      max-width: 340px;
-      height: 10px;
-      background: #cbd5e1;
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 12px auto 8px;
-    }
-
-    .load-fill {
-      height: 100%;
-      width: 25%;
-      background: linear-gradient(90deg, #94a3b8, var(--shock-pink));
-      transition: width 0.35s ease;
-    }
-
-    .date-type-box {
+    /* Date & Calendar Step */
+    .date-inputs {
       display: flex;
+      gap: 10px;
       justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin: 15px 0;
     }
 
-    .date-input {
+    select {
       padding: 10px 14px;
       border-radius: 12px;
-      border: 1.5px solid #94a3b8;
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 0.9rem;
+      border: 2px solid #ff80ab;
+      background: #fff5f8;
+      color: #880e4f;
+      font-size: 15px;
       font-weight: 600;
       outline: none;
-      width: 215px;
     }
 
-    .date-input:focus {
-      border-color: var(--shock-pink);
-      box-shadow: 0 0 0 3px rgba(255, 20, 147, 0.15);
-    }
-
-    .cal-box {
+    .calendar-box {
       display: none;
-      max-width: 340px;
-      margin: 10px auto 0;
-      background: #ffffff;
-      border: 1.5px solid var(--grey-line);
-      border-radius: 20px;
+      background: #fff0f6;
+      border: 2px solid #ff4081;
+      border-radius: 16px;
       padding: 14px;
-      animation: fadeSlide 0.35s ease;
+      margin-top: 14px;
+      animation: popIn 0.4s ease;
     }
 
-    .cal-box.visible { display: block; }
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
 
-    .cal-head {
-      font-weight: 700;
-      color: var(--shock-dark);
-      font-size: 0.92rem;
+    .cal-header {
+      background: #ff4081;
+      color: white;
+      font-weight: bold;
+      padding: 6px;
+      border-radius: 10px;
       margin-bottom: 8px;
     }
 
-    .cal-days, .cal-dates {
+    .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 5px;
-      font-size: 0.78rem;
-    }
-
-    .cal-days {
-      font-weight: 700;
-      color: var(--sub);
-      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: bold;
     }
 
     .cal-day {
-      padding: 6px 2px;
-      border-radius: 10px;
-      color: var(--ink);
-      min-height: 34px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      padding: 6px 0;
+      border-radius: 8px;
+      background: white;
+      color: #880e4f;
     }
 
-    .cal-day.heart-day {
-      background: var(--shock-soft);
-      border: 1.5px solid var(--shock-pink);
-      color: var(--shock-dark);
-      font-weight: 700;
+    .cal-day.special {
+      background: #ff1744;
+      color: white;
+      transform: scale(1.15);
+      box-shadow: 0 0 10px rgba(255, 23, 68, 0.6);
     }
 
-    .mini-heart {
-      font-size: 0.85rem;
-      line-height: 1;
-      margin-top: 1px;
-      animation: iconFloat 1.6s ease-in-out infinite;
-    }
-
-    .wish-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      text-align: left;
-      margin-top: 10px;
-    }
-
-    .wish-line {
-      background: #ffffff;
-      border-left: 4px solid var(--shock-pink);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.86rem;
-      color: var(--ink);
-      animation: fadeSlide 0.3s ease;
-    }
-
-    .letter-sheet {
-      background: #ffffff;
-      border: 1.5px dashed var(--shock-pink);
+    /* Yes / No Cartoon Drag Arena */
+    .arena {
+      position: relative;
+      height: 180px;
+      background: #fff5f9;
       border-radius: 18px;
-      padding: 18px 16px;
-      text-align: left;
-      font-size: 0.88rem;
-      line-height: 1.72;
-      margin-top: 8px;
-    }
-
-    .six-pop-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 9px;
-      margin-top: 10px;
-    }
-
-    .pop-card {
-      background: var(--shock-soft);
-      border: 1.5px solid #f472b6;
-      color: var(--shock-dark);
-      border-radius: 14px;
-      padding: 12px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .pop-card.revealed {
-      background: #ffffff;
-      border-color: var(--shock-pink);
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    /* All 13 Pictures in One Step + Wish Directly Below Clicked Picture */
-    .pics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .pic-item {
-      background: #ffffff;
-      border: 1.5px solid var(--grey-line);
-      border-radius: 16px;
-      padding: 8px;
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .pic-item:hover { transform: translateY(-2px); }
-    .pic-item.open { border-color: var(--shock-pink); }
-
-    .pic-thumb {
-      width: 100%;
-      height: 145px;
-      border-radius: 11px;
+      border: 2px dashed #ff80ab;
+      margin: 14px 0;
       overflow: hidden;
-      background: linear-gradient(145deg, #cbd5e1, var(--shock-soft));
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .pic-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .yes-btn {
+      position: absolute;
+      left: 24px;
+      top: 70px;
+      background: #00c853;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(0, 200, 83, 0.35);
     }
 
-    .pic-thumb.missing img { display: none; }
-
-    .pic-alt-label {
-      display: none;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--ink);
+    .no-btn {
+      position: absolute;
+      right: 24px;
+      top: 70px;
+      background: #ff1744;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 2;
+      transition: left 0.4s ease, top 0.4s ease;
     }
 
-    .pic-thumb.missing .pic-alt-label { display: block; }
-
-    .pic-action-txt {
-      margin-top: 6px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--shock-dark);
+    .cartoon-helper {
+      position: absolute;
+      font-size: 38px;
+      top: 15px;
+      left: 150px;
+      transition: all 0.4s ease;
+      pointer-events: none;
+      z-index: 3;
     }
 
-    .wish-under-pic {
-      display: none;
-      margin-top: 8px;
-      background: var(--shock-soft);
-      border-left: 3px solid var(--shock-pink);
-      border-radius: 10px;
-      padding: 8px;
-      font-size: 0.78rem;
-      color: var(--ink);
-      line-height: 1.45;
-      text-align: left;
-    }
-
-    .pic-item.open .wish-under-pic { display: block; }
-
-    canvas#heartStarCanvas {
-      width: 100%;
-      max-width: 300px;
-      height: 185px;
-      background: #ffffff;
-      border: 1.5px solid var(--grey-line);
-      border-radius: 16px;
-      margin: 8px auto 0;
-      display: block;
+    /* Constellation Canvas */
+    #heartCanvas {
+      background: #1a0926;
+      border-radius: 18px;
+      border: 2px solid #ff4081;
+      cursor: pointer;
       touch-action: none;
+      margin: 10px auto;
+      display: block;
     }
 
-    .mine-banner {
-      background: #ffffff;
-      border: 2px solid var(--shock-pink);
-      border-radius: 20px;
-      padding: 18px 14px;
-      margin-top: 8px;
+    /* Running Cartoons Track */
+    .track {
+      position: relative;
+      height: 110px;
+      background: linear-gradient(to bottom, #e0f7fa 65%, #c8e6c9 65%);
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 14px 0;
+      border: 2px solid #80deea;
+    }
+
+    .runner {
+      position: absolute;
+      bottom: 18px;
+      font-size: 40px;
+      cursor: pointer;
+      animation: runBackForth 4s infinite alternate ease-in-out;
+    }
+
+    .runner2 {
+      position: absolute;
+      bottom: 18px;
+      font-size: 38px;
+      cursor: pointer;
+      animation: runBackForth2 3.2s infinite alternate ease-in-out;
+    }
+
+    @keyframes runBackForth {
+      0% { left: 10px; transform: scaleX(1); }
+      49% { transform: scaleX(1); }
+      50% { transform: scaleX(-1); }
+      100% { left: 280px; transform: scaleX(-1); }
+    }
+
+    @keyframes runBackForth2 {
+      0% { right: 10px; transform: scaleX(-1); }
+      49% { transform: scaleX(-1); }
+      50% { transform: scaleX(1); }
+      100% { right: 270px; transform: scaleX(1); }
+    }
+
+    /* Mini Game Arena */
+    .game-box {
+      position: relative;
+      height: 210px;
+      background: #fff0f6;
+      border-radius: 18px;
+      border: 2px solid #ff80ab;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .target-item {
+      position: absolute;
+      font-size: 32px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .target-item:active {
+      transform: scale(1.4);
+    }
+
+    /* Progress Bar */
+    .meter-wrap {
+      width: 100%;
+      height: 22px;
+      background: #ffe0ec;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 14px 0;
+      border: 1px solid #ff80ab;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff4081, #ff9100);
+      transition: width 0.25s ease;
+    }
+
+    /* Floating Hearts Burst */
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 22px;
+      animation: floatUp 1.4s ease-out forwards;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-130px) scale(1.5); }
     }
   </style>
 </head>
 <body>
 
-  <div class="top-bar" id="top-bar">
-    <div id="dots-list" style="display:flex; gap:4px; align-items:center;"></div>
-    <span class="step-label" id="step-count">1/13</span>
+<div class="container">
+  <div class="step-badge" id="stepBadge">Step 1 / 12</div>
+
+  <!-- STEP 1: Passcode Lock (English Only) -->
+  <div class="step active" id="step1">
+    <h1>Secret Bestie Vault 🔐</h1>
+    <p>When did we officially become besties?<br><small>(Hint: 0501 for 5th January)</small></p>
+    <div class="pass-display" id="passDisplay">____</div>
+    <div class="keypad">
+      <button class="key" onclick="pressKey('1')">1</button>
+      <button class="key" onclick="pressKey('2')">2</button>
+      <button class="key" onclick="pressKey('3')">3</button>
+      <button class="key" onclick="pressKey('4')">4</button>
+      <button class="key" onclick="pressKey('5')">5</button>
+      <button class="key" onclick="pressKey('6')">6</button>
+      <button class="key" onclick="pressKey('7')">7</button>
+      <button class="key" onclick="pressKey('8')">8</button>
+      <button class="key" onclick="pressKey('9')">9</button>
+      <button class="key" onclick="clearPass()">C</button>
+      <button class="key" onclick="pressKey('0')">0</button>
+      <button class="key" onclick="checkPass()">✔</button>
+    </div>
+    <p id="passError" style="color:#d50000; font-size:13px; margin:0;"></p>
   </div>
 
-  <!-- STEP 1: KEYPAD LOCK -->
-  <section class="card active" id="step-1">
-    <h1>हम लोग कब ऑफिशियली पार्टनर बने थे</h1>
-    <p class="sub">Enter passcode to unlock:</p>
+  <!-- STEP 2: Welcome -->
+  <div class="step" id="step2">
+    <h1>Hey SaHiBa! ✨</h1>
+    <p>I made something super special just for my favorite bestie in the world. Ready for a little adventure?</p>
+    <div style="font-size: 55px; margin: 15px 0;">🐰💖🐼</div>
+    <button class="btn" onclick="goStep(3)">Let's Go! 🚀</button>
+  </div>
 
-    <div class="lock-split">
-      <div class="oval-badge">
-        <div style="font-size:2.6rem; margin-bottom:6px;">💗✨💗</div>
-        <div style="font-weight:700; color:var(--shock-dark); font-size:0.92rem;">For SaHiBa</div>
-        <div style="font-size:0.76rem; color:var(--sub); margin-top:4px;">✨</div>
+  <!-- STEP 3: Exact Date Check (5 January) + Locked Calendar & Next -->
+  <div class="step" id="step3">
+    <h1>Our Special Day 📅</h1>
+    <p><strong>What is that special day when we became besties?</strong></p>
+    <div class="date-inputs">
+      <select id="daySelect" onchange="validateSpecialDate()">
+        <option value="">Select Day</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="10">10</option>
+        <option value="14">14</option>
+        <option value="25">25</option>
+      </select>
+      <select id="monthSelect" onchange="validateSpecialDate()">
+        <option value="">Select Month</option>
+        <option value="January">January</option>
+        <option value="February">February</option>
+        <option value="March">March</option>
+        <option value="August">August</option>
+        <option value="November">November</option>
+        <option value="December">December</option>
+      </select>
+    </div>
+    <p id="dateHint" style="font-size:13px; color:#d81b60;">Pick the exact date to unlock the calendar & Next button!</p>
+
+    <!-- Calendar stays hidden until 5 January is selected -->
+    <div class="calendar-box" id="calendarBox">
+      <div class="cal-header">🎉 JANUARY — Besties Forever Day! 🎉</div>
+      <div class="cal-grid">
+        <div class="cal-day">1</div>
+        <div class="cal-day">2</div>
+        <div class="cal-day">3</div>
+        <div class="cal-day">4</div>
+        <div class="cal-day special">5 ❤️</div>
+        <div class="cal-day">6</div>
+        <div class="cal-day">7</div>
       </div>
-
-      <div class="keypad-box">
-        <div style="font-weight:700; font-size:0.86rem; color:var(--ink);">Enter passcode</div>
-        <div class="pin-row">
-          <div class="pin-box" id="c0"></div>
-          <div class="pin-box" id="c1"></div>
-          <div class="pin-box" id="c2"></div>
-          <div class="pin-box" id="c3"></div>
-        </div>
-        <div class="keys-grid">
-          <button class="num-key" onclick="tapKey('1')">1</button>
-          <button class="num-key" onclick="tapKey('2')">2</button>
-          <button class="num-key" onclick="tapKey('3')">3</button>
-          <button class="num-key" onclick="tapKey('4')">4</button>
-          <button class="num-key" onclick="tapKey('5')">5</button>
-          <button class="num-key" onclick="tapKey('6')">6</button>
-          <button class="num-key" onclick="tapKey('7')">7</button>
-          <button class="num-key" onclick="tapKey('8')">8</button>
-          <button class="num-key" onclick="tapKey('9')">9</button>
-          <button class="num-key" onclick="clearPin()">C</button>
-          <button class="num-key" onclick="tapKey('0')">0</button>
-          <button class="num-key" onclick="backKey()">⌫</button>
-        </div>
-        <div style="margin-top:10px;">
-          <button class="btn-pink" onclick="checkPin()">UNLOCK</button>
-        </div>
-      </div>
+      <p style="margin-top:8px; font-size:13px; font-weight:bold; color:#c2185b;">5 January — The best day ever!</p>
     </div>
 
-    <div class="wrong-zone" id="wrong-zone">
-      <div class="dragged-label" id="dragged-label">
-        <span>🧸💨</span>
-        <span>WRONG PASSCODE! Dragged away...</span>
-      </div>
-      <div style="margin-top:8px;">
-        <button class="btn-pink" onclick="resetWrong()">TRY AGAIN</button>
-      </div>
+    <!-- Next button stays hidden until exact date is entered -->
+    <button class="btn" id="dateNextBtn" style="display:none;" onclick="goStep(4)">Next ➡</button>
+  </div>
+
+  <!-- STEP 4: Cartoon Drags "No" to "Yes" -->
+  <div class="step" id="step4">
+    <h1>Quick Question! 🙈</h1>
+    <p>Do you promise to stay my bestie forever and ever?</p>
+    <div class="arena" id="arena">
+      <div class="cartoon-helper" id="cartoonHelper">🧸</div>
+      <button class="yes-btn" id="yesBtn" onclick="acceptForever()">YES! 💖</button>
+      <button class="no-btn" id="noBtn" onmouseover="cartoonDragNo()" onclick="cartoonDragNo()">No 😜</button>
     </div>
-  </section>
+    <p id="cartoonStatus" style="font-size:13px; color:#ad1457;">Try clicking "No" if you dare! 😉</p>
+  </div>
 
-  <!-- STEP 2: DO YOU WANNA SEE IT? -->
-  <section class="card" id="step-2">
-    <div class="float-icon">🧸💗</div>
-    <h2>I made something special for u</h2>
-    <p class="sub" id="see-prompt">Do u wanna see it, SaHiBa?</p>
-    <div class="load-track"><div class="load-fill" id="load-fill"></div></div>
-    <div class="btn-row" id="yn-buttons">
-      <button class="btn-pink" onclick="goStep(3)">YES</button>
-      <button class="btn-grey" onclick="showNoTrap()">NO</button>
+  <!-- STEP 5: Constellation Heart Drawing with Heart Burst -->
+  <div class="step" id="step5">
+    <h1>Bestie Constellation ✨</h1>
+    <p>Tap & trace inside the heart — watch mini hearts pop out!</p>
+    <canvas id="heartCanvas" width="280" height="240"></canvas>
+    <p id="heartProgress" style="font-size:13px; font-weight:bold;">Hearts popped: 0 / 10</p>
+    <button class="btn" id="heartNextBtn" style="display:none;" onclick="goStep(6)">Next ➡</button>
+  </div>
+
+  <!-- STEP 6: Bestie Gift Box -->
+  <div class="step" id="step6">
+    <h1>Tap Your Surprise Box 🎁</h1>
+    <p>Tap the gift box 5 times to open what's inside!</p>
+    <div id="giftBox" style="font-size:80px; cursor:pointer; margin:15px 0; transition:transform 0.15s;" onclick="tapGift()">🎁</div>
+    <p id="giftText">Taps: 0 / 5</p>
+    <button class="btn" id="giftNextBtn" style="display:none;" onclick="goStep(7)">Next ➡</button>
+  </div>
+
+  <!-- STEP 7: Friendship Dice / Spinner -->
+  <div class="step" id="step7">
+    <h1>Bestie Treat Wheel 🎡</h1>
+    <p>Spin to see what treat you owe me next time!</p>
+    <div id="wheelResult" style="font-size:28px; font-weight:bold; background:#fff0f6; padding:18px; border-radius:16px; margin:14px 0; border:2px dashed #ff4081;">❓❓❓</div>
+    <button class="btn" id="spinBtn" onclick="spinTreat()">Spin Now 🎲</button>
+    <button class="btn" id="spinNextBtn" style="display:none;" onclick="goStep(8)">Next ➡</button>
+  </div>
+
+  <!-- STEP 8: Cartoon Characters Running Back & Forth (Interactive) -->
+  <div class="step" id="step8">
+    <h1>Bestie Chase! 🏃‍♀️💨</h1>
+    <p>Tap the running cartoons to make them drop hearts!</p>
+    <div class="track">
+      <div class="runner" onclick="spawnHearts(event, 5)">🐰</div>
+      <div class="runner2" onclick="spawnHearts(event, 5)">🐱</div>
     </div>
-    <div id="no-trap" style="display:none; margin-top:12px;">
-      <p class="sub" style="color:var(--shock-dark); font-weight:700; margin-bottom:8px;">Why did u click no!?</p>
-      <button class="btn-pink" onclick="resetNoTrap()">TRY AGAIN</button>
+    <p style="font-size:13px;">Look at them running after each other just like us!</p>
+    <button class="btn" onclick="goStep(9)">Play Mini-Game 🎮</button>
+  </div>
+
+  <!-- STEP 9: Catch the Running Cartoon & Hearts Game -->
+  <div class="step" id="step9">
+    <h1>Catch the Hearts! 💘</h1>
+    <p>Tap 8 bouncing hearts to unlock the next level!</p>
+    <div class="game-box" id="catchArena">
+      <div class="target-item" id="bouncingHeart" onclick="catchHeart(event)">💖</div>
     </div>
-  </section>
+    <p id="catchScore" style="font-weight:bold;">Caught: 0 / 8</p>
+    <button class="btn" id="catchNextBtn" style="display:none;" onclick="goStep(10)">Awesome! Next ➡</button>
+  </div>
 
-  <!-- STEP 3: BESTIE DATE PROMPT + CALENDAR WITH HEART ON 10 JANUARY -->
-  <section class="card" id="step-3">
-    <div class="float-icon">📅</div>
-    <h2>हम बेस्टी कब बने थे</h2>
-    <p class="sub" id="friend-date-hint">Type the day here:</p>
-
-    <div class="date-type-box">
-      <input
-        type="text"
-        class="date-input"
-        id="friend-date-input"
-        placeholder="Type here..."
-        onkeydown="if(event.key==='Enter') revealJanCalendar()"
-      />
-      <button class="btn-pink" onclick="revealJanCalendar()">Show Calendar</button>
+  <!-- STEP 10: Cartoon Tug-of-Love Power Bar -->
+  <div class="step" id="step10">
+    <h1>Charge Our Bestie Power ⚡</h1>
+    <p>Keep tapping the button so our cartoon buddy reaches the trophy!</p>
+    <div style="position:relative; height:60px; background:#fff0f6; border-radius:14px; margin:10px 0; border:2px solid #ff80ab;">
+      <div id="powerRunner" style="position:absolute; left:5px; top:8px; font-size:36px; transition:left 0.2s;">🐼</div>
+      <div style="position:absolute; right:10px; top:8px; font-size:36px;">🏆</div>
     </div>
-
-    <div class="cal-box" id="jan-cal-box">
-      <div class="cal-head">JANUARY • 10 💗</div>
-      <div class="cal-days">
-        <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
-      </div>
-      <div class="cal-dates" id="cal-grid"></div>
+    <div class="meter-wrap">
+      <div class="meter-fill" id="powerFill"></div>
     </div>
+    <button class="btn" id="chargeBtn" onclick="chargePower(event)">Tap Fast! 🔥</button>
+    <button class="btn" id="powerNextBtn" style="display:none;" onclick="goStep(11)">Next ➡</button>
+  </div>
 
-    <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(2)">Back</button>
-      <button class="btn-pink" onclick="goStep(4)">Next</button>
+  <!-- STEP 11: Pop All Magic Bubbles -->
+  <div class="step" id="step11">
+    <h1>Pop the Magic Bubbles! 🫧</h1>
+    <p>Tap all 6 floating bubbles to release good vibes!</p>
+    <div class="game-box" id="bubbleArena" style="display:flex; flex-wrap:wrap; justify-content:space-around; align-items:center; padding:15px;">
+      <span style="font-size:44px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
+      <span style="font-size:44px; cursor:pointer;" onclick="popBubble(this, event)">🎈</span>
+      <span style="font-size:44px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
+      <span style="font-size:44px; cursor:pointer;" onclick="popBubble(this, event)">🎀</span>
+      <span style="font-size:44px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
+      <span style="font-size:44px; cursor:pointer;" onclick="popBubble(this, event)">🧁</span>
     </div>
-  </section>
+    <p id="bubbleCount">Popped: 0 / 6</p>
+    <button class="btn" id="bubbleNextBtn" style="display:none;" onclick="goStep(12)">Final Surprise 🎉</button>
+  </div>
 
-  <!-- STEP 4: WISHES FOR YOU -->
-  <section class="card" id="step-4">
-    <div class="float-icon">✨</div>
-    <h2>Wishes For You</h2>
-    <p class="sub">Tap "+ Next Wish" to open wishes one by one:</p>
-    <div class="wish-stack" id="wish-stack">
-      <div class="wish-line">💗 May your smile always stay this bright, SaHiBa.</div>
-    </div>
-    <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(3)">Back</button>
-      <button class="btn-grey" onclick="addWishItem()">+ Next Wish</button>
-      <button class="btn-pink" onclick="goStep(5)">Next</button>
-    </div>
-  </section>
+  <!-- STEP 12: Interactive Celebration & Candle Blow -->
+  <div class="step" id="step12">
+    <h1>Happy Bestie Celebration, SaHiBa! 🎂</h1>
+    <p>Tap the candle to blow it out & launch fireworks!</p>
+    <div id="cakeArea" style="font-size:75px; cursor:pointer; margin:12px 0;" onclick="blowCandle(event)">🎂🕯️</div>
+    <p id="finalMsg" style="font-weight:bold; color:#c2185b;">Besties since 5 January — forever to go! 💖</p>
+    <button class="btn" onclick="location.reload()">Replay Adventure 🔄</button>
+  </div>
+</div>
 
-  <!-- STEP 5: MY WISH FOR U LETTER -->
-  <section class="card" id="step-5">
-    <div class="float-icon">💌</div>
-    <h2>MY WISH FOR U</h2>
-    <div class="letter-sheet">
-      Happiest birthday SaHiBa! I wish may God bless you with all the happiness and success in your life. May you truly be the happiest person and may every single dream in your heart come true. You make every moment so special and bright.<br><br>
-      <strong>— With love, Mahi</strong>
-    </div>
-    <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(4)">Back</button>
-      <button class="btn-pink" onclick="goStep(6)">Next</button>
-    </div>
-  </section>
+<script>
+  // Navigation
+  function goStep(stepNum) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + stepNum).classList.add('active');
+    document.getElementById('stepBadge').innerText = `Step ${stepNum} / 12`;
+    if (stepNum === 5) initHeartCanvas();
+    if (stepNum === 9) moveBouncingHeart();
+  }
 
-  <!-- STEP 6: SIX LITTLE WISHES -->
-  <section class="card" id="step-6">
-    <div class="float-icon">✨</div>
-    <h2>Six Little Wishes</h2>
-    <p class="sub">Tap each card to reveal a wish:</p>
-    <div class="six-pop-grid" id="six-pop-grid"></div>
-    <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(5)">Back</button>
-      <button class="btn-pink" onclick="goStep(7)">Next</button>
-    </div>
-  </section>
+  // Floating Hearts Helper
+  function spawnHearts(e, count = 4) {
+    const emojis = ['💖', '💗', '💓', '💕', '💘', '✨'];
+    const x = e.clientX || (e.touches && e.touches[0].clientX) || window.innerWidth / 2;
+    const y = e.clientY || (e.touches && e.touches[0].clientY) || window.innerHeight / 2;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'floating-heart';
+      el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = (x + (Math.random() * 60 - 30)) + 'px';
+      el.style.top = (y + (Math.random() * 30 - 15)) + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1400);
+    }
+  }
 
-  <!-- STEP 7: ALL 13 MEMORIES IN ONE SINGLE STEP -->
-  <section class="card" id="step-7" style="max-width:780px;">
-    <div class="float-icon">📸</div>
-    <h2>Our Memories (1 – 13)</h2>
-    <p class="sub">Click any picture to see its birthday wish right below it:</p>
-    <div class="pics-grid" id="grid-all-13"></div>
-    <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(6)">Back</button>
-      <button class="btn-pink" onclick="goStep(8)">Next</button>
-    </div>
-  </section>
+  // Step 1: Passcode (0501)
+  let pass = '';
+  function pressKey(num) {
+    if (pass.length < 4) {
+      pass += num;
+      document.getElementById('passDisplay').innerText = pass.padEnd(4, '_');
+    }
+  }
+  function clearPass() {
+    pass = '';
+    document.getElementById('passDisplay').innerText = '____';
+    document.getElementById('passError').innerText = '';
+  }
+  function checkPass() {
+    if (pass === '0501') {
+      goStep(2);
+    } else {
+      document.getElementById('passError').innerText = 'Oops! Hint: 0501 (5 January)';
+      pass = '';
+      document.getElementById('passDisplay').innerText = '____';
+    }
+  }
 
-  <!-- STEP 8: CONSTELLATION -->
-  <section class="card" id="step-8">
-    <div class="float-icon">💗</div>
-    <h2>Constellation</h2>
-    <p class="sub">Touch or drag to move your heart constellation ✨</p>
-    <canvas id="heartStarCanvas" width="300" height="185"></canvas>
-    <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(7)">Back</button>
-      <button class="btn-pink" onclick="goStep(9)">Next</button>
-    </div>
-  </section>
+  // Step 3: Exact Date Validation (5 January)
+  function validateSpecialDate() {
+    const day = document.getElementById('daySelect').value;
+    const month = document.getElementById('monthSelect').value;
+    const calBox = document.getElementById('calendarBox');
+    const nextBtn = document.getElementById('dateNextBtn');
+    const hint = document.getElementById('dateHint');
 
-  <!-- STEP 9: SPECIAL NOTE -->
-  <section class="card" id="step-9">
-    <div class="float-icon">🌸</div>
-    <h2>Always Remember</h2>
-    <p class="sub">Your smile and your presence make every day brighter, SaHiBa.</p>
-    <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(8)">Back</button>
-      <button class="btn-pink" onclick="goStep(10)">Next</button>
-    </div>
-  </section>
+    if (day === '5' && month === 'January') {
+      calBox.style.display = 'block';
+      nextBtn.style.display = 'inline-block';
+      hint.innerText = 'Yay! Exact date matched: 5 January! 🎉';
+      hint.style.color = '#00c853';
+    } else {
+      calBox.style.display = 'none';
+      nextBtn.style.display = 'none';
+      hint.innerText = 'Not quite! Select the exact special day (5 January) to unlock.';
+      hint.style.color = '#d50000';
+    }
+  }
 
-  <!-- STEP 10: VIRTUAL HUG AT THE END -->
-  <section class="card" id="step-10">
-    <div class="float-icon" id="hug-face">🧸💗</div>
-    <h2>Virtual Hug For Ya!</h2>
-    <p class="sub" id="hug-note">Happy Birthday, SaHiBa!</p>
-    <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(9)">Back</button>
-      <button class="btn-pink" onclick="doHugSpark()">Send Hug</button>
-      <button class="btn-pink" onclick="goStep(11)">Next</button>
-    </div>
-  </section>
+  // Step 4: Cartoon Drags "No" toward "Yes"
+  let dragStage = 0;
+  function cartoonDragNo() {
+    const noBtn = document.getElementById('noBtn');
+    const helper = document.getElementById('cartoonHelper');
+    const status = document.getElementById('cartoonStatus');
+    dragStage++;
 
-  <!-- STEP 11: WILL YOU BE MINE? -->
-  <section class="card" id="step-11">
-    <div class="float-icon">💗✨</div>
-    <h2>Will you be mine?</h2>
-    <div class="mine-banner">
-      <p class="sub" id="mine-ans" style="margin-bottom:8px;">✨ Forever ✨</p>
-      <button class="btn-pink" onclick="sayYesMine()">Forever Yes 💗</button>
-    </div>
-    <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(10)">Back</button>
-      <button class="btn-pink" onclick="goStep(12)">Next</button>
-    </div>
-  </section>
+    if (dragStage === 1) {
+      helper.innerText = '🧸💨';
+      helper.style.left = '220px';
+      helper.style.top = '65px';
+      noBtn.style.right = '95px';
+      status.innerText = 'Hey! Cartoon buddy caught the "No" button!';
+    } else if (dragStage === 2) {
+      helper.style.left = '130px';
+      noBtn.style.right = '175px';
+      status.innerText = 'Dragging "No" closer to "YES"... 😂';
+    } else {
+      helper.innerText = '🧸💖';
+      helper.style.left = '35px';
+      noBtn.style.display = 'none';
+      status.innerText = 'Cartoon tossed "No" away! Only YES remains! 🎉';
+    }
+  }
 
-  <!-- STEP 12: SPARK CELEBRATION -->
-  <section class="card" id="step-12">
-    <div class="float-icon">✨</div>
-    <h2>Birthday Sparkle</h2>
-    <p class="sub">Ek aur sparkle SaHiBa ke naam!</p>
-    <div class="btn-row">
-      <button class="btn-grey" onclick="goStep(11)">Back</button>
-      <button class="btn-pink" onclick="sparkBurst()">Sparkle</button>
-      <button class="btn-pink" onclick="goStep(13)">Final</button>
-    </div>
-  </section>
+  function acceptForever() {
+    spawnHearts({ clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 }, 12);
+    setTimeout(() => goStep(5), 600);
+  }
 
-  <!-- STEP 13: HAPPY BIRTHDAY FINALE -->
-  <section class="card" id="step-13">
-    <div class="float-icon">🎉</div>
-    <h2>Happy Birthday, SaHiBa!</h2>
-    <p class="sub">Made with love for you.</p>
-    <div class="btn-row">
-      <button class="btn-pink" onclick="sparkBurst()">Replay Spark</button>
-      <button class="btn-grey" onclick="goStep(2)">Play Again</button>
-    </div>
-  </section>
+  // Step 5: Constellation Heart Drawing + Mini Hearts Popping Out
+  let poppedHearts = 0;
+  function initHeartCanvas() {
+    const canvas = document.getElementById('heartCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  <script>
-    const TOTAL = 13;
-    const PASSCODE = "1110";
-    let codeVal = "";
-
-    const ACCEPTED_JAN_10 = [
-      "10 january", "10 jan", "january 10", "jan 10",
-      "10/01", "10-01", "10.01", "10/1", "10-1",
-      "10 जनवरी", "१० जनवरी"
-    ];
-
-    const PICS = [
-      { file: "pic1.jpg", wish: "Happy Birthday SaHiBa! May your days always stay bright." },
-      { file: "pic2.jpg", wish: "Today is all about you, SaHiBa—enjoy every moment!" },
-      { file: "pic3.jpg", wish: "Wishing you health, peace, and endless happiness." },
-      { file: "pic4.jpg", wish: "May your smile never fade, SaHiBa." },
-      { file: "pic5.jpg", wish: "Here is to a year full of joy and sweet memories." },
-      { file: "pic6.jpg", wish: "May every wish in your heart come true." },
-      { file: "pic7.jpg", wish: "Wishing you success and calm in every step." },
-      { file: "pic8.jpg", wish: "You are truly special, SaHiBa." },
-      { file: "pic9.jpg", wish: "May every morning bring new light to your life." },
-      { file: "pic10.jpg", wish: "Wishing your heart constant peace and warmth." },
-      { file: "pic11.jpg", wish: "May happiness meet you at every turn." },
-      { file: "pic12.jpg", wish: "Keep shining bright always, SaHiBa." },
-      { file: "pic13.jpg", wish: "Happy Birthday once again, SaHiBa!" }
-    ];
-
-    (function buildDots() {
-      const holder = document.getElementById("dots-list");
-      for (let i = 1; i <= TOTAL; i++) {
-        const d = document.createElement("div");
-        d.className = "step-dot";
-        d.id = "sdot-" + i;
-        holder.appendChild(d);
-      }
-    })();
-
-    (function buildJanCalendar() {
-      const grid = document.getElementById("cal-grid");
-      for (let d = 1; d <= 31; d++) {
-        const cell = document.createElement("div");
-        if (d === 10) {
-          cell.className = "cal-day heart-day";
-          cell.innerHTML = `<span>10</span><span class="mini-heart">💗</span>`;
-        } else {
-          cell.className = "cal-day";
-          cell.innerText = d;
-        }
-        grid.appendChild(cell);
-      }
-    })();
-
-    function revealJanCalendar() {
-      const raw = document.getElementById("friend-date-input").value.trim().toLowerCase().replace(/\s+/g, " ");
-      const hint = document.getElementById("friend-date-hint");
-      const calBox = document.getElementById("jan-cal-box");
-
-      if (ACCEPTED_JAN_10.includes(raw)) {
-        hint.innerText = "10 January 💗";
-        calBox.classList.add("visible");
-        sparkBurst();
-      } else {
-        hint.innerText = "Try again!";
-      }
+    // Draw glowing dotted heart outline
+    const points = [];
+    for (let t = 0; t < Math.PI * 2; t += 0.25) {
+      const x = 140 + 8 * (16 * Math.pow(Math.sin(t), 3));
+      const y = 115 - 8 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      points.push({ x, y });
     }
 
-    (function buildSixPops() {
-      const sixGrid = document.getElementById("six-pop-grid");
-      const sixWishes = [
-        "May happiness follow you everywhere.",
-        "May your dreams turn into reality.",
-        "May every day bring peace to your heart.",
-        "May your life stay bright and joyful.",
-        "May all your goals come true.",
-        "Happy Birthday, SaHiBa!"
-      ];
-      sixWishes.forEach((w, i) => {
-        const btn = document.createElement("div");
-        btn.className = "pop-card";
-        btn.innerText = `Wish ${i + 1} • Tap`;
-        btn.onclick = () => {
-          btn.classList.add("revealed");
-          btn.innerText = w;
-        };
-        sixGrid.appendChild(btn);
-      });
-    })();
+    ctx.strokeStyle = '#ff80ab';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    points.forEach((p, idx) => {
+      if (idx === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    });
+    ctx.closePath();
+    ctx.stroke();
 
-    function renderPinSlots() {
-      for (let i = 0; i < 4; i++) {
-        const box = document.getElementById("c" + i);
-        if (codeVal[i]) {
-          box.innerText = codeVal[i];
-          box.classList.add("filled");
-        } else {
-          box.innerText = "";
-          box.classList.remove("filled");
-        }
-      }
-    }
-
-    function tapKey(num) {
-      if (codeVal.length < 4) {
-        codeVal += num;
-        renderPinSlots();
-        if (codeVal.length === 4) {
-          setTimeout(checkPin, 140);
-        }
-      }
-    }
-
-    function backKey() {
-      codeVal = codeVal.slice(0, -1);
-      renderPinSlots();
-    }
-
-    function clearPin() {
-      codeVal = "";
-      renderPinSlots();
-      document.getElementById("wrong-zone").classList.remove("show");
-    }
-
-    function checkPin() {
-      if (codeVal === PASSCODE) {
-        document.getElementById("wrong-zone").classList.remove("show");
-        mountAll13Pics();
-        goStep(2);
-        document.getElementById("load-fill").style.width = "100%";
-        sparkBurst();
-      } else {
-        const wz = document.getElementById("wrong-zone");
-        const dl = document.getElementById("dragged-label");
-        wz.classList.add("show");
-        dl.style.animation = "none";
-        void dl.offsetWidth;
-        dl.style.animation = "dragOff 1.4s ease-in-out forwards";
-        codeVal = "";
-        renderPinSlots();
-      }
-    }
-
-    function resetWrong() {
-      codeVal = "";
-      renderPinSlots();
-      document.getElementById("wrong-zone").classList.remove("show");
-    }
-
-    document.addEventListener("keydown", (e) => {
-      if (!document.getElementById("step-1").classList.contains("active")) return;
-      const clean = e.key.replace(/\s+/g, "");
-      if (/^[0-9]$/.test(clean)) tapKey(clean);
-      else if (e.key === "Backspace") backKey();
-      else if (e.key === "Enter") checkPin();
+    points.forEach(p => {
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
     });
 
-    function goStep(n) {
-      document.querySelectorAll(".card").forEach(c => c.classList.remove("active"));
-      document.getElementById("step-" + n).classList.add("active");
-      document.getElementById("top-bar").style.display = "flex";
-      document.getElementById("step-count").innerText = `${n}/${TOTAL}`;
-      for (let i = 1; i <= TOTAL; i++) {
-        document.getElementById("sdot-" + i).classList.toggle("active", i === n);
+    function handleTrace(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+      const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+      const cx = clientX - rect.left;
+      const cy = clientY - rect.top;
+
+      // Draw glowing pink trail inside heart
+      ctx.fillStyle = '#ff4081';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Pop mini hearts out!
+      spawnHearts({ clientX, clientY }, 3);
+      poppedHearts++;
+      document.getElementById('heartProgress').innerText = `Hearts popped: ${Math.min(poppedHearts, 10)} / 10`;
+      if (poppedHearts >= 10) {
+        document.getElementById('heartNextBtn').style.display = 'inline-block';
       }
-      if (n === 8) initConstellation();
     }
 
-    function showNoTrap() {
-      document.getElementById("yn-buttons").style.display = "none";
-      document.getElementById("no-trap").style.display = "block";
+    canvas.onclick = handleTrace;
+    canvas.ontouchmove = handleTrace;
+  }
+
+  // Step 6: Gift Box
+  let giftTaps = 0;
+  function tapGift() {
+    giftTaps++;
+    const box = document.getElementById('giftBox');
+    box.style.transform = 'scale(1.25) rotate(10deg)';
+    setTimeout(() => box.style.transform = 'scale(1) rotate(0deg)', 150);
+    document.getElementById('giftText').innerText = `Taps: ${giftTaps} / 5`;
+    if (giftTaps >= 5) {
+      box.innerText = '👑💐🍫';
+      document.getElementById('giftText').innerText = 'Crown, flowers & chocolates for Queen SaHiBa!';
+      document.getElementById('giftNextBtn').style.display = 'inline-block';
     }
+  }
 
-    function resetNoTrap() {
-      document.getElementById("no-trap").style.display = "none";
-      document.getElementById("yn-buttons").style.display = "flex";
+  // Step 7: Treat Wheel
+  function spinTreat() {
+    const treats = ['🍫 Dairy Milk Silk', '🍜 Spicy Noodles', '🍦 Ice Cream Date', '🧋 Cold Coffee', '🍕 Cheesy Pizza'];
+    const pick = treats[Math.floor(Math.random() * treats.length)];
+    document.getElementById('wheelResult').innerText = pick;
+    document.getElementById('spinNextBtn').style.display = 'inline-block';
+  }
+
+  // Step 9: Catch the Bouncing Heart Game
+  let caughtCount = 0;
+  function moveBouncingHeart() {
+    const heart = document.getElementById('bouncingHeart');
+    const arena = document.getElementById('catchArena');
+    if (!heart || !arena) return;
+    const maxX = arena.clientWidth - 45;
+    const maxY = arena.clientHeight - 45;
+    heart.style.left = Math.max(10, Math.floor(Math.random() * maxX)) + 'px';
+    heart.style.top = Math.max(10, Math.floor(Math.random() * maxY)) + 'px';
+  }
+
+  function catchHeart(e) {
+    spawnHearts(e, 4);
+    caughtCount++;
+    document.getElementById('catchScore').innerText = `Caught: ${caughtCount} / 8`;
+    moveBouncingHeart();
+    if (caughtCount >= 8) {
+      document.getElementById('catchNextBtn').style.display = 'inline-block';
     }
+  }
 
-    const extraWishes = [
-      "💗 May happiness follow you wherever you go.",
-      "✨ May every dream in your heart come true.",
-      "🌸 May your life always be filled with love and peace."
-    ];
-    let wIndex = 0;
-    function addWishItem() {
-      const div = document.createElement("div");
-      div.className = "wish-line";
-      div.innerText = extraWishes[wIndex % extraWishes.length];
-      document.getElementById("wish-stack").appendChild(div);
-      wIndex++;
+  // Step 10: Charge Bestie Power
+  let power = 0;
+  function chargePower(e) {
+    if (power >= 100) return;
+    power += 20;
+    spawnHearts(e, 3);
+    document.getElementById('powerFill').style.width = power + '%';
+    document.getElementById('powerRunner').style.left = (power * 2.6) + 'px';
+    if (power >= 100) {
+      document.getElementById('powerRunner').innerText = '🐼🏆';
+      document.getElementById('chargeBtn').style.display = 'none';
+      document.getElementById('powerNextBtn').style.display = 'inline-block';
     }
+  }
 
-    function mountAll13Pics() {
-      const grid = document.getElementById("grid-all-13");
-      grid.innerHTML = "";
-
-      PICS.forEach((item, idx) => {
-        const card = document.createElement("div");
-        card.className = "pic-item";
-        card.onclick = () => {
-          const wasOpen = card.classList.contains("open");
-          document.querySelectorAll(".pic-item").forEach(c => c.classList.remove("open"));
-          if (!wasOpen) card.classList.add("open");
-        };
-
-        card.innerHTML = `
-          <div class="pic-thumb">
-            <img src="${item.file}" alt="Pic ${idx + 1}" onload="this.parentElement.classList.remove('missing')" onerror="this.parentElement.classList.add('missing')" />
-            <div class="pic-alt-label">Pic ${idx + 1}</div>
-          </div>
-          <div class="pic-action-txt">Tap for Wish</div>
-          <div class="wish-under-pic">${item.wish}</div>
-        `;
-        grid.appendChild(card);
-      });
+  // Step 11: Pop Bubbles
+  let poppedBubbles = 0;
+  function popBubble(el, e) {
+    if (el.dataset.popped) return;
+    el.dataset.popped = 'true';
+    el.innerText = '💥';
+    spawnHearts(e, 4);
+    poppedBubbles++;
+    document.getElementById('bubbleCount').innerText = `Popped: ${poppedBubbles} / 6`;
+    if (poppedBubbles >= 6) {
+      document.getElementById('bubbleNextBtn').style.display = 'inline-block';
     }
+  }
 
-    function initConstellation() {
-      const canvas = document.getElementById("heartStarCanvas");
-      const ctx = canvas.getContext("2d");
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      for (let t = 0; t < Math.PI * 2; t += 0.14) {
-        const x = 150 + 16 * Math.pow(Math.sin(t), 3) * 5;
-        const y = 95 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 4.4;
-        ctx.beginPath();
-        ctx.arc(x, y, 2.8, 0, Math.PI * 2);
-        ctx.fillStyle = "#ff1493";
-        ctx.fill();
-      }
-
-      function addSpark(cx, cy) {
-        const rect = canvas.getBoundingClientRect();
-        const x = ((cx - rect.left) / rect.width) * canvas.width;
-        const y = ((cy - rect.top) / rect.height) * canvas.height;
-        ctx.beginPath();
-        ctx.arc(x, y, 4, 0, Math.PI * 2);
-        ctx.fillStyle = "#c2185b";
-        ctx.fill();
-      }
-
-      canvas.onmousemove = (e) => { if (e.buttons === 1) addSpark(e.clientX, e.clientY); };
-      canvas.ontouchmove = (e) => {
-        e.preventDefault();
-        if (e.touches[0]) addSpark(e.touches[0].clientX, e.touches[0].clientY);
-      };
-    }
-
-    function doHugSpark() {
-      document.getElementById("hug-face").innerText = "🤗💗✨";
-      document.getElementById("hug-note").innerText = "Big virtual hug sent to SaHiBa!";
-      sparkBurst();
-    }
-
-    function sayYesMine() {
-      document.getElementById("mine-ans").innerText = "Always & Forever, SaHiBa! 💗";
-      sparkBurst();
-    }
-
-    function sparkBurst() {
-      confetti({
-        particleCount: 95,
-        spread: 76,
-        origin: { y: 0.6 },
-        colors: ["#ff1493", "#f472b6", "#94a3b8", "#f8fafc"]
-      });
-    }
-  </script>
+  // Step 12: Blow Candle
+  function blowCandle(e) {
+    document.getElementById('cakeArea').innerText = '🎂✨🎉';
+    document.getElementById('finalMsg').innerText = 'Wish granted! Besties forever since 5 January! 💖🥳';
+    spawnHearts(e, 18);
+  }
+</script>
 </body>
 </html>
