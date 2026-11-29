@@ -100,8 +100,8 @@
       margin-bottom: 6px;
     }
 
-    h1 { font-size: 1.55rem; }
-    h2 { font-size: 1.5rem; }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.45rem; }
 
     .sub {
       color: var(--sub);
@@ -473,16 +473,16 @@
     <span class="step-label" id="step-count">1/14</span>
   </div>
 
-  <!-- STEP 1: KEYPAD LOCK (1110 = 11 October + Drag-Away Wrong Code) -->
+  <!-- STEP 1: KEYPAD LOCK -->
   <section class="card active" id="step-1">
-    <h1>Hm kb officially partner bny thy.</h1>
-    <p class="sub">11 October (11 10) ka 4-digit passcode daalo:</p>
+    <h1>हम लोग कब ऑफिशियली पार्टनर बने थे</h1>
+    <p class="sub">Enter passcode to unlock:</p>
 
     <div class="lock-split">
       <div class="oval-badge">
         <div style="font-size:2.6rem; margin-bottom:6px;">💗✨💗</div>
         <div style="font-weight:700; color:var(--shock-dark); font-size:0.92rem;">For SaHiBa</div>
-        <div style="font-size:0.76rem; color:var(--sub); margin-top:4px;">11 • 10</div>
+        <div style="font-size:0.76rem; color:var(--sub); margin-top:4px;">✨</div>
       </div>
 
       <div class="keypad-box">
@@ -524,7 +524,7 @@
     </div>
   </section>
 
-  <!-- STEP 2: DO YOU WANNA SEE IT? (YES / NO -> Why did u click no!?) -->
+  <!-- STEP 2: DO YOU WANNA SEE IT? -->
   <section class="card" id="step-2">
     <div class="float-icon">🧸💗</div>
     <h2>I made something special for u</h2>
@@ -544,9 +544,9 @@
   <section class="card" id="step-3">
     <div class="float-icon">📅</div>
     <h2>Mark It Forever</h2>
-    <p class="sub">11 October • Your Day ✨</p>
+    <p class="sub">Your Special Day ✨</p>
     <div class="cal-box">
-      <div class="cal-head">OCTOBER • 11</div>
+      <div class="cal-head">SPECIAL DAY</div>
       <div class="cal-days">
         <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
       </div>
@@ -562,7 +562,7 @@
   <section class="card" id="step-4">
     <div class="float-icon">✨</div>
     <h2>Wishes For You</h2>
-    <p class="sub">Ek-ek karke wishes kholo:</p>
+    <p class="sub">Tap "+ Next Wish" to open wishes one by one:</p>
     <div class="wish-stack" id="wish-stack">
       <div class="wish-line">💗 May your smile always stay this bright, SaHiBa.</div>
     </div>
@@ -591,7 +591,7 @@
   <section class="card" id="step-6">
     <div class="float-icon">✨</div>
     <h2>Six Little Wishes</h2>
-    <p class="sub">Har card par tap karke wish dekho:</p>
+    <p class="sub">Tap each card to reveal a wish:</p>
     <div class="six-pop-grid" id="six-pop-grid"></div>
     <div class="btn-row">
       <button class="btn-grey" onclick="goStep(5)">Back</button>
@@ -603,7 +603,7 @@
   <section class="card" id="step-7" style="max-width:680px;">
     <div class="float-icon">📸</div>
     <h2>Our Memories (1 - 4)</h2>
-    <p class="sub">Jis picture par click karogi, uske neeche uski wish aayegi:</p>
+    <p class="sub">Click a picture to see its wish right below it:</p>
     <div class="pics-grid" id="grid-p1-4"></div>
     <div class="btn-row">
       <button class="btn-grey" onclick="goStep(6)">Back</button>
@@ -615,7 +615,7 @@
   <section class="card" id="step-8" style="max-width:680px;">
     <div class="float-icon">🎞️</div>
     <h2>Our Memories (5 - 8)</h2>
-    <p class="sub">Picture par click karke neeche wish dekho:</p>
+    <p class="sub">Click a picture to see its wish right below it:</p>
     <div class="pics-grid" id="grid-p5-8"></div>
     <div class="btn-row">
       <button class="btn-grey" onclick="goStep(7)">Back</button>
@@ -627,7 +627,7 @@
   <section class="card" id="step-9" style="max-width:740px;">
     <div class="float-icon">🌟</div>
     <h2>Our Memories (9 - 13)</h2>
-    <p class="sub">Baaki pictures par click karke wishes padho:</p>
+    <p class="sub">Click a picture to see its wish right below it:</p>
     <div class="pics-grid" id="grid-p9-13"></div>
     <div class="btn-row">
       <button class="btn-grey" onclick="goStep(8)">Back</button>
@@ -651,7 +651,7 @@
   <section class="card" id="step-11">
     <div class="float-icon">🌸</div>
     <h2>Always Remember</h2>
-    <p class="sub">Tumhari muskurahat aur tumhara saath bohot khaas hai, SaHiBa.</p>
+    <p class="sub">Your smile and your presence make every day brighter, SaHiBa.</p>
     <div class="btn-row">
       <button class="btn-grey" onclick="goStep(10)">Back</button>
       <button class="btn-pink" onclick="goStep(12)">Next</button>
@@ -675,7 +675,7 @@
     <div class="float-icon">💗✨</div>
     <h2>Will you be mine?</h2>
     <div class="mine-banner">
-      <p class="sub" id="mine-ans" style="margin-bottom:8px;">11 • 10 • Forever</p>
+      <p class="sub" id="mine-ans" style="margin-bottom:8px;">✨ Forever ✨</p>
       <button class="btn-pink" onclick="sayYesMine()">Forever Yes 💗</button>
     </div>
     <div class="btn-row">
@@ -691,7 +691,7 @@
     <p class="sub">Made with love for you.</p>
     <div class="btn-row">
       <button class="btn-pink" onclick="sparkBurst()">Replay Spark</button>
-      <button class="btn-grey" onclick="goStep(2)">Replay Surprise</button>
+      <button class="btn-grey" onclick="goStep(2)">Play Again</button>
     </div>
   </section>
 
@@ -701,18 +701,18 @@
     let codeVal = "";
 
     const PICS = [
-      { file: "pic1.jpg", wish: "Happy Birthday SaHiBa! Hamesha khush raho." },
-      { file: "pic2.jpg", wish: "Aaj tumhara din hai SaHiBa—enjoy karo!" },
-      { file: "pic3.jpg", wish: "Allah tumhe sehat aur lambi umar de." },
-      { file: "pic4.jpg", wish: "Tumhari muskurahat hamesha aise hi rahe." },
-      { file: "pic5.jpg", wish: "Naya saal bohot saari khushiyan laaye." },
-      { file: "pic6.jpg", wish: "Har khwahish poori ho tumhari." },
-      { file: "pic7.jpg", wish: "Sukoon aur kamyabi hamesha saath rahe." },
-      { file: "pic8.jpg", wish: "Tum bohot khaas ho SaHiBa." },
-      { file: "pic9.jpg", wish: "Har din roshni bhara ho." },
-      { file: "pic10.jpg", wish: "Dil hamesha pur-sukoon rahe." },
-      { file: "pic11.jpg", wish: "Har qadam par khushi mile." },
-      { file: "pic12.jpg", wish: "Hamesha aise hi chamakti raho." },
+      { file: "pic1.jpg", wish: "Happy Birthday SaHiBa! May your days always stay bright." },
+      { file: "pic2.jpg", wish: "Today is all about you, SaHiBa—enjoy every moment!" },
+      { file: "pic3.jpg", wish: "Wishing you health, peace, and endless happiness." },
+      { file: "pic4.jpg", wish: "May your smile never fade, SaHiBa." },
+      { file: "pic5.jpg", wish: "Here is to a year full of joy and sweet memories." },
+      { file: "pic6.jpg", wish: "May every wish in your heart come true." },
+      { file: "pic7.jpg", wish: "Wishing you success and calm in every step." },
+      { file: "pic8.jpg", wish: "You are truly special, SaHiBa." },
+      { file: "pic9.jpg", wish: "May every morning bring new light to your life." },
+      { file: "pic10.jpg", wish: "Wishing your heart constant peace and warmth." },
+      { file: "pic11.jpg", wish: "May happiness meet you at every turn." },
+      { file: "pic12.jpg", wish: "Keep shining bright always, SaHiBa." },
       { file: "pic13.jpg", wish: "Happy Birthday once again, SaHiBa!" }
     ];
 
