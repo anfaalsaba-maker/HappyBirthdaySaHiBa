@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday SaHiBa 🎂💖</title>
+  <title>Happy Birthday SaHiBa 💖</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,385 +14,840 @@
     }
 
     body {
+      background: linear-gradient(135deg, #ffeaf2 0%, #ffd6e7 50%, #f5dfff 100%);
       min-height: 100vh;
-      background: #f6e7ee;
       display: flex;
       justify-content: center;
       align-items: center;
+      overflow-x: hidden;
+      color: #4a154b;
       padding: 12px;
-      color: #4a2338;
     }
 
-    .frame-card {
+    .main-card {
       width: 100%;
-      max-width: 780px;
-      min-height: 440px;
-      background: #fff7fa;
-      border-radius: 16px;
-      box-shadow: 0 14px 36px rgba(130, 55, 92, 0.16);
-      padding: 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .screen {
-      display: none;
-      width: 100%;
+      max-width: 680px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 18px 16px;
+      box-shadow: 0 14px 35px rgba(214, 51, 132, 0.18);
       text-align: center;
-      animation: fadeScreen 0.3s ease;
+      position: relative;
+      border: 2px solid #ffb3d9;
     }
 
-    .screen.active {
+    .step-badge {
+      display: inline-block;
+      background: #e94b9b;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      color: #3a233c;
+      font-size: 21px;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: #6c4f6e;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .step {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .step.active {
       display: block;
     }
 
-    @keyframes fadeScreen {
-      from { opacity: 0; transform: scale(0.98); }
-      to { opacity: 1; transform: scale(1); }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Start Lock Screen (Matches video layout) */
-    .lock-wrap {
+    .lock-layout {
       display: flex;
       flex-wrap: wrap;
-      gap: 24px;
+      gap: 12px;
       align-items: center;
-      justify-content: space-around;
+      justify-content: center;
     }
 
-    .photo-oval {
-      width: 230px;
-      height: 290px;
+    .left-oval {
+      width: 190px;
+      height: 110px;
+      border: 2.5px solid #f082b8;
       border-radius: 50%;
-      border: 4px solid #f29bc1;
-      background: #fff;
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 20px rgba(242, 155, 193, 0.25);
-      padding: 12px;
+      align-items: center;
+      background: #fff9fc;
+      padding: 8px;
     }
 
-    .photo-oval .cat-face {
-      font-size: 86px;
-      line-height: 1;
+    .left-oval .icons {
+      font-size: 24px;
+      margin-bottom: 4px;
     }
 
-    .photo-oval .stars {
-      font-size: 18px;
-      margin-top: 8px;
-      color: #e86aa2;
-    }
-
-    .keypad-panel {
-      width: 270px;
-      background: #fceef4;
-      border: 2px solid #f4bdd5;
-      border-radius: 22px;
-      padding: 16px;
-    }
-
-    .panel-title {
+    .left-oval .label {
       font-weight: 700;
-      font-size: 15px;
-      color: #5a3448;
-      margin-bottom: 10px;
+      color: #8a5a75;
+      font-size: 14px;
     }
 
-    .code-slots {
+    .right-keypad-box {
+      background: #fff4f9;
+      border: 2px solid #f7b8d7;
+      border-radius: 20px;
+      padding: 12px 14px;
+      width: 100%;
+      max-width: 275px;
+    }
+
+    .pass-boxes {
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin-bottom: 14px;
+      margin: 8px 0 10px;
     }
 
-    .slot {
-      width: 42px;
-      height: 42px;
-      background: #fff;
-      border: 2px solid #e7a6c3;
+    .p-box {
+      width: 40px;
+      height: 40px;
+      border: 2px solid #e0a3c2;
       border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #fff;
       font-size: 22px;
       font-weight: bold;
-      color: #d63384;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #c2185b;
     }
 
-    .numpad {
+    .keypad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
     }
 
-    .num-btn {
-      background: #fff;
-      border: 1px solid #f0bfd4;
+    .key {
+      background: #ffffff;
+      border: 1px solid #f2c2da;
       border-radius: 10px;
-      padding: 9px;
-      font-size: 17px;
+      padding: 8px;
+      font-size: 16px;
       font-weight: 700;
-      color: #4b2d3e;
+      color: #4a2c40;
       cursor: pointer;
+      transition: 0.12s;
     }
 
-    .num-btn:active {
-      background: #ffd6e8;
+    .key:active, .key:hover {
+      background: #ffe0ef;
     }
 
-    .action-pill {
-      margin-top: 12px;
-      background: #e35d9b;
-      color: #fff;
+    .unlock-btn {
+      width: 100%;
+      margin-top: 9px;
+      background: linear-gradient(45deg, #ff4081, #e05297);
+      color: white;
       border: none;
-      padding: 10px 26px;
-      border-radius: 24px;
+      padding: 9px;
+      border-radius: 22px;
       font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 5px 14px rgba(227, 93, 155, 0.35);
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(224, 82, 151, 0.25);
     }
 
-    .action-pill:active {
-      transform: scale(0.96);
-    }
-
-    .try-again-btn {
-      background: #e53935;
-      color: #fff;
+    .btn {
+      background: linear-gradient(45deg, #ff4081, #e05297);
+      color: white;
       border: none;
-      padding: 10px 28px;
-      border-radius: 24px;
+      padding: 11px 26px;
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 600;
+      border-radius: 30px;
       cursor: pointer;
-      margin-top: 14px;
-      box-shadow: 0 5px 14px rgba(229, 57, 53, 0.3);
+      box-shadow: 0 6px 15px rgba(224, 82, 151, 0.3);
+      transition: transform 0.2s;
+      margin-top: 10px;
     }
 
-    .heading-script {
-      font-size: 30px;
-      font-weight: 800;
-      color: #b71c1c;
-      margin-bottom: 10px;
+    .btn:hover {
+      transform: scale(1.04);
     }
 
-    .yes-no-row {
+    .date-inputs {
       display: flex;
+      gap: 10px;
       justify-content: center;
-      gap: 24px;
-      margin-top: 14px;
+      margin: 14px 0;
     }
 
-    .btn-yes {
-      background: #e53935;
-      color: #fff;
-      border: none;
-      padding: 10px 26px;
-      border-radius: 10px;
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
+    select {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 2px solid #f082b8;
+      background: #fff7fb;
+      color: #6a1b4d;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
     }
 
-    .btn-no {
-      background: #8e24aa;
-      color: #fff;
-      border: none;
-      padding: 10px 26px;
-      border-radius: 10px;
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .bday-box {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-around;
-      gap: 16px;
-    }
-
-    .wish-card {
+    .calendar-box {
+      display: none;
       max-width: 340px;
-      background: #fff;
-      border: 2px solid #f4bdd5;
+      background: #fff0f6;
+      border: 2px solid #ff4081;
       border-radius: 16px;
-      padding: 16px;
-      text-align: left;
-      font-size: 13px;
-      line-height: 1.5;
+      padding: 12px;
+      margin: 12px auto;
+      animation: popIn 0.35s ease;
     }
 
-    .memory-circle {
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      border: 3px dashed #e35d9b;
-      background: #fff;
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .cal-header {
+      background: #e05297;
+      color: white;
+      font-weight: bold;
+      padding: 6px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .cal-day {
+      padding: 6px 0;
+      border-radius: 8px;
+      background: white;
+      color: #880e4f;
+    }
+
+    .cal-day.special {
+      background: #ff1744;
+      color: white;
+      transform: scale(1.12);
+      box-shadow: 0 0 8px rgba(255, 23, 68, 0.6);
+    }
+
+    .arena {
+      position: relative;
+      height: 185px;
+      max-width: 420px;
+      background: #fff5f9;
+      border-radius: 18px;
+      border: 2px dashed #f082b8;
       margin: 12px auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 54px;
       overflow: hidden;
     }
 
-    .memory-circle img {
-      width: 100%;
+    .yes-btn {
+      position: absolute;
+      left: 20px;
+      top: 75px;
+      background: #00c853;
+      color: white;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .no-btn {
+      position: absolute;
+      right: 20px;
+      top: 75px;
+      background: #ff1744;
+      color: white;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      z-index: 2;
+      transition: right 0.35s ease, top 0.35s ease;
+    }
+
+    .cartoon-helper {
+      position: absolute;
+      font-size: 36px;
+      top: 14px;
+      left: 140px;
+      transition: all 0.35s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    #heartCanvas {
+      background: #1a0926;
+      border-radius: 18px;
+      border: 2px solid #ff4081;
+      cursor: pointer;
+      touch-action: none;
+      margin: 8px auto;
+      display: block;
+      max-width: 100%;
+    }
+
+    .track {
+      position: relative;
+      height: 115px;
+      max-width: 440px;
+      background: linear-gradient(to bottom, #e0f7fa 65%, #c8e6c9 65%);
+      border-radius: 16px;
+      overflow: hidden;
+      margin: 12px auto;
+      border: 2px solid #80deea;
+    }
+
+    .runner {
+      position: absolute;
+      bottom: 18px;
+      font-size: 38px;
+      cursor: pointer;
+      animation: runBackForth 3.8s infinite alternate ease-in-out;
+    }
+
+    .runner2 {
+      position: absolute;
+      bottom: 18px;
+      font-size: 36px;
+      cursor: pointer;
+      animation: runBackForth2 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes runBackForth {
+      0% { left: 8px; transform: scaleX(1); }
+      49% { transform: scaleX(1); }
+      50% { transform: scaleX(-1); }
+      100% { left: 78%; transform: scaleX(-1); }
+    }
+
+    @keyframes runBackForth2 {
+      0% { right: 8px; transform: scaleX(-1); }
+      49% { transform: scaleX(-1); }
+      50% { transform: scaleX(1); }
+      100% { right: 76%; transform: scaleX(1); }
+    }
+
+    .game-box {
+      position: relative;
+      height: 195px;
+      max-width: 440px;
+      background: #fff0f6;
+      border-radius: 18px;
+      border: 2px solid #f082b8;
+      overflow: hidden;
+      margin: 10px auto;
+    }
+
+    .target-item {
+      position: absolute;
+      font-size: 32px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .meter-wrap {
+      max-width: 440px;
+      height: 20px;
+      background: #ffe0ec;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 12px auto;
+      border: 1px solid #f082b8;
+    }
+
+    .meter-fill {
       height: 100%;
-      object-fit: cover;
+      width: 0%;
+      background: linear-gradient(90deg, #ff4081, #ff9100);
+      transition: width 0.25s ease;
+    }
+
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 22px;
+      animation: floatUp 1.3s ease-out forwards;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-120px) scale(1.4); }
     }
   </style>
 </head>
 <body>
 
-<div class="frame-card">
+<div class="main-card">
+  <div class="step-badge" id="stepBadge">Step 1 / 12</div>
 
-  <!-- SCREEN 1: Passcode Start Screen -->
-  <div class="screen active" id="screenLock">
-    <div class="lock-wrap">
-      <div class="photo-oval">
-        <div class="cat-face">🐱</div>
-        <div class="stars">💗 ✨ 💗</div>
+  <!-- STEP 1 -->
+  <div class="step active" id="step1">
+    <h1>When did we officially become besties?</h1>
+    <p class="subtitle">Enter passcode to unlock: <small>(Hint: 0501)</small></p>
+
+    <div class="lock-layout">
+      <div class="left-oval">
+        <div class="icons">💗 ✨ 💗</div>
+        <div class="label">For SaHiBa ✨</div>
       </div>
 
-      <div class="keypad-panel">
-        <div class="panel-title">Enter passcode</div>
-        <div class="code-slots">
-          <div class="slot" id="s0"></div>
-          <div class="slot" id="s1"></div>
-          <div class="slot" id="s2"></div>
-          <div class="slot" id="s3"></div>
+      <div class="right-keypad-box">
+        <div style="font-weight:700; color:#5a3b52; font-size:13px;">Enter passcode</div>
+        <div class="pass-boxes">
+          <div class="p-box" id="b0"></div>
+          <div class="p-box" id="b1"></div>
+          <div class="p-box" id="b2"></div>
+          <div class="p-box" id="b3"></div>
         </div>
-        <div class="numpad">
-          <button class="num-btn" onclick="tapNum('1')">1</button>
-          <button class="num-btn" onclick="tapNum('2')">2</button>
-          <button class="num-btn" onclick="tapNum('3')">3</button>
-          <button class="num-btn" onclick="tapNum('4')">4</button>
-          <button class="num-btn" onclick="tapNum('5')">5</button>
-          <button class="num-btn" onclick="tapNum('6')">6</button>
-          <button class="num-btn" onclick="tapNum('7')">7</button>
-          <button class="num-btn" onclick="tapNum('8')">8</button>
-          <button class="num-btn" onclick="tapNum('9')">9</button>
-          <button class="num-btn" onclick="clearCode()">C</button>
-          <button class="num-btn" onclick="tapNum('0')">0</button>
-          <button class="num-btn" onclick="backspaceCode()">⌫</button>
+        <div class="keypad">
+          <button class="key" onclick="pressKey('1')">1</button>
+          <button class="key" onclick="pressKey('2')">2</button>
+          <button class="key" onclick="pressKey('3')">3</button>
+          <button class="key" onclick="pressKey('4')">4</button>
+          <button class="key" onclick="pressKey('5')">5</button>
+          <button class="key" onclick="pressKey('6')">6</button>
+          <button class="key" onclick="pressKey('7')">7</button>
+          <button class="key" onclick="pressKey('8')">8</button>
+          <button class="key" onclick="pressKey('9')">9</button>
+          <button class="key" onclick="clearPass()">C</button>
+          <button class="key" onclick="pressKey('0')">0</button>
+          <button class="key" onclick="backspacePass()">⌫</button>
         </div>
-        <button class="action-pill" onclick="submitPasscode()">UNLOCK</button>
+        <button class="unlock-btn" onclick="checkPass()">UNLOCK</button>
+        <p id="passError" style="color:#d50000; font-size:12px; margin-top:5px;"></p>
       </div>
     </div>
   </div>
 
-  <!-- SCREEN 2: Wrong Passcode Screen -->
-  <div class="screen" id="screenWrongPass">
-    <div class="heading-script">WRONG PASSCODE!</div>
-    <div style="font-size: 68px; margin: 10px 0;">🐱🧸</div>
-    <button class="try-again-btn" onclick="showScreen('screenLock')">TRY AGAIN</button>
+  <!-- STEP 2 -->
+  <div class="step" id="step2">
+    <h1>Hey SaHiBa! ✨</h1>
+    <p class="subtitle">I made a special interactive surprise just for my favorite bestie. Ready to play?</p>
+    <div style="font-size: 54px; margin: 12px 0;">🐰💖🐼</div>
+    <button class="btn" onclick="goStep(3)">Let's Start! 🚀</button>
   </div>
 
-  <!-- SCREEN 3: Surprise Box YES / NO -->
-  <div class="screen" id="screenSurprise">
-    <div class="heading-script" style="font-size: 24px;">I made something special for u</div>
-    <div style="font-size: 68px; margin: 6px 0;">🐱📦🐻</div>
-    <div class="yes-no-row">
-      <button class="btn-yes" onclick="showScreen('screenCake')">YES</button>
-      <button class="btn-no" onclick="showScreen('screenWhyNo')">NO</button>
+  <!-- STEP 3 -->
+  <div class="step" id="step3">
+    <h1>Our Special Day 📅</h1>
+    <p class="subtitle"><strong>What is that special day when we became besties?</strong></p>
+    <div class="date-inputs">
+      <select id="daySelect" onchange="validateSpecialDate()">
+        <option value="">Select Day</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="10">10</option>
+        <option value="14">14</option>
+        <option value="25">25</option>
+      </select>
+      <select id="monthSelect" onchange="validateSpecialDate()">
+        <option value="">Select Month</option>
+        <option value="January">January</option>
+        <option value="February">February</option>
+        <option value="March">March</option>
+        <option value="August">August</option>
+        <option value="November">November</option>
+        <option value="December">December</option>
+      </select>
     </div>
-  </div>
+    <p id="dateHint" style="font-size:12px; color:#d81b60;">Select the exact date to reveal the calendar & Next button!</p>
 
-  <!-- SCREEN 4: Why did u click no!? -->
-  <div class="screen" id="screenWhyNo">
-    <div class="heading-script">Why did u click no!?</div>
-    <div style="font-size: 68px; margin: 8px 0;">🐱😿</div>
-    <button class="try-again-btn" onclick="showScreen('screenSurprise')">TRY AGAIN</button>
-  </div>
-
-  <!-- SCREEN 5: Happy Birthday Cake Screen -->
-  <div class="screen" id="screenCake">
-    <div class="heading-script">HAPPY BIRTHDAY SaHiBa!</div>
-    <div style="font-size: 74px; margin: 10px 0;">🎉🎂🐱🐻</div>
-    <button class="action-pill" onclick="showScreen('screenWish')">NEXT</button>
-  </div>
-
-  <!-- SCREEN 6: My Wish For U -->
-  <div class="screen" id="screenWish">
-    <div class="bday-box">
-      <div style="font-size: 64px;">📷🧸🍒</div>
-      <div class="wish-card">
-        <div style="font-weight:800; color:#c2185b; font-size:17px; margin-bottom:6px;">MY WISH FOR U</div>
-        <p>Happy birthday SaHiBa! Wishing you endless joy, smiles, and happiness today and always.</p>
-        <button class="action-pill" style="margin-top:10px;" onclick="showScreen('screenHug')">NEXT</button>
+    <div class="calendar-box" id="calendarBox">
+      <div class="cal-header">🎉 JANUARY — Besties Forever Day! 🎉</div>
+      <div class="cal-grid">
+        <div class="cal-day">1</div>
+        <div class="cal-day">2</div>
+        <div class="cal-day">3</div>
+        <div class="cal-day">4</div>
+        <div class="cal-day special">5 ❤️</div>
+        <div class="cal-day">6</div>
+        <div class="cal-day">7</div>
       </div>
+      <p style="margin-top:8px; font-size:12px; font-weight:bold; color:#c2185b;">5 January — The best day ever!</p>
     </div>
+
+    <button class="btn" id="dateNextBtn" style="display:none;" onclick="goStep(4)">Next ➡</button>
   </div>
 
-  <!-- SCREEN 7: Virtual Hug -->
-  <div class="screen" id="screenHug">
-    <div class="heading-script">Virtual hug for ya!</div>
-    <div style="font-size: 74px; margin: 10px 0;">🐱🤗🐻</div>
-    <div style="font-weight:800; color:#c2185b; font-size:20px;">I MISS YOU</div>
-    <button class="action-pill" onclick="showScreen('screenMemory')">NEXT</button>
-  </div>
-
-  <!-- SCREEN 8: Final Memory Frame -->
-  <div class="screen" id="screenMemory">
-    <div class="heading-script">Will you be mine?</div>
-    <div class="memory-circle">
-      <img src="" alt="" onerror="this.style.display='none'; this.parentNode.innerText='💖'">
+  <!-- STEP 4 -->
+  <div class="step" id="step4">
+    <h1>Quick Question! 🙈</h1>
+    <p class="subtitle">Do you promise to stay my bestie forever and ever?</p>
+    <div class="arena" id="arena">
+      <div class="cartoon-helper" id="cartoonHelper">🧸</div>
+      <button class="yes-btn" id="yesBtn" onclick="acceptForever()">YES! 💖</button>
+      <button class="no-btn" id="noBtn" onmouseover="cartoonDragNo()" onclick="cartoonDragNo()">No 😜</button>
     </div>
-    <button class="action-pill" onclick="showScreen('screenLock')">REPLAY</button>
+    <p id="cartoonStatus" style="font-size:12px; color:#ad1457;">Try clicking "No" if you dare! 😉</p>
   </div>
 
+  <!-- STEP 5 -->
+  <div class="step" id="step5">
+    <h1>Bestie Constellation ✨</h1>
+    <p class="subtitle">Tap & trace inside the heart — watch mini hearts pop out!</p>
+    <canvas id="heartCanvas" width="270" height="220"></canvas>
+    <p id="heartProgress" style="font-size:13px; font-weight:bold;">Hearts popped: 0 / 10</p>
+    <button class="btn" id="heartNextBtn" style="display:none;" onclick="goStep(6)">Next ➡</button>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="step" id="step6">
+    <h1>Tap Your Surprise Box 🎁</h1>
+    <p class="subtitle">Tap the gift box 5 times to open what's inside!</p>
+    <div id="giftBox" style="font-size:72px; cursor:pointer; margin:12px 0; transition:transform 0.15s;" onclick="tapGift()">🎁</div>
+    <p id="giftText">Taps: 0 / 5</p>
+    <button class="btn" id="giftNextBtn" style="display:none;" onclick="goStep(7)">Next ➡</button>
+  </div>
+
+  <!-- STEP 7 -->
+  <div class="step" id="step7">
+    <h1>Bestie Treat Wheel 🎡</h1>
+    <p class="subtitle">Spin to see what treat you owe me next time!</p>
+    <div id="wheelResult" style="font-size:22px; font-weight:bold; background:#fff0f6; padding:16px; border-radius:16px; margin:12px auto; max-width:320px; border:2px dashed #ff4081;">❓❓❓</div>
+    <button class="btn" id="spinBtn" onclick="spinTreat()">Spin Now 🎲</button>
+    <button class="btn" id="spinNextBtn" style="display:none;" onclick="goStep(8)">Next ➡</button>
+  </div>
+
+  <!-- STEP 8 -->
+  <div class="step" id="step8">
+    <h1>Bestie Chase! 🏃‍♀️💨</h1>
+    <p class="subtitle">Tap the running cartoons to make them burst with hearts!</p>
+    <div class="track">
+      <div class="runner" onclick="spawnHearts(event, 6)">🐰</div>
+      <div class="runner2" onclick="spawnHearts(event, 6)">🐱</div>
+    </div>
+    <button class="btn" onclick="goStep(9)">Play Mini-Game 🎮</button>
+  </div>
+
+  <!-- STEP 9 -->
+  <div class="step" id="step9">
+    <h1>Catch the Hearts! 💘</h1>
+    <p class="subtitle">Tap 8 bouncing hearts to unlock the next level!</p>
+    <div class="game-box" id="catchArena">
+      <div class="target-item" id="bouncingHeart" onclick="catchHeart(event)">💖</div>
+    </div>
+    <p id="catchScore" style="font-weight:bold;">Caught: 0 / 8</p>
+    <button class="btn" id="catchNextBtn" style="display:none;" onclick="goStep(10)">Awesome! Next ➡</button>
+  </div>
+
+  <!-- STEP 10 -->
+  <div class="step" id="step10">
+    <h1>Charge Our Bestie Power ⚡</h1>
+    <p class="subtitle">Keep tapping fast so our panda reaches the trophy!</p>
+    <div style="position:relative; height:56px; max-width:440px; background:#fff0f6; border-radius:14px; margin:10px auto; border:2px solid #f082b8;">
+      <div id="powerRunner" style="position:absolute; left:6px; top:8px; font-size:32px; transition:left 0.2s;">🐼</div>
+      <div style="position:absolute; right:10px; top:8px; font-size:32px;">🏆</div>
+    </div>
+    <div class="meter-wrap">
+      <div class="meter-fill" id="powerFill"></div>
+    </div>
+    <button class="btn" id="chargeBtn" onclick="chargePower(event)">Tap Fast! 🔥</button>
+    <button class="btn" id="powerNextBtn" style="display:none;" onclick="goStep(11)">Next ➡</button>
+  </div>
+
+  <!-- STEP 11 -->
+  <div class="step" id="step11">
+    <h1>Pop the Magic Bubbles! 🫧</h1>
+    <p class="subtitle">Tap all 6 floating surprises to release good vibes!</p>
+    <div class="game-box" id="bubbleArena" style="display:flex; flex-wrap:wrap; justify-content:space-around; align-items:center; padding:12px;">
+      <span style="font-size:42px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
+      <span style="font-size:42px; cursor:pointer;" onclick="popBubble(this, event)">🎈</span>
+      <span style="font-size:42px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
+      <span style="font-size:42px; cursor:pointer;" onclick="popBubble(this, event)">🎀</span>
+      <span style="font-size:42px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
+      <span style="font-size:42px; cursor:pointer;" onclick="popBubble(this, event)">🧁</span>
+    </div>
+    <p id="bubbleCount">Popped: 0 / 6</p>
+    <button class="btn" id="bubbleNextBtn" style="display:none;" onclick="goStep(12)">Final Surprise 🎉</button>
+  </div>
+
+  <!-- STEP 12 -->
+  <div class="step" id="step12">
+    <h1>Happy Birthday & Bestie Day, SaHiBa! 🎂</h1>
+    <p class="subtitle">Tap the candle to blow it out & launch fireworks!</p>
+    <div id="cakeArea" style="font-size:70px; cursor:pointer; margin:12px 0;" onclick="blowCandle(event)">🎂🕯️</div>
+    <p id="finalMsg" style="font-weight:bold; color:#c2185b;">Besties since 5 January — forever to go! 💖</p>
+    <button class="btn" onclick="location.reload()">Replay Adventure 🔄</button>
+  </div>
 </div>
 
 <script>
-  let enteredCode = '';
-
-  function showScreen(id) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
+  function goStep(stepNum) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + stepNum).classList.add('active');
+    document.getElementById('stepBadge').innerText = `Step ${stepNum} / 12`;
+    if (stepNum === 5) initHeartCanvas();
+    if (stepNum === 9) moveBouncingHeart();
   }
 
-  function renderSlots() {
+  function spawnHearts(e, count = 4) {
+    const emojis = ['💖', '💗', '💓', '💕', '💘', '✨'];
+    const x = e.clientX || (e.touches && e.touches[0].clientX) || window.innerWidth / 2;
+    const y = e.clientY || (e.touches && e.touches[0].clientY) || window.innerHeight / 2;
+    for (let i = 0; i < count; i++) {
+      const el = document.createElement('div');
+      el.className = 'floating-heart';
+      el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = (x + (Math.random() * 60 - 30)) + 'px';
+      el.style.top = (y + (Math.random() * 30 - 15)) + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1300);
+    }
+  }
+
+  let pass = '';
+  function updatePassBoxes() {
     for (let i = 0; i < 4; i++) {
-      document.getElementById('s' + i).innerText = enteredCode[i] ? '•' : '';
+      document.getElementById('b' + i).innerText = pass[i] ? '•' : '';
     }
   }
-
-  function tapNum(d) {
-    if (enteredCode.length < 4) {
-      enteredCode += d;
-      renderSlots();
+  function pressKey(num) {
+    if (pass.length < 4) {
+      pass += num;
+      updatePassBoxes();
+      if (pass.length === 4) {
+        setTimeout(checkPass, 180);
+      }
     }
   }
-
-  function backspaceCode() {
-    enteredCode = enteredCode.slice(0, -1);
-    renderSlots();
+  function backspacePass() {
+    pass = pass.slice(0, -1);
+    updatePassBoxes();
   }
-
-  function clearCode() {
-    enteredCode = '';
-    renderSlots();
+  function clearPass() {
+    pass = '';
+    updatePassBoxes();
+    document.getElementById('passError').innerText = '';
   }
-
-  function submitPasscode() {
-    const pin = enteredCode;
-    enteredCode = '';
-    renderSlots();
-    if (pin === '1110' || pin === '0501') {
-      showScreen('screenSurprise');
+  function checkPass() {
+    if (pass === '0501') {
+      pass = '';
+      updatePassBoxes();
+      goStep(2);
     } else {
-      showScreen('screenWrongPass');
+      document.getElementById('passError').innerText = 'Wrong passcode! Try 0501 (5 January)';
+      pass = '';
+      updatePassBoxes();
     }
+  }
+
+  function validateSpecialDate() {
+    const day = document.getElementById('daySelect').value;
+    const month = document.getElementById('monthSelect').value;
+    const calBox = document.getElementById('calendarBox');
+    const nextBtn = document.getElementById('dateNextBtn');
+    const hint = document.getElementById('dateHint');
+
+    if (day === '5' && month === 'January') {
+      calBox.style.display = 'block';
+      nextBtn.style.display = 'inline-block';
+      hint.innerText = 'Exact match: 5 January! Calendar & Next unlocked! 🎉';
+      hint.style.color = '#00c853';
+    } else {
+      calBox.style.display = 'none';
+      nextBtn.style.display = 'none';
+      hint.innerText = 'Select the exact special day (5 January) to unlock!';
+      hint.style.color = '#d50000';
+    }
+  }
+
+  let dragStage = 0;
+  function cartoonDragNo() {
+    const noBtn = document.getElementById('noBtn');
+    const helper = document.getElementById('cartoonHelper');
+    const status = document.getElementById('cartoonStatus');
+    dragStage++;
+
+    if (dragStage === 1) {
+      helper.innerText = '🧸💨';
+      helper.style.left = '210px';
+      helper.style.top = '65px';
+      noBtn.style.right = '75px';
+      status.innerText = 'Cartoon buddy grabbed the "No" button!';
+    } else if (dragStage === 2) {
+      helper.innerText = '🧸💪';
+      helper.style.left = '125px';
+      noBtn.style.right = '145px';
+      status.innerText = 'Dragging "No" all the way to "YES"... 😂';
+    } else {
+      helper.innerText = '🧸💖';
+      helper.style.left = '35px';
+      noBtn.style.display = 'none';
+      status.innerText = 'Cartoon kicked "No" out! Only YES remains! 🎉';
+    }
+  }
+
+  function acceptForever() {
+    spawnHearts({ clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 }, 12);
+    setTimeout(() => goStep(5), 500);
+  }
+
+  let poppedHearts = 0;
+  function initHeartCanvas() {
+    const canvas = document.getElementById('heartCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const points = [];
+    for (let t = 0; t < Math.PI * 2; t += 0.25) {
+      const x = 135 + 7.5 * (16 * Math.pow(Math.sin(t), 3));
+      const y = 108 - 7.5 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      points.push({ x, y });
+    }
+
+    ctx.strokeStyle = '#ff80ab';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    points.forEach((p, idx) => {
+      if (idx === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    });
+    ctx.closePath();
+    ctx.stroke();
+
+    points.forEach(p => {
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    function handleTrace(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+      const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+      const cx = clientX - rect.left;
+      const cy = clientY - rect.top;
+
+      ctx.fillStyle = '#ff4081';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      spawnHearts({ clientX, clientY }, 3);
+      poppedHearts++;
+      document.getElementById('heartProgress').innerText = `Hearts popped: ${Math.min(poppedHearts, 10)} / 10`;
+      if (poppedHearts >= 10) {
+        document.getElementById('heartNextBtn').style.display = 'inline-block';
+      }
+    }
+
+    canvas.onclick = handleTrace;
+    canvas.ontouchmove = handleTrace;
+  }
+
+  let giftTaps = 0;
+  function tapGift() {
+    giftTaps++;
+    const box = document.getElementById('giftBox');
+    box.style.transform = 'scale(1.25) rotate(10deg)';
+    setTimeout(() => box.style.transform = 'scale(1) rotate(0deg)', 150);
+    document.getElementById('giftText').innerText = `Taps: ${giftTaps} / 5`;
+    if (giftTaps >= 5) {
+      box.innerText = '👑💐🍫';
+      document.getElementById('giftText').innerText = 'Crown, flowers & chocolates for Queen SaHiBa!';
+      document.getElementById('giftNextBtn').style.display = 'inline-block';
+    }
+  }
+
+  function spinTreat() {
+    const treats = ['🍫 Dairy Milk Silk', '🍜 Spicy Noodles', '🍦 Ice Cream Date', '🧋 Cold Coffee', '🍕 Cheesy Pizza'];
+    const pick = treats[Math.floor(Math.random() * treats.length)];
+    document.getElementById('wheelResult').innerText = pick;
+    document.getElementById('spinNextBtn').style.display = 'inline-block';
+  }
+
+  let caughtCount = 0;
+  function moveBouncingHeart() {
+    const heart = document.getElementById('bouncingHeart');
+    const arena = document.getElementById('catchArena');
+    if (!heart || !arena) return;
+    const maxX = arena.clientWidth - 45;
+    const maxY = arena.clientHeight - 45;
+    heart.style.left = Math.max(10, Math.floor(Math.random() * maxX)) + 'px';
+    heart.style.top = Math.max(10, Math.floor(Math.random() * maxY)) + 'px';
+  }
+
+  function catchHeart(e) {
+    spawnHearts(e, 4);
+    caughtCount++;
+    document.getElementById('catchScore').innerText = `Caught: ${caughtCount} / 8`;
+    moveBouncingHeart();
+    if (caughtCount >= 8) {
+      document.getElementById('catchNextBtn').style.display = 'inline-block';
+    }
+  }
+
+  let power = 0;
+  function chargePower(e) {
+    if (power >= 100) return;
+    power += 20;
+    spawnHearts(e, 3);
+    document.getElementById('powerFill').style.width = power + '%';
+    const trackWidth = document.getElementById('powerRunner').parentElement.clientWidth - 65;
+    document.getElementById('powerRunner').style.left = ((power / 100) * trackWidth) + 'px';
+    if (power >= 100) {
+      document.getElementById('powerRunner').innerText = '🐼🏆';
+      document.getElementById('chargeBtn').style.display = 'none';
+      document.getElementById('powerNextBtn').style.display = 'inline-block';
+    }
+  }
+
+  let poppedBubbles = 0;
+  function popBubble(el, e) {
+    if (el.dataset.popped) return;
+    el.dataset.popped = 'true';
+    el.innerText = '💥';
+    spawnHearts(e, 4);
+    poppedBubbles++;
+    document.getElementById('bubbleCount').innerText = `Popped: ${poppedBubbles} / 6`;
+    if (poppedBubbles >= 6) {
+      document.getElementById('bubbleNextBtn').style.display = 'inline-block';
+    }
+  }
+
+  function blowCandle(e) {
+    document.getElementById('cakeArea').innerText = '🎂✨🎉';
+    document.getElementById('finalMsg').innerText = 'Wish granted! Besties forever since 5 January! 💖🥳';
+    spawnHearts(e, 18);
   }
 </script>
 </body>
