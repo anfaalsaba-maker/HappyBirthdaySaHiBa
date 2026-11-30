@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday SaHiBa 💖</title>
+  <title>Happy Birthday SaHiBa 🎂💖</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,840 +14,806 @@
     }
 
     body {
-      background: linear-gradient(135deg, #ffeaf2 0%, #ffd6e7 50%, #f5dfff 100%);
       min-height: 100vh;
+      background: linear-gradient(135deg, #2b193d 0%, #5c2a5c 50%, #9b4d7c 100%);
       display: flex;
       justify-content: center;
       align-items: center;
-      overflow-x: hidden;
-      color: #4a154b;
       padding: 12px;
+      overflow-x: hidden;
+      color: #fff;
     }
 
-    .main-card {
+    .card {
       width: 100%;
-      max-width: 680px;
-      background: rgba(255, 255, 255, 0.95);
-      border-radius: 24px;
-      padding: 18px 16px;
-      box-shadow: 0 14px 35px rgba(214, 51, 132, 0.18);
+      max-width: 560px;
+      background: rgba(34, 19, 48, 0.92);
+      border: 2px solid #ff7eb6;
+      border-radius: 26px;
+      padding: 20px 16px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
       text-align: center;
       position: relative;
-      border: 2px solid #ffb3d9;
     }
 
-    .step-badge {
+    .top-banner {
+      font-size: 22px;
+      font-weight: 800;
+      color: #ff9ecb;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .badge {
       display: inline-block;
-      background: #e94b9b;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
+      background: linear-gradient(90deg, #ff5ca8, #ff9a76);
+      color: #1c0d29;
+      font-weight: 800;
+      font-size: 12px;
       padding: 4px 14px;
       border-radius: 20px;
-      margin-bottom: 8px;
-      letter-spacing: 0.5px;
+      margin-bottom: 10px;
     }
 
-    h1 {
-      color: #3a233c;
-      font-size: 21px;
-      margin-bottom: 4px;
-    }
-
-    .subtitle {
-      color: #6c4f6e;
-      font-size: 13px;
+    h2 {
+      font-size: 19px;
       margin-bottom: 12px;
+      color: #ffd6eb;
     }
 
     .step {
       display: none;
-      animation: fadeIn 0.35s ease;
+      animation: popFade 0.35s ease;
     }
 
     .step.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes popFade {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
     }
 
-    .lock-layout {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: center;
+    .btn {
+      background: linear-gradient(45deg, #ff5ca8, #ff7eb6);
+      color: #1d0c2b;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 25px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 12px;
+      box-shadow: 0 6px 18px rgba(255, 92, 168, 0.35);
+      transition: transform 0.15s;
     }
 
-    .left-oval {
-      width: 190px;
-      height: 110px;
-      border: 2.5px solid #f082b8;
-      border-radius: 50%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      background: #fff9fc;
-      padding: 8px;
+    .btn:active {
+      transform: scale(0.95);
     }
 
-    .left-oval .icons {
-      font-size: 24px;
-      margin-bottom: 4px;
-    }
-
-    .left-oval .label {
-      font-weight: 700;
-      color: #8a5a75;
-      font-size: 14px;
-    }
-
-    .right-keypad-box {
-      background: #fff4f9;
-      border: 2px solid #f7b8d7;
-      border-radius: 20px;
-      padding: 12px 14px;
-      width: 100%;
-      max-width: 275px;
-    }
-
-    .pass-boxes {
+    /* Passcode */
+    .pass-row {
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin: 8px 0 10px;
+      margin: 10px 0 14px;
     }
 
-    .p-box {
-      width: 40px;
-      height: 40px;
-      border: 2px solid #e0a3c2;
-      border-radius: 10px;
-      background: #fff;
+    .p-cell {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 2px solid #ff7eb6;
+      background: #170b24;
       font-size: 22px;
       font-weight: bold;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #c2185b;
+      color: #ff7eb6;
     }
 
-    .keypad {
+    .pad {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 8px;
+      max-width: 240px;
+      margin: 0 auto;
     }
 
-    .key {
-      background: #ffffff;
-      border: 1px solid #f2c2da;
-      border-radius: 10px;
-      padding: 8px;
+    .pad button {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 126, 182, 0.4);
+      background: #2f1945;
+      color: #fff;
       font-size: 16px;
-      font-weight: 700;
-      color: #4a2c40;
+      font-weight: bold;
       cursor: pointer;
-      transition: 0.12s;
     }
 
-    .key:active, .key:hover {
-      background: #ffe0ef;
+    .pad button:active {
+      background: #ff5ca8;
+      color: #1d0c2b;
     }
 
-    .unlock-btn {
-      width: 100%;
-      margin-top: 9px;
-      background: linear-gradient(45deg, #ff4081, #e05297);
-      color: white;
+    /* Action Arenas */
+    .stage {
+      position: relative;
+      height: 190px;
+      background: linear-gradient(180deg, #2b1542 0%, #431e5c 100%);
+      border: 2px dashed #ff7eb6;
+      border-radius: 18px;
+      overflow: hidden;
+      margin: 10px auto;
+    }
+
+    .walk-actor {
+      position: absolute;
+      bottom: 18px;
+      font-size: 46px;
+      animation: marchAcross 3.2s linear infinite alternate;
+    }
+
+    @keyframes marchAcross {
+      0% { left: 8%; transform: scaleX(1); }
+      49% { transform: scaleX(1); }
+      50% { transform: scaleX(-1); }
+      100% { left: 80%; transform: scaleX(-1); }
+    }
+
+    .bhalu-actor {
+      position: absolute;
+      top: 14px;
+      left: 44%;
+      font-size: 44px;
+      transition: all 0.45s ease;
+      z-index: 3;
+    }
+
+    .yes-choice {
+      position: absolute;
+      left: 20px;
+      top: 85px;
+      background: #00e676;
+      color: #0c2617;
       border: none;
-      padding: 9px;
+      padding: 10px 20px;
       border-radius: 22px;
-      font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      letter-spacing: 0.5px;
-      box-shadow: 0 4px 10px rgba(224, 82, 151, 0.25);
+      z-index: 2;
     }
 
-    .btn {
-      background: linear-gradient(45deg, #ff4081, #e05297);
-      color: white;
+    .no-choice {
+      position: absolute;
+      right: 20px;
+      top: 85px;
+      background: #ff1744;
+      color: #fff;
       border: none;
-      padding: 11px 26px;
-      font-size: 15px;
-      font-weight: 600;
-      border-radius: 30px;
+      padding: 10px 20px;
+      border-radius: 22px;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 6px 15px rgba(224, 82, 151, 0.3);
-      transition: transform 0.2s;
-      margin-top: 10px;
+      z-index: 2;
+      transition: right 0.45s ease, top 0.45s ease;
     }
 
-    .btn:hover {
-      transform: scale(1.04);
+    .hug-box {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(29, 12, 43, 0.95);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
     }
 
-    .date-inputs {
+    /* Calendar */
+    .pick-row {
       display: flex;
       gap: 10px;
       justify-content: center;
-      margin: 14px 0;
+      margin: 12px 0;
     }
 
     select {
-      padding: 10px 14px;
+      padding: 9px 14px;
       border-radius: 12px;
-      border: 2px solid #f082b8;
-      background: #fff7fb;
-      color: #6a1b4d;
-      font-size: 14px;
-      font-weight: 600;
-      outline: none;
-    }
-
-    .calendar-box {
-      display: none;
-      max-width: 340px;
-      background: #fff0f6;
-      border: 2px solid #ff4081;
-      border-radius: 16px;
-      padding: 12px;
-      margin: 12px auto;
-      animation: popIn 0.35s ease;
-    }
-
-    @keyframes popIn {
-      0% { transform: scale(0.85); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    .cal-header {
-      background: #e05297;
-      color: white;
+      border: 2px solid #ff7eb6;
+      background: #1c0d29;
+      color: #ffd6eb;
       font-weight: bold;
-      padding: 6px;
-      border-radius: 10px;
-      margin-bottom: 8px;
-      font-size: 13px;
+    }
+
+    .cal-wrap {
+      display: none;
+      max-width: 320px;
+      margin: 12px auto;
+      background: #29143d;
+      border: 2px solid #ff7eb6;
+      border-radius: 16px;
+      padding: 10px;
     }
 
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 5px;
+      margin-top: 8px;
       font-size: 12px;
       font-weight: bold;
     }
 
-    .cal-day {
+    .c-day {
       padding: 6px 0;
       border-radius: 8px;
-      background: white;
-      color: #880e4f;
+      background: #3b1e57;
     }
 
-    .cal-day.special {
+    .c-day.heart-day {
       background: #ff1744;
-      color: white;
-      transform: scale(1.12);
-      box-shadow: 0 0 8px rgba(255, 23, 68, 0.6);
+      color: #fff;
+      transform: scale(1.15);
+      box-shadow: 0 0 12px #ff5ca8;
     }
 
-    .arena {
-      position: relative;
-      height: 185px;
-      max-width: 420px;
-      background: #fff5f9;
-      border-radius: 18px;
-      border: 2px dashed #f082b8;
-      margin: 12px auto;
-      overflow: hidden;
-    }
-
-    .yes-btn {
-      position: absolute;
-      left: 20px;
-      top: 75px;
-      background: #00c853;
-      color: white;
-      border: none;
-      padding: 11px 20px;
-      border-radius: 25px;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-      z-index: 2;
-    }
-
-    .no-btn {
-      position: absolute;
-      right: 20px;
-      top: 75px;
-      background: #ff1744;
-      color: white;
-      border: none;
-      padding: 11px 20px;
-      border-radius: 25px;
-      font-weight: bold;
-      font-size: 15px;
-      cursor: pointer;
-      z-index: 2;
-      transition: right 0.35s ease, top 0.35s ease;
-    }
-
-    .cartoon-helper {
-      position: absolute;
-      font-size: 36px;
-      top: 14px;
-      left: 140px;
-      transition: all 0.35s ease;
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    #heartCanvas {
-      background: #1a0926;
-      border-radius: 18px;
-      border: 2px solid #ff4081;
-      cursor: pointer;
-      touch-action: none;
-      margin: 8px auto;
+    /* Canvas */
+    canvas {
       display: block;
-      max-width: 100%;
-    }
-
-    .track {
-      position: relative;
-      height: 115px;
-      max-width: 440px;
-      background: linear-gradient(to bottom, #e0f7fa 65%, #c8e6c9 65%);
-      border-radius: 16px;
-      overflow: hidden;
-      margin: 12px auto;
-      border: 2px solid #80deea;
-    }
-
-    .runner {
-      position: absolute;
-      bottom: 18px;
-      font-size: 38px;
-      cursor: pointer;
-      animation: runBackForth 3.8s infinite alternate ease-in-out;
-    }
-
-    .runner2 {
-      position: absolute;
-      bottom: 18px;
-      font-size: 36px;
-      cursor: pointer;
-      animation: runBackForth2 3s infinite alternate ease-in-out;
-    }
-
-    @keyframes runBackForth {
-      0% { left: 8px; transform: scaleX(1); }
-      49% { transform: scaleX(1); }
-      50% { transform: scaleX(-1); }
-      100% { left: 78%; transform: scaleX(-1); }
-    }
-
-    @keyframes runBackForth2 {
-      0% { right: 8px; transform: scaleX(-1); }
-      49% { transform: scaleX(-1); }
-      50% { transform: scaleX(1); }
-      100% { right: 76%; transform: scaleX(1); }
-    }
-
-    .game-box {
-      position: relative;
-      height: 195px;
-      max-width: 440px;
-      background: #fff0f6;
+      margin: 10px auto;
       border-radius: 18px;
-      border: 2px solid #f082b8;
+      border: 2px solid #ff7eb6;
+      background: #140822;
+      max-width: 100%;
+      touch-action: none;
+    }
+
+    /* Step 9 ONLY: Picture Slots */
+    .pics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      max-width: 360px;
+      margin: 12px auto;
+    }
+
+    .pic-slot {
+      height: 110px;
+      border-radius: 14px;
+      border: 2px dashed #ff7eb6;
+      background: #1a0b29;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #f3b8d8;
+    }
+
+    .pic-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Step 10 Pop Holes */
+    .holes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 320px;
+      margin: 12px auto;
+    }
+
+    .hole-btn {
+      height: 68px;
+      border-radius: 16px;
+      background: #2c1542;
+      border: 2px solid #ff7eb6;
+      font-size: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Step 11 Dancers */
+    .dance-floor {
+      height: 150px;
+      background: #26123a;
+      border: 2px solid #ff7eb6;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
       margin: 10px auto;
     }
 
-    .target-item {
-      position: absolute;
-      font-size: 32px;
+    .mover {
+      font-size: 46px;
+      animation: groove 0.55s infinite alternate ease-in-out;
       cursor: pointer;
-      transition: transform 0.15s;
     }
 
-    .meter-wrap {
-      max-width: 440px;
-      height: 20px;
-      background: #ffe0ec;
-      border-radius: 12px;
-      overflow: hidden;
-      margin: 12px auto;
-      border: 1px solid #f082b8;
+    .mover:nth-child(2) { animation-delay: 0.15s; }
+    .mover:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes groove {
+      from { transform: translateY(0) rotate(-10deg); }
+      to { transform: translateY(-20px) rotate(12deg); }
     }
 
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #ff4081, #ff9100);
-      transition: width 0.25s ease;
-    }
-
-    .floating-heart {
+    .pop-heart {
       position: fixed;
       pointer-events: none;
       font-size: 22px;
-      animation: floatUp 1.3s ease-out forwards;
+      animation: riseFade 1.2s ease-out forwards;
       z-index: 999;
     }
 
-    @keyframes floatUp {
+    @keyframes riseFade {
       0% { opacity: 1; transform: translateY(0) scale(0.7); }
-      100% { opacity: 0; transform: translateY(-120px) scale(1.4); }
+      100% { opacity: 0; transform: translateY(-110px) scale(1.4); }
     }
   </style>
 </head>
 <body>
 
-<div class="main-card">
-  <div class="step-badge" id="stepBadge">Step 1 / 12</div>
+<div class="card">
+  <div class="top-banner">Happy Birthday SaHiBa 🎂💖</div>
+  <div class="badge" id="badge">1 / 13</div>
 
-  <!-- STEP 1 -->
+  <!-- 1: Passcode (Only hint: "When did we become officially partners?") -->
   <div class="step active" id="step1">
-    <h1>When did we officially become besties?</h1>
-    <p class="subtitle">Enter passcode to unlock: <small>(Hint: 0501)</small></p>
+    <h2>When did we become officially partners? 🔐</h2>
+    <div class="pass-row">
+      <div class="p-cell" id="c0"></div>
+      <div class="p-cell" id="c1"></div>
+      <div class="p-cell" id="c2"></div>
+      <div class="p-cell" id="c3"></div>
+    </div>
+    <div class="pad">
+      <button onclick="addDigit('1')">1</button>
+      <button onclick="addDigit('2')">2</button>
+      <button onclick="addDigit('3')">3</button>
+      <button onclick="addDigit('4')">4</button>
+      <button onclick="addDigit('5')">5</button>
+      <button onclick="addDigit('6')">6</button>
+      <button onclick="addDigit('7')">7</button>
+      <button onclick="addDigit('8')">8</button>
+      <button onclick="addDigit('9')">9</button>
+      <button onclick="clrCode()">C</button>
+      <button onclick="addDigit('0')">0</button>
+      <button onclick="delDigit()">⌫</button>
+    </div>
+    <div id="codeMsg" style="color:#ff8a80; font-size:12px; margin-top:8px;"></div>
+  </div>
 
-    <div class="lock-layout">
-      <div class="left-oval">
-        <div class="icons">💗 ✨ 💗</div>
-        <div class="label">For SaHiBa ✨</div>
-      </div>
+  <!-- 2: Walk Entry -->
+  <div class="step" id="step2">
+    <h2>Surprise Entry 🚶‍♂️💨</h2>
+    <div class="stage" onclick="burst(event, 6)">
+      <div class="walk-actor">🧸</div>
+    </div>
+    <button class="btn" onclick="go(3)">Next ➡</button>
+  </div>
 
-      <div class="right-keypad-box">
-        <div style="font-weight:700; color:#5a3b52; font-size:13px;">Enter passcode</div>
-        <div class="pass-boxes">
-          <div class="p-box" id="b0"></div>
-          <div class="p-box" id="b1"></div>
-          <div class="p-box" id="b2"></div>
-          <div class="p-box" id="b3"></div>
-        </div>
-        <div class="keypad">
-          <button class="key" onclick="pressKey('1')">1</button>
-          <button class="key" onclick="pressKey('2')">2</button>
-          <button class="key" onclick="pressKey('3')">3</button>
-          <button class="key" onclick="pressKey('4')">4</button>
-          <button class="key" onclick="pressKey('5')">5</button>
-          <button class="key" onclick="pressKey('6')">6</button>
-          <button class="key" onclick="pressKey('7')">7</button>
-          <button class="key" onclick="pressKey('8')">8</button>
-          <button class="key" onclick="pressKey('9')">9</button>
-          <button class="key" onclick="clearPass()">C</button>
-          <button class="key" onclick="pressKey('0')">0</button>
-          <button class="key" onclick="backspacePass()">⌫</button>
-        </div>
-        <button class="unlock-btn" onclick="checkPass()">UNLOCK</button>
-        <p id="passError" style="color:#d50000; font-size:12px; margin-top:5px;"></p>
+  <!-- 3: Bhalu Drags No -> Yes Hug -->
+  <div class="step" id="step3">
+    <h2>Surprise? 🎁</h2>
+    <div class="stage">
+      <div class="bhalu-actor" id="bhalu3">🧸</div>
+      <button class="yes-choice" onclick="hugNow()">YES 💖</button>
+      <button class="no-choice" id="no3" onclick="dragNo3()">No 😜</button>
+      <div class="hug-box" id="hugBox3">
+        <div style="font-size:64px;">🧸🤗💖</div>
+        <button class="btn" onclick="go(4)">Next ➡</button>
       </div>
     </div>
   </div>
 
-  <!-- STEP 2 -->
-  <div class="step" id="step2">
-    <h1>Hey SaHiBa! ✨</h1>
-    <p class="subtitle">I made a special interactive surprise just for my favorite bestie. Ready to play?</p>
-    <div style="font-size: 54px; margin: 12px 0;">🐰💖🐼</div>
-    <button class="btn" onclick="goStep(3)">Let's Start! 🚀</button>
-  </div>
-
-  <!-- STEP 3 -->
-  <div class="step" id="step3">
-    <h1>Our Special Day 📅</h1>
-    <p class="subtitle"><strong>What is that special day when we became besties?</strong></p>
-    <div class="date-inputs">
-      <select id="daySelect" onchange="validateSpecialDate()">
-        <option value="">Select Day</option>
+  <!-- 4: 10 January Birthday Calendar -->
+  <div class="step" id="step4">
+    <h2>10 January 🎂</h2>
+    <div class="pick-row">
+      <select id="dPick" onchange="checkBday()">
+        <option value="">Day</option>
         <option value="1">1</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-        <option value="4">4</option>
         <option value="5">5</option>
         <option value="10">10</option>
+        <option value="11">11</option>
         <option value="14">14</option>
-        <option value="25">25</option>
+        <option value="20">20</option>
       </select>
-      <select id="monthSelect" onchange="validateSpecialDate()">
-        <option value="">Select Month</option>
+      <select id="mPick" onchange="checkBday()">
+        <option value="">Month</option>
         <option value="January">January</option>
         <option value="February">February</option>
-        <option value="March">March</option>
-        <option value="August">August</option>
+        <option value="October">October</option>
         <option value="November">November</option>
-        <option value="December">December</option>
       </select>
     </div>
-    <p id="dateHint" style="font-size:12px; color:#d81b60;">Select the exact date to reveal the calendar & Next button!</p>
-
-    <div class="calendar-box" id="calendarBox">
-      <div class="cal-header">🎉 JANUARY — Besties Forever Day! 🎉</div>
+    <div class="cal-wrap" id="cal10">
+      <div style="font-weight:bold; color:#ff7eb6;">JANUARY</div>
       <div class="cal-grid">
-        <div class="cal-day">1</div>
-        <div class="cal-day">2</div>
-        <div class="cal-day">3</div>
-        <div class="cal-day">4</div>
-        <div class="cal-day special">5 ❤️</div>
-        <div class="cal-day">6</div>
-        <div class="cal-day">7</div>
+        <div class="c-day">1</div><div class="c-day">2</div><div class="c-day">3</div>
+        <div class="c-day">4</div><div class="c-day">5</div><div class="c-day">6</div>
+        <div class="c-day">7</div><div class="c-day">8</div><div class="c-day">9</div>
+        <div class="c-day heart-day">10 ❤️</div><div class="c-day">11</div><div class="c-day">12</div>
+        <div class="c-day">13</div><div class="c-day">14</div>
       </div>
-      <p style="margin-top:8px; font-size:12px; font-weight:bold; color:#c2185b;">5 January — The best day ever!</p>
     </div>
-
-    <button class="btn" id="dateNextBtn" style="display:none;" onclick="goStep(4)">Next ➡</button>
+    <button class="btn" id="bdayNext" style="display:none;" onclick="go(5)">Next ➡</button>
   </div>
 
-  <!-- STEP 4 -->
-  <div class="step" id="step4">
-    <h1>Quick Question! 🙈</h1>
-    <p class="subtitle">Do you promise to stay my bestie forever and ever?</p>
-    <div class="arena" id="arena">
-      <div class="cartoon-helper" id="cartoonHelper">🧸</div>
-      <button class="yes-btn" id="yesBtn" onclick="acceptForever()">YES! 💖</button>
-      <button class="no-btn" id="noBtn" onmouseover="cartoonDragNo()" onclick="cartoonDragNo()">No 😜</button>
-    </div>
-    <p id="cartoonStatus" style="font-size:12px; color:#ad1457;">Try clicking "No" if you dare! 😉</p>
-  </div>
-
-  <!-- STEP 5 -->
+  <!-- 5: Heart Draw + Mini Hearts Burst -->
   <div class="step" id="step5">
-    <h1>Bestie Constellation ✨</h1>
-    <p class="subtitle">Tap & trace inside the heart — watch mini hearts pop out!</p>
-    <canvas id="heartCanvas" width="270" height="220"></canvas>
-    <p id="heartProgress" style="font-size:13px; font-weight:bold;">Hearts popped: 0 / 10</p>
-    <button class="btn" id="heartNextBtn" style="display:none;" onclick="goStep(6)">Next ➡</button>
+    <h2>Heart Burst ✨</h2>
+    <canvas id="hCanvas" width="270" height="215"></canvas>
+    <div id="hCount" style="font-weight:bold;">0 / 10</div>
+    <button class="btn" id="hNext" style="display:none;" onclick="go(6)">Next ➡</button>
   </div>
 
-  <!-- STEP 6 -->
+  <!-- 6: Spring Jump -->
   <div class="step" id="step6">
-    <h1>Tap Your Surprise Box 🎁</h1>
-    <p class="subtitle">Tap the gift box 5 times to open what's inside!</p>
-    <div id="giftBox" style="font-size:72px; cursor:pointer; margin:12px 0; transition:transform 0.15s;" onclick="tapGift()">🎁</div>
-    <p id="giftText">Taps: 0 / 5</p>
-    <button class="btn" id="giftNextBtn" style="display:none;" onclick="goStep(7)">Next ➡</button>
+    <h2>Jump Time 🦘</h2>
+    <div class="stage" style="display:flex; justify-content:space-around; align-items:center;">
+      <div style="font-size:48px; cursor:pointer;" onclick="hop(this, event)">🐰</div>
+      <div style="font-size:48px; cursor:pointer;" onclick="hop(this, event)">🐼</div>
+      <div style="font-size:48px; cursor:pointer;" onclick="hop(this, event)">🐱</div>
+    </div>
+    <button class="btn" onclick="go(7)">Next ➡</button>
   </div>
 
-  <!-- STEP 7 -->
+  <!-- 7: Bhalu Catch Cakes Game -->
   <div class="step" id="step7">
-    <h1>Bestie Treat Wheel 🎡</h1>
-    <p class="subtitle">Spin to see what treat you owe me next time!</p>
-    <div id="wheelResult" style="font-size:22px; font-weight:bold; background:#fff0f6; padding:16px; border-radius:16px; margin:12px auto; max-width:320px; border:2px dashed #ff4081;">❓❓❓</div>
-    <button class="btn" id="spinBtn" onclick="spinTreat()">Spin Now 🎲</button>
-    <button class="btn" id="spinNextBtn" style="display:none;" onclick="goStep(8)">Next ➡</button>
+    <h2>Catch Cakes 🎂</h2>
+    <div class="stage" id="cakeStage" onmousemove="moveCatcher(event)" ontouchmove="moveCatcher(event)">
+      <div id="catcher7" style="position:absolute; bottom:8px; left:140px; font-size:42px;">🧸</div>
+    </div>
+    <div id="cakeScore" style="font-weight:bold;">0 / 6</div>
+    <button class="btn" id="cakeNext" style="display:none;" onclick="go(8)">Next ➡</button>
   </div>
 
-  <!-- STEP 8 -->
+  <!-- 8: Twin Chase -->
   <div class="step" id="step8">
-    <h1>Bestie Chase! 🏃‍♀️💨</h1>
-    <p class="subtitle">Tap the running cartoons to make them burst with hearts!</p>
-    <div class="track">
-      <div class="runner" onclick="spawnHearts(event, 6)">🐰</div>
-      <div class="runner2" onclick="spawnHearts(event, 6)">🐱</div>
+    <h2>Birthday Chase 🏃‍♀️💨</h2>
+    <div class="stage">
+      <div class="walk-actor" onclick="burst(event, 5)">🧸</div>
+      <div class="walk-actor" style="animation-duration:2.4s; bottom:65px;" onclick="burst(event, 5)">🦊</div>
     </div>
-    <button class="btn" onclick="goStep(9)">Play Mini-Game 🎮</button>
+    <button class="btn" onclick="go(9)">Next ➡</button>
   </div>
 
-  <!-- STEP 9 -->
+  <!-- 9: ONLY STEP WITH PICTURES -->
   <div class="step" id="step9">
-    <h1>Catch the Hearts! 💘</h1>
-    <p class="subtitle">Tap 8 bouncing hearts to unlock the next level!</p>
-    <div class="game-box" id="catchArena">
-      <div class="target-item" id="bouncingHeart" onclick="catchHeart(event)">💖</div>
+    <h2>Pictures 📸</h2>
+    <div class="pics-grid">
+      <div class="pic-slot"><img src="" alt="Pic 1" onerror="this.style.display='none'; this.parentNode.innerText='Pic 1'"></div>
+      <div class="pic-slot"><img src="" alt="Pic 2" onerror="this.style.display='none'; this.parentNode.innerText='Pic 2'"></div>
+      <div class="pic-slot"><img src="" alt="Pic 3" onerror="this.style.display='none'; this.parentNode.innerText='Pic 3'"></div>
+      <div class="pic-slot"><img src="" alt="Pic 4" onerror="this.style.display='none'; this.parentNode.innerText='Pic 4'"></div>
     </div>
-    <p id="catchScore" style="font-weight:bold;">Caught: 0 / 8</p>
-    <button class="btn" id="catchNextBtn" style="display:none;" onclick="goStep(10)">Awesome! Next ➡</button>
+    <button class="btn" onclick="go(10)">Next ➡</button>
   </div>
 
-  <!-- STEP 10 -->
+  <!-- 10: Pop-Up Tap -->
   <div class="step" id="step10">
-    <h1>Charge Our Bestie Power ⚡</h1>
-    <p class="subtitle">Keep tapping fast so our panda reaches the trophy!</p>
-    <div style="position:relative; height:56px; max-width:440px; background:#fff0f6; border-radius:14px; margin:10px auto; border:2px solid #f082b8;">
-      <div id="powerRunner" style="position:absolute; left:6px; top:8px; font-size:32px; transition:left 0.2s;">🐼</div>
-      <div style="position:absolute; right:10px; top:8px; font-size:32px;">🏆</div>
+    <h2>Tap Time 🐹</h2>
+    <div class="holes">
+      <div class="hole-btn" onclick="tapHole(0, event)">🕳️</div>
+      <div class="hole-btn" onclick="tapHole(1, event)">🕳️</div>
+      <div class="hole-btn" onclick="tapHole(2, event)">🕳️</div>
+      <div class="hole-btn" onclick="tapHole(3, event)">🕳️</div>
+      <div class="hole-btn" onclick="tapHole(4, event)">🕳️</div>
+      <div class="hole-btn" onclick="tapHole(5, event)">🕳️</div>
     </div>
-    <div class="meter-wrap">
-      <div class="meter-fill" id="powerFill"></div>
-    </div>
-    <button class="btn" id="chargeBtn" onclick="chargePower(event)">Tap Fast! 🔥</button>
-    <button class="btn" id="powerNextBtn" style="display:none;" onclick="goStep(11)">Next ➡</button>
+    <div id="holeScore" style="font-weight:bold;">0 / 6</div>
+    <button class="btn" id="holeNext" style="display:none;" onclick="go(11)">Next ➡</button>
   </div>
 
-  <!-- STEP 11 -->
+  <!-- 11: Dance -->
   <div class="step" id="step11">
-    <h1>Pop the Magic Bubbles! 🫧</h1>
-    <p class="subtitle">Tap all 6 floating surprises to release good vibes!</p>
-    <div class="game-box" id="bubbleArena" style="display:flex; flex-wrap:wrap; justify-content:space-around; align-items:center; padding:12px;">
-      <span style="font-size:42px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
-      <span style="font-size:42px; cursor:pointer;" onclick="popBubble(this, event)">🎈</span>
-      <span style="font-size:42px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
-      <span style="font-size:42px; cursor:pointer;" onclick="popBubble(this, event)">🎀</span>
-      <span style="font-size:42px; cursor:pointer;" onclick="popBubble(this, event)">🫧</span>
-      <span style="font-size:42px; cursor:pointer;" onclick="popBubble(this, event)">🧁</span>
+    <h2>Dance Floor 🕺💃</h2>
+    <div class="dance-floor" onclick="burst(event, 7)">
+      <div class="mover">🧸</div>
+      <div class="mover">🐰</div>
+      <div class="mover">🐼</div>
     </div>
-    <p id="bubbleCount">Popped: 0 / 6</p>
-    <button class="btn" id="bubbleNextBtn" style="display:none;" onclick="goStep(12)">Final Surprise 🎉</button>
+    <button class="btn" onclick="go(12)">Next ➡</button>
   </div>
 
-  <!-- STEP 12 -->
+  <!-- 12: Bhalu Push Progress -->
   <div class="step" id="step12">
-    <h1>Happy Birthday & Bestie Day, SaHiBa! 🎂</h1>
-    <p class="subtitle">Tap the candle to blow it out & launch fireworks!</p>
-    <div id="cakeArea" style="font-size:70px; cursor:pointer; margin:12px 0;" onclick="blowCandle(event)">🎂🕯️</div>
-    <p id="finalMsg" style="font-weight:bold; color:#c2185b;">Besties since 5 January — forever to go! 💖</p>
-    <button class="btn" onclick="location.reload()">Replay Adventure 🔄</button>
+    <h2>Push Bhalu 🏆</h2>
+    <div class="stage" style="height:90px;">
+      <div id="pusher12" style="position:absolute; left:10px; top:22px; font-size:40px; transition:left 0.2s;">🧸</div>
+      <div style="position:absolute; right:14px; top:22px; font-size:40px;">🏆</div>
+    </div>
+    <button class="btn" id="pushBtn12" onclick="pushBhalu(event)">Tap 🔥</button>
+    <button class="btn" id="pushNext12" style="display:none;" onclick="go(13)">Next ➡</button>
+  </div>
+
+  <!-- 13: Grand Finale -->
+  <div class="step" id="step13">
+    <h2>🎆🎉🎂</h2>
+    <canvas id="fwCanvas" width="320" height="200" onclick="tapFw(event)"></canvas>
+    <div style="font-size:42px; margin-top:6px;">🧸🎈🥳💖</div>
+    <button class="btn" onclick="location.reload()">Replay 🔄</button>
   </div>
 </div>
 
 <script>
-  function goStep(stepNum) {
-    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
-    document.getElementById('step' + stepNum).classList.add('active');
-    document.getElementById('stepBadge').innerText = `Step ${stepNum} / 12`;
-    if (stepNum === 5) initHeartCanvas();
-    if (stepNum === 9) moveBouncingHeart();
+  let cakeTimer, holeTimer, fwTimer;
+
+  function go(n) {
+    clearInterval(cakeTimer);
+    clearInterval(holeTimer);
+    clearInterval(fwTimer);
+    document.querySelectorAll('.step').forEach(el => el.classList.remove('active'));
+    document.getElementById('step' + n).classList.add('active');
+    document.getElementById('badge').innerText = `${n} / 13`;
+
+    if (n === 5) setupHeart();
+    if (n === 7) runCakeGame();
+    if (n === 10) runHoleGame();
+    if (n === 13) runFireworks();
   }
 
-  function spawnHearts(e, count = 4) {
-    const emojis = ['💖', '💗', '💓', '💕', '💘', '✨'];
+  function burst(e, count = 5) {
+    const icons = ['💖', '💗', '✨', '🎉', '💘'];
     const x = e.clientX || (e.touches && e.touches[0].clientX) || window.innerWidth / 2;
     const y = e.clientY || (e.touches && e.touches[0].clientY) || window.innerHeight / 2;
     for (let i = 0; i < count; i++) {
-      const el = document.createElement('div');
-      el.className = 'floating-heart';
-      el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-      el.style.left = (x + (Math.random() * 60 - 30)) + 'px';
-      el.style.top = (y + (Math.random() * 30 - 15)) + 'px';
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1300);
+      const s = document.createElement('div');
+      s.className = 'pop-heart';
+      s.innerText = icons[Math.floor(Math.random() * icons.length)];
+      s.style.left = (x + (Math.random() * 50 - 25)) + 'px';
+      s.style.top = (y + (Math.random() * 25 - 12)) + 'px';
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1200);
     }
   }
 
-  let pass = '';
-  function updatePassBoxes() {
+  // Step 1: Passcode 1110 (Only hint: "When did we become officially partners?")
+  let code = '';
+  function drawCode() {
     for (let i = 0; i < 4; i++) {
-      document.getElementById('b' + i).innerText = pass[i] ? '•' : '';
+      document.getElementById('c' + i).innerText = code[i] ? '•' : '';
     }
   }
-  function pressKey(num) {
-    if (pass.length < 4) {
-      pass += num;
-      updatePassBoxes();
-      if (pass.length === 4) {
-        setTimeout(checkPass, 180);
+  function addDigit(d) {
+    if (code.length < 4) {
+      code += d;
+      drawCode();
+      if (code.length === 4) {
+        setTimeout(() => {
+          if (code === '1110') {
+            code = '';
+            drawCode();
+            go(2);
+          } else {
+            document.getElementById('codeMsg').innerText = 'Try again';
+            code = '';
+            drawCode();
+          }
+        }, 160);
       }
     }
   }
-  function backspacePass() {
-    pass = pass.slice(0, -1);
-    updatePassBoxes();
-  }
-  function clearPass() {
-    pass = '';
-    updatePassBoxes();
-    document.getElementById('passError').innerText = '';
-  }
-  function checkPass() {
-    if (pass === '0501') {
-      pass = '';
-      updatePassBoxes();
-      goStep(2);
+  function delDigit() { code = code.slice(0, -1); drawCode(); }
+  function clrCode() { code = ''; drawCode(); document.getElementById('codeMsg').innerText = ''; }
+
+  // Step 3: Bhalu Drags No -> Yes Hug
+  let stepNo3 = 0;
+  function dragNo3() {
+    const b = document.getElementById('bhalu3');
+    const n = document.getElementById('no3');
+    stepNo3++;
+    if (stepNo3 === 1) {
+      b.innerText = '🧸💨';
+      b.style.left = '62%';
+      b.style.top = '82px';
+      n.style.right = '85px';
+    } else if (stepNo3 === 2) {
+      b.innerText = '🧸💪';
+      b.style.left = '35%';
+      n.style.right = '165px';
     } else {
-      document.getElementById('passError').innerText = 'Wrong passcode! Try 0501 (5 January)';
-      pass = '';
-      updatePassBoxes();
+      b.innerText = '🧸💖';
+      b.style.left = '12%';
+      n.style.display = 'none';
     }
   }
-
-  function validateSpecialDate() {
-    const day = document.getElementById('daySelect').value;
-    const month = document.getElementById('monthSelect').value;
-    const calBox = document.getElementById('calendarBox');
-    const nextBtn = document.getElementById('dateNextBtn');
-    const hint = document.getElementById('dateHint');
-
-    if (day === '5' && month === 'January') {
-      calBox.style.display = 'block';
-      nextBtn.style.display = 'inline-block';
-      hint.innerText = 'Exact match: 5 January! Calendar & Next unlocked! 🎉';
-      hint.style.color = '#00c853';
-    } else {
-      calBox.style.display = 'none';
-      nextBtn.style.display = 'none';
-      hint.innerText = 'Select the exact special day (5 January) to unlock!';
-      hint.style.color = '#d50000';
-    }
+  function hugNow() {
+    burst({ clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 }, 14);
+    document.getElementById('hugBox3').style.display = 'flex';
   }
 
-  let dragStage = 0;
-  function cartoonDragNo() {
-    const noBtn = document.getElementById('noBtn');
-    const helper = document.getElementById('cartoonHelper');
-    const status = document.getElementById('cartoonStatus');
-    dragStage++;
-
-    if (dragStage === 1) {
-      helper.innerText = '🧸💨';
-      helper.style.left = '210px';
-      helper.style.top = '65px';
-      noBtn.style.right = '75px';
-      status.innerText = 'Cartoon buddy grabbed the "No" button!';
-    } else if (dragStage === 2) {
-      helper.innerText = '🧸💪';
-      helper.style.left = '125px';
-      noBtn.style.right = '145px';
-      status.innerText = 'Dragging "No" all the way to "YES"... 😂';
-    } else {
-      helper.innerText = '🧸💖';
-      helper.style.left = '35px';
-      noBtn.style.display = 'none';
-      status.innerText = 'Cartoon kicked "No" out! Only YES remains! 🎉';
-    }
+  // Step 4: 10 January
+  function checkBday() {
+    const d = document.getElementById('dPick').value;
+    const m = document.getElementById('mPick').value;
+    const ok = (d === '10' && m === 'January');
+    document.getElementById('cal10').style.display = ok ? 'block' : 'none';
+    document.getElementById('bdayNext').style.display = ok ? 'inline-block' : 'none';
   }
 
-  function acceptForever() {
-    spawnHearts({ clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 }, 12);
-    setTimeout(() => goStep(5), 500);
-  }
+  // Step 5: Heart Draw + Mini Hearts
+  let hPop = 0;
+  function setupHeart() {
+    hPop = 0;
+    document.getElementById('hCount').innerText = '0 / 10';
+    document.getElementById('hNext').style.display = 'none';
+    const cv = document.getElementById('hCanvas');
+    const ctx = cv.getContext('2d');
+    ctx.clearRect(0, 0, cv.width, cv.height);
 
-  let poppedHearts = 0;
-  function initHeartCanvas() {
-    const canvas = document.getElementById('heartCanvas');
-    const ctx = canvas.getContext('2d');
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    const points = [];
-    for (let t = 0; t < Math.PI * 2; t += 0.25) {
-      const x = 135 + 7.5 * (16 * Math.pow(Math.sin(t), 3));
-      const y = 108 - 7.5 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-      points.push({ x, y });
-    }
-
-    ctx.strokeStyle = '#ff80ab';
+    ctx.strokeStyle = '#ff7eb6';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    points.forEach((p, idx) => {
-      if (idx === 0) ctx.moveTo(p.x, p.y);
-      else ctx.lineTo(p.x, p.y);
-    });
+    for (let t = 0; t < Math.PI * 2; t += 0.1) {
+      const x = 135 + 7 * (16 * Math.pow(Math.sin(t), 3));
+      const y = 105 - 7 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      if (t === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
     ctx.closePath();
     ctx.stroke();
 
-    points.forEach(p => {
-      ctx.fillStyle = '#fff';
+    function trace(e) {
+      const r = cv.getBoundingClientRect();
+      const cx = (e.clientX || (e.touches && e.touches[0].clientX)) - r.left;
+      const cy = (e.clientY || (e.touches && e.touches[0].clientY)) - r.top;
+      ctx.fillStyle = '#ff5ca8';
       ctx.beginPath();
-      ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 5, 0, Math.PI * 2);
       ctx.fill();
-    });
-
-    function handleTrace(e) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.clientX || (e.touches && e.touches[0].clientX);
-      const clientY = e.clientY || (e.touches && e.touches[0].clientY);
-      const cx = clientX - rect.left;
-      const cy = clientY - rect.top;
-
-      ctx.fillStyle = '#ff4081';
-      ctx.beginPath();
-      ctx.arc(cx, cy, 6, 0, Math.PI * 2);
-      ctx.fill();
-
-      spawnHearts({ clientX, clientY }, 3);
-      poppedHearts++;
-      document.getElementById('heartProgress').innerText = `Hearts popped: ${Math.min(poppedHearts, 10)} / 10`;
-      if (poppedHearts >= 10) {
-        document.getElementById('heartNextBtn').style.display = 'inline-block';
+      burst({ clientX: r.left + cx, clientY: r.top + cy }, 3);
+      if (hPop < 10) {
+        hPop++;
+        document.getElementById('hCount').innerText = `${hPop} / 10`;
+        if (hPop >= 10) document.getElementById('hNext').style.display = 'inline-block';
       }
     }
-
-    canvas.onclick = handleTrace;
-    canvas.ontouchmove = handleTrace;
+    cv.onclick = trace;
+    cv.ontouchmove = trace;
   }
 
-  let giftTaps = 0;
-  function tapGift() {
-    giftTaps++;
-    const box = document.getElementById('giftBox');
-    box.style.transform = 'scale(1.25) rotate(10deg)';
-    setTimeout(() => box.style.transform = 'scale(1) rotate(0deg)', 150);
-    document.getElementById('giftText').innerText = `Taps: ${giftTaps} / 5`;
-    if (giftTaps >= 5) {
-      box.innerText = '👑💐🍫';
-      document.getElementById('giftText').innerText = 'Crown, flowers & chocolates for Queen SaHiBa!';
-      document.getElementById('giftNextBtn').style.display = 'inline-block';
+  // Step 6: Hop
+  function hop(el, e) {
+    el.style.transform = 'translateY(-35px) rotate(20deg)';
+    burst(e, 4);
+    setTimeout(() => el.style.transform = 'translateY(0) rotate(0deg)', 250);
+  }
+
+  // Step 7: Catch Cakes
+  let caughtCakes = 0;
+  function moveCatcher(e) {
+    const st = document.getElementById('cakeStage');
+    const c = document.getElementById('catcher7');
+    const r = st.getBoundingClientRect();
+    const x = (e.clientX || (e.touches && e.touches[0].clientX)) - r.left - 20;
+    c.style.left = Math.max(0, Math.min(st.clientWidth - 45, x)) + 'px';
+  }
+  function runCakeGame() {
+    caughtCakes = 0;
+    document.getElementById('cakeScore').innerText = '0 / 6';
+    document.getElementById('cakeNext').style.display = 'none';
+    const st = document.getElementById('cakeStage');
+    cakeTimer = setInterval(() => {
+      const item = document.createElement('div');
+      item.innerText = Math.random() > 0.4 ? '🎂' : '💖';
+      item.style.position = 'absolute';
+      item.style.fontSize = '28px';
+      item.style.top = '-30px';
+      item.style.left = Math.floor(Math.random() * (st.clientWidth - 35)) + 'px';
+      st.appendChild(item);
+      let y = -30;
+      const drop = setInterval(() => {
+        y += 6;
+        item.style.top = y + 'px';
+        const cLeft = parseInt(document.getElementById('catcher7').style.left || 140);
+        const iLeft = parseInt(item.style.left);
+        if (y > 140 && y < 180 && Math.abs(cLeft - iLeft) < 40) {
+          clearInterval(drop);
+          item.remove();
+          caughtCakes++;
+          document.getElementById('cakeScore').innerText = `${caughtCakes} / 6`;
+          if (caughtCakes >= 6) {
+            clearInterval(cakeTimer);
+            document.getElementById('cakeNext').style.display = 'inline-block';
+          }
+        } else if (y > 190) {
+          clearInterval(drop);
+          item.remove();
+        }
+      }, 30);
+    }, 850);
+  }
+
+  // Step 10: Pop Holes
+  let activeH = -1, hScore = 0;
+  function runHoleGame() {
+    hScore = 0;
+    document.getElementById('holeScore').innerText = '0 / 6';
+    document.getElementById('holeNext').style.display = 'none';
+    const btns = document.querySelectorAll('.hole-btn');
+    const chars = ['🧸', '🐰', '🐼', '🐱'];
+    holeTimer = setInterval(() => {
+      btns.forEach(b => b.innerText = '🕳️');
+      activeH = Math.floor(Math.random() * 6);
+      btns[activeH].innerText = chars[Math.floor(Math.random() * chars.length)];
+    }, 750);
+  }
+  function tapHole(idx, e) {
+    if (idx === activeH) {
+      burst(e, 4);
+      document.querySelectorAll('.hole-btn')[idx].innerText = '💖';
+      activeH = -1;
+      hScore++;
+      document.getElementById('holeScore').innerText = `${hScore} / 6`;
+      if (hScore >= 6) {
+        clearInterval(holeTimer);
+        document.getElementById('holeNext').style.display = 'inline-block';
+      }
     }
   }
 
-  function spinTreat() {
-    const treats = ['🍫 Dairy Milk Silk', '🍜 Spicy Noodles', '🍦 Ice Cream Date', '🧋 Cold Coffee', '🍕 Cheesy Pizza'];
-    const pick = treats[Math.floor(Math.random() * treats.length)];
-    document.getElementById('wheelResult').innerText = pick;
-    document.getElementById('spinNextBtn').style.display = 'inline-block';
-  }
-
-  let caughtCount = 0;
-  function moveBouncingHeart() {
-    const heart = document.getElementById('bouncingHeart');
-    const arena = document.getElementById('catchArena');
-    if (!heart || !arena) return;
-    const maxX = arena.clientWidth - 45;
-    const maxY = arena.clientHeight - 45;
-    heart.style.left = Math.max(10, Math.floor(Math.random() * maxX)) + 'px';
-    heart.style.top = Math.max(10, Math.floor(Math.random() * maxY)) + 'px';
-  }
-
-  function catchHeart(e) {
-    spawnHearts(e, 4);
-    caughtCount++;
-    document.getElementById('catchScore').innerText = `Caught: ${caughtCount} / 8`;
-    moveBouncingHeart();
-    if (caughtCount >= 8) {
-      document.getElementById('catchNextBtn').style.display = 'inline-block';
+  // Step 12: Push Bhalu
+  let pushPct = 0;
+  function pushBhalu(e) {
+    if (pushPct >= 100) return;
+    pushPct += 20;
+    burst(e, 3);
+    const stageW = document.getElementById('pusher12').parentElement.clientWidth - 65;
+    document.getElementById('pusher12').style.left = ((pushPct / 100) * stageW) + 'px';
+    if (pushPct >= 100) {
+      document.getElementById('pusher12').innerText = '🧸🏆';
+      document.getElementById('pushBtn12').style.display = 'none';
+      document.getElementById('pushNext12').style.display = 'inline-block';
     }
   }
 
-  let power = 0;
-  function chargePower(e) {
-    if (power >= 100) return;
-    power += 20;
-    spawnHearts(e, 3);
-    document.getElementById('powerFill').style.width = power + '%';
-    const trackWidth = document.getElementById('powerRunner').parentElement.clientWidth - 65;
-    document.getElementById('powerRunner').style.left = ((power / 100) * trackWidth) + 'px';
-    if (power >= 100) {
-      document.getElementById('powerRunner').innerText = '🐼🏆';
-      document.getElementById('chargeBtn').style.display = 'none';
-      document.getElementById('powerNextBtn').style.display = 'inline-block';
-    }
-  }
+  // Step 13: Fireworks
+  let burstFn;
+  function runFireworks() {
+    const cv = document.getElementById('fwCanvas');
+    const ctx = cv.getContext('2d');
+    const sparks = [];
+    const cols = ['#ff5ca8', '#ffd166', '#06d6a0', '#4cc9f0', '#f72585'];
 
-  let poppedBubbles = 0;
-  function popBubble(el, e) {
-    if (el.dataset.popped) return;
-    el.dataset.popped = 'true';
-    el.innerText = '💥';
-    spawnHearts(e, 4);
-    poppedBubbles++;
-    document.getElementById('bubbleCount').innerText = `Popped: ${poppedBubbles} / 6`;
-    if (poppedBubbles >= 6) {
-      document.getElementById('bubbleNextBtn').style.display = 'inline-block';
-    }
-  }
+    burstFn = (x, y) => {
+      for (let i = 0; i < 24; i++) {
+        const ang = (Math.PI * 2 * i) / 24;
+        const spd = Math.random() * 2.8 + 1.2;
+        sparks.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, a: 1, c: cols[Math.floor(Math.random() * cols.length)] });
+      }
+    };
 
-  function blowCandle(e) {
-    document.getElementById('cakeArea').innerText = '🎂✨🎉';
-    document.getElementById('finalMsg').innerText = 'Wish granted! Besties forever since 5 January! 💖🥳';
-    spawnHearts(e, 18);
+    burstFn(160, 95);
+    fwTimer = setInterval(() => {
+      ctx.fillStyle = 'rgba(20, 8, 34, 0.25)';
+      ctx.fillRect(0, 0, cv.width, cv.height);
+      if (Math.random() < 0.08) burstFn(Math.random() * 260 + 30, Math.random() * 120 + 25);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.x += p.vx; p.y += p.vy; p.a -= 0.022;
+        ctx.globalAlpha = Math.max(0, p.a);
+        ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill();
+        if (p.a <= 0) sparks.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
+    }, 30);
+  }
+  function tapFw(e) {
+    const r = e.target.getBoundingClientRect();
+    if (burstFn) burstFn(e.clientX - r.left, e.clientY - r.top);
   }
 </script>
 </body>
